@@ -25,6 +25,7 @@ uv run pytest -q
 uv run ruff check
 uv run ruff format --check
 (cd agents/pi && node --test *.test.mjs)
+gitleaks git . --config .gitleaks.toml --redact   # secret scan, https://github.com/gitleaks/gitleaks
 ```
 
 Tests that need scene materials skip themselves when `materials/` is absent. CI runs the same commands.

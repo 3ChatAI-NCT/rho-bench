@@ -1,0 +1,20 @@
+# Default gitleaks rules plus key formats used by OpenAI-compatible gateways, which the defaults miss.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "llm-gateway-key"
+description = "sk- style API key for an OpenAI-compatible gateway"
+regex = '''\bsk-[A-Za-z0-9_-]{20,}\b'''
+keywords = ["sk-"]
+
+[[rules]]
+id = "llm-api-key-assignment"
+description = "API key assigned in an env file or config"
+regex = '''(?i)\b(?:LLM|RHO_BENCH|OPENAI|ANTHROPIC)_API_KEY\s*[:=]\s*['"]?([^\s'"#]{16,})'''
+secretGroup = 1
+keywords = ["_api_key"]
+
+[allowlist]
+description = "Documented placeholders"
+regexes = ['''replace-me''', '''local-test''', '''test-local-only''', '''fixture-only''']
