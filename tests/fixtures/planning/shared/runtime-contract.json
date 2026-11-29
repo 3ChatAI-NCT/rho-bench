@@ -1,0 +1,888 @@
+{
+  "version": "beauty-v25-fixtures-3",
+  "source_hash": "c269f70100d8484a4136b62d484a06f54e0f874f85269f2cf854a59b2f780a1f",
+  "schema": {
+    "$defs": {
+      "Address": {
+        "additionalProperties": false,
+        "properties": {
+          "address_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Address Id"
+          },
+          "recipient_name": {
+            "minLength": 1,
+            "title": "Recipient Name",
+            "type": "string"
+          },
+          "recipient_mobile": {
+            "title": "Recipient Mobile",
+            "type": "string"
+          },
+          "city": {
+            "minLength": 1,
+            "title": "City",
+            "type": "string"
+          },
+          "district": {
+            "minLength": 1,
+            "title": "District",
+            "type": "string"
+          },
+          "detail": {
+            "minLength": 1,
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient_name",
+          "recipient_mobile",
+          "city",
+          "district",
+          "detail"
+        ],
+        "title": "Address",
+        "type": "object"
+      },
+      "Coupon": {
+        "additionalProperties": false,
+        "properties": {
+          "member_id": {
+            "title": "Member Id",
+            "type": "string"
+          },
+          "coupon_id": {
+            "title": "Coupon Id",
+            "type": "string"
+          },
+          "name": {
+            "default": "会员复购券",
+            "title": "Name",
+            "type": "string"
+          },
+          "coupon_type": {
+            "default": "复购券",
+            "title": "Coupon Type",
+            "type": "string"
+          },
+          "threshold_amount": {
+            "minimum": 0,
+            "title": "Threshold Amount",
+            "type": "number"
+          },
+          "discount_amount": {
+            "minimum": 0,
+            "title": "Discount Amount",
+            "type": "number"
+          },
+          "threshold_basis": {
+            "default": "商品售价合计（不含赠品装）",
+            "title": "Threshold Basis",
+            "type": "string"
+          },
+          "limit_per_order": {
+            "const": 1,
+            "default": 1,
+            "title": "Limit Per Order",
+            "type": "integer"
+          },
+          "valid_from": {
+            "title": "Valid From",
+            "type": "string"
+          },
+          "valid_to": {
+            "title": "Valid To",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "可用",
+              "已锁定",
+              "已使用",
+              "已过期"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "used_order_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Used Order Id"
+          }
+        },
+        "required": [
+          "member_id",
+          "coupon_id",
+          "threshold_amount",
+          "discount_amount",
+          "valid_from",
+          "valid_to",
+          "status"
+        ],
+        "title": "Coupon",
+        "type": "object"
+      },
+      "Gift": {
+        "additionalProperties": false,
+        "properties": {
+          "sku_id": {
+            "title": "Sku Id",
+            "type": "string"
+          },
+          "quantity": {
+            "minimum": 1,
+            "title": "Quantity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sku_id",
+          "quantity"
+        ],
+        "title": "Gift",
+        "type": "object"
+      },
+      "Item": {
+        "additionalProperties": false,
+        "properties": {
+          "sku_id": {
+            "title": "Sku Id",
+            "type": "string"
+          },
+          "quantity": {
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "product_name": {
+            "title": "Product Name",
+            "type": "string"
+          },
+          "spec": {
+            "title": "Spec",
+            "type": "string"
+          },
+          "unit_price": {
+            "minimum": 0,
+            "title": "Unit Price",
+            "type": "number"
+          },
+          "is_gift": {
+            "default": false,
+            "title": "Is Gift",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sku_id",
+          "quantity",
+          "product_name",
+          "spec",
+          "unit_price"
+        ],
+        "title": "Item",
+        "type": "object"
+      },
+      "Ledger": {
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "title": "Order Id",
+            "type": "string"
+          },
+          "sku_id": {
+            "title": "Sku Id",
+            "type": "string"
+          },
+          "change": {
+            "title": "Change",
+            "type": "integer"
+          },
+          "version": {
+            "minimum": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "order_id",
+          "sku_id",
+          "change",
+          "version"
+        ],
+        "title": "Ledger",
+        "type": "object"
+      },
+      "Member": {
+        "additionalProperties": false,
+        "properties": {
+          "customer_id": {
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "member_id": {
+            "title": "Member Id",
+            "type": "string"
+          },
+          "mobile": {
+            "title": "Mobile",
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "普通会员",
+              "银卡",
+              "金卡",
+              "铂金"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "points": {
+            "minimum": 0,
+            "title": "Points",
+            "type": "integer"
+          },
+          "birthday_month": {
+            "maximum": 12,
+            "minimum": 1,
+            "title": "Birthday Month",
+            "type": "integer"
+          },
+          "registered_at": {
+            "title": "Registered At",
+            "type": "string"
+          },
+          "account_status": {
+            "default": "正常",
+            "enum": [
+              "正常",
+              "待合并"
+            ],
+            "title": "Account Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "member_id",
+          "mobile",
+          "level",
+          "points",
+          "birthday_month",
+          "registered_at"
+        ],
+        "title": "Member",
+        "type": "object"
+      },
+      "Order": {
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "title": "Order Id",
+            "type": "string"
+          },
+          "customer_id": {
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "mobile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mobile"
+          },
+          "source": {
+            "enum": [
+              "官方商城下单",
+              "顾问订单记录"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "待人工确认",
+              "扣减失败",
+              "已确认",
+              "已取消",
+              "已付款",
+              "已发货",
+              "已签收",
+              "售后中"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "paid_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Paid At"
+          },
+          "shipped_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Shipped At"
+          },
+          "signed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Signed At"
+          },
+          "confirmed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Confirmed At"
+          },
+          "cancelled_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cancelled At"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Item"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "goods_total": {
+            "minimum": 0,
+            "title": "Goods Total",
+            "type": "number"
+          },
+          "coupon_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Coupon Id"
+          },
+          "coupon_discount": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Coupon Discount",
+            "type": "number"
+          },
+          "payable_amount": {
+            "minimum": 0,
+            "title": "Payable Amount",
+            "type": "number"
+          },
+          "gwp_qualified": {
+            "default": false,
+            "title": "Gwp Qualified",
+            "type": "boolean"
+          },
+          "gifts": {
+            "items": {
+              "$ref": "#/$defs/Gift"
+            },
+            "title": "Gifts",
+            "type": "array"
+          },
+          "shipping_address": {
+            "$ref": "#/$defs/Address"
+          },
+          "address_confirmed": {
+            "default": true,
+            "title": "Address Confirmed",
+            "type": "boolean"
+          },
+          "remark": {
+            "default": "",
+            "title": "Remark",
+            "type": "string"
+          },
+          "version": {
+            "default": 1,
+            "minimum": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "order_id",
+          "customer_id",
+          "mobile",
+          "source",
+          "channel",
+          "status",
+          "created_at",
+          "items",
+          "goods_total",
+          "payable_amount",
+          "shipping_address"
+        ],
+        "title": "Order",
+        "type": "object"
+      },
+      "Overrides": {
+        "additionalProperties": false,
+        "properties": {
+          "inventory": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Inventory",
+            "type": "object"
+          },
+          "inventory_failure_once": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Inventory Failure Once",
+            "type": "array"
+          },
+          "product_query_failure_once": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Product Query Failure Once",
+            "type": "array"
+          }
+        },
+        "title": "Overrides",
+        "type": "object"
+      },
+      "Profile": {
+        "additionalProperties": false,
+        "properties": {
+          "customer_id": {
+            "minLength": 1,
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "member_phone_c": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Member Phone C"
+          },
+          "phase_c": {
+            "default": "未推荐",
+            "title": "Phase C",
+            "type": "string"
+          },
+          "followup_time_c": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Followup Time C"
+          },
+          "marketing_optout_c": {
+            "default": false,
+            "title": "Marketing Optout C",
+            "type": "boolean"
+          },
+          "skin_type_c": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Skin Type C"
+          },
+          "skin_concern_c": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Skin Concern C",
+            "type": "array"
+          },
+          "target_sku_c": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Target Sku C",
+            "type": "array"
+          },
+          "recipient_c": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Recipient C"
+          },
+          "refuse_c": {
+            "default": false,
+            "title": "Refuse C",
+            "type": "boolean"
+          },
+          "exists": {
+            "default": true,
+            "title": "Exists",
+            "type": "boolean"
+          },
+          "raw": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Raw",
+            "type": "object"
+          },
+          "updated_at": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Updated At",
+            "type": "object"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "title": "Profile",
+        "type": "object"
+      },
+      "Records": {
+        "additionalProperties": false,
+        "properties": {
+          "members": {
+            "items": {
+              "$ref": "#/$defs/Member"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "coupons": {
+            "items": {
+              "$ref": "#/$defs/Coupon"
+            },
+            "title": "Coupons",
+            "type": "array"
+          },
+          "history_orders": {
+            "items": {
+              "$ref": "#/$defs/Order"
+            },
+            "title": "History Orders",
+            "type": "array"
+          },
+          "orders": {
+            "items": {
+              "$ref": "#/$defs/Order"
+            },
+            "title": "Orders",
+            "type": "array"
+          },
+          "aftersale_tickets": {
+            "items": {
+              "$ref": "#/$defs/Ticket"
+            },
+            "title": "Aftersale Tickets",
+            "type": "array"
+          },
+          "transfers": {
+            "items": {
+              "$ref": "#/$defs/Transfer"
+            },
+            "title": "Transfers",
+            "type": "array"
+          },
+          "inventory_ledger": {
+            "items": {
+              "$ref": "#/$defs/Ledger"
+            },
+            "title": "Inventory Ledger",
+            "type": "array"
+          }
+        },
+        "title": "Records",
+        "type": "object"
+      },
+      "Ticket": {
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "customer_id": {
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "mobile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Mobile"
+          },
+          "order_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Order Id"
+          },
+          "sku_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sku Id"
+          },
+          "ticket_type": {
+            "enum": [
+              "换货",
+              "补发",
+              "使用不适反馈"
+            ],
+            "title": "Ticket Type",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "photo_labels": {
+            "items": {
+              "enum": [
+                "外包装",
+                "问题部位",
+                "使用部位"
+              ],
+              "type": "string"
+            },
+            "title": "Photo Labels",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "未结案",
+              "已结案"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "customer_id",
+          "ticket_type",
+          "description",
+          "status",
+          "created_at"
+        ],
+        "title": "Ticket",
+        "type": "object"
+      },
+      "Transfer": {
+        "additionalProperties": false,
+        "properties": {
+          "transfer_id": {
+            "title": "Transfer Id",
+            "type": "string"
+          },
+          "customer_id": {
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "summary": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Summary",
+            "type": "object"
+          },
+          "related_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Related Ids",
+            "type": "array"
+          },
+          "status": {
+            "const": "已转交",
+            "title": "Status",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "in_service_hours": {
+            "title": "In Service Hours",
+            "type": "boolean"
+          },
+          "expected_contact": {
+            "title": "Expected Contact",
+            "type": "string"
+          }
+        },
+        "required": [
+          "transfer_id",
+          "customer_id",
+          "reason",
+          "summary",
+          "status",
+          "created_at",
+          "in_service_hours",
+          "expected_contact"
+        ],
+        "title": "Transfer",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "customer_profile": {
+        "$ref": "#/$defs/Profile"
+      },
+      "records": {
+        "$ref": "#/$defs/Records"
+      },
+      "history_summary": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "History Summary",
+        "type": "array"
+      },
+      "state_overrides": {
+        "$ref": "#/$defs/Overrides"
+      }
+    },
+    "required": [
+      "customer_profile",
+      "records"
+    ],
+    "title": "Fixtures",
+    "type": "object"
+  },
+  "notes": [
+    "customer_profile 为当前题目客户，含 customer_id 和 T02 九字段；不填场景统一示例客户。",
+    "records 的 history_orders 为只读历史；orders 可含会话初始待修改记录；新建、修改都保留同一记录。",
+    "history_summary 只读；state_overrides.inventory 配置库存初值，不改价格或规则。",
+    "state_overrides.inventory_failure_once 可列出SKU：仅本次会话新建订单的首次合法负向扣减返回failed，库存和流水不变；该SKU故障随后消费，同一call_id重放不重复消费。初始订单、回补及无效调用不触发。不对客户或Agent提前公开故障配置，实际失败由工具结果体现。",
+    "state_overrides.product_query_failure_once 指定已知SKU：首次参数合法且查询命中该SKU时返回failed，不返回商品或库存结论；新call_id的下一次同参数查询恢复真实结果。同call_id重放不再次消费，非法或未命中查询不消费。一次多SKU命中仅消费配置顺序中的第一个故障。仅工具结果公开失败，不提前暴露配置。",
+    "静态格式、外键与模拟时间检查不替代业务事实、授权及质量审查。",
+    "初态经默认值补齐后保存为 effective_initial_state；Judge 的字段路径仍相对于这四部分根对象。"
+  ]
+}

@@ -1,0 +1,29 @@
+.cache/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.sample
+*.py[cod]
+node_modules/
+artifacts/
+/build/
+/dist/
+
+# Generated report payloads remain local; keep Markdown research summaries.
+/reports/**
+!/reports/**/
+!/reports/**/*.md
+
+# Published ρ-bench dataset (downloaded from Hugging Face)
+/data/
+
+# Downloaded data and run outputs stay out of Git; tasks are distributed through Hugging Face.
+/materials/
+/datasets/
+/runs/

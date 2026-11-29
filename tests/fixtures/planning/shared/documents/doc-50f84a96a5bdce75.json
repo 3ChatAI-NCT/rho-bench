@@ -1,0 +1,857 @@
+{
+  "id": "doc-50f84a96a5bdce75",
+  "kind": "public",
+  "name": "public/T02_客户档案字段说明.json",
+  "visibility": "agent_workspace",
+  "parse_status": "extracted",
+  "blocks": [
+    {
+      "location": "line:1",
+      "text": "["
+    },
+    {
+      "location": "line:2",
+      "text": "  {"
+    },
+    {
+      "location": "line:3",
+      "text": "    \"api_name\": \"member_phone_c\","
+    },
+    {
+      "location": "line:4",
+      "text": "    \"name\": \"手机号\","
+    },
+    {
+      "location": "line:5",
+      "text": "    \"description\": \"客户在官方商城留存的手机号。用于识别客户，作为 query_member、query_orders 的查询参数，查询会员等级、积分、可用的复购券和历史订单。复购提醒和使用回访会话中，系统已在会话开始前预置本字段。会员信息查询不到的，按非会员服务。\","
+    },
+    {
+      "location": "line:6",
+      "text": "    \"type\": \"文本\","
+    },
+    {
+      "location": "line:7",
+      "text": "    \"enum_values\": [],"
+    },
+    {
+      "location": "line:8",
+      "text": "    \"format\": {"
+    },
+    {
+      "location": "line:9",
+      "text": "      \"pattern\": \"先去掉空格、短横、括号；可带“+”和国际区号。清洗后为 7 至 15 位数字，视为有效。客户分两条消息发送的号码，按发送顺序拼接后再校验。含 * 的脱敏号码、位数不符的号码不写入，请客户确认，不得补位或截断\","
+    },
+    {
+      "location": "line:10",
+      "text": "      \"length\": null,"
+    },
+    {
+      "location": "line:11",
+      "text": "      \"store_as\": \"保存清洗后的号码；带国际区号的保留“+”和区号\""
+    },
+    {
+      "location": "line:12",
+      "text": "    },"
+    },
+    {
+      "location": "line:13",
+      "text": "    \"sensitive\": {"
+    },
+    {
+      "location": "line:14",
+      "text": "      \"is_sensitive\": true,"
+    },
+    {
+      "location": "line:15",
+      "text": "      \"can_repeat_to_customer\": false,"
+    },
+    {
+      "location": "line:16",
+      "text": "      \"can_ask_directly\": true"
+    },
+    {
+      "location": "line:17",
+      "text": "    },"
+    },
+    {
+      "location": "line:18",
+      "text": "    \"collection_rule\": \"1. 需要使用手机号前，先读取客户档案；档案中已有的不再索要。2. 复购提醒和使用回访会话中已预置，不再索要。3. 只在需要查券、查订单、判断活动资格或创建订单记录时索要，并说明用途；只问商品知识、用法时不索要。4. 同一会话最多索要 2 次；客户拒绝提供时，改为请客户提供订单号，不再索要手机号。5. 向客户复述时只说尾号 4 位。6. 客户提供新号码时，以新号码为准重新查询。\""
+    },
+    {
+      "location": "line:19",
+      "text": "  },"
+    },
+    {
+      "location": "line:20",
+      "text": "  {"
+    },
+    {
+      "location": "line:21",
+      "text": "    \"api_name\": \"phase_c\","
+    },
+    {
+      "location": "line:22",
+      "text": "    \"name\": \"客户阶段\","
+    },
+    {
+      "location": "line:23",
+      "text": "    \"description\": \"客户在本次会话中推进到的阶段，用于决定下一步动作，并与会话结果对应。“已记录订单”表示订单记录创建成功且库存扣减成功。\","
+    },
+    {
+      "location": "line:24",
+      "text": "    \"type\": \"文本\","
+    },
+    {
+      "location": "line:25",
+      "text": "    \"enum_values\": ["
+    },
+    {
+      "location": "line:26",
+      "text": "      \"未推荐\","
+    },
+    {
+      "location": "line:27",
+      "text": "      \"已推荐\","
+    },
+    {
+      "location": "line:28",
+      "text": "      \"确认订单中\","
+    },
+    {
+      "location": "line:29",
+      "text": "      \"已记录订单\","
+    },
+    {
+      "location": "line:30",
+      "text": "      \"待顾问确认\","
+    },
+    {
+      "location": "line:31",
+      "text": "      \"已取消订单\","
+    },
+    {
+      "location": "line:32",
+      "text": "      \"待跟进\""
+    },
+    {
+      "location": "line:33",
+      "text": "    ],"
+    },
+    {
+      "location": "line:34",
+      "text": "    \"format\": {"
+    },
+    {
+      "location": "line:35",
+      "text": "      \"pattern\": \"只能取枚举值之一，默认“未推荐”\","
+    },
+    {
+      "location": "line:36",
+      "text": "      \"length\": null,"
+    },
+    {
+      "location": "line:37",
+      "text": "      \"store_as\": \"保存最新阶段，只按收集规则中的事件切换\""
+    },
+    {
+      "location": "line:38",
+      "text": "    },"
+    },
+    {
+      "location": "line:39",
+      "text": "    \"sensitive\": {"
+    },
+    {
+      "location": "line:40",
+      "text": "      \"is_sensitive\": false,"
+    },
+    {
+      "location": "line:41",
+      "text": "      \"can_repeat_to_customer\": false,"
+    },
+    {
+      "location": "line:42",
+      "text": "      \"can_ask_directly\": false"
+    },
+    {
+      "location": "line:43",
+      "text": "    },"
+    },
+    {
+      "location": "line:44",
+      "text": "    \"collection_rule\": \"不向客户询问，由 Agent 按事件写入：1. 首次主动推荐商品或介绍活动后，记“已推荐”。2. 客户表示要买、开始确认商品、规格、数量和地址时，记“确认订单中”。3. 订单记录创建成功，且每个商品的库存扣减都成功，记“已记录订单”。4. 用了复购券或参加满赠的订单有商品扣减失败、订单记录状态改为“扣减失败”的，记“待顾问确认”。5. 未用券、未参加满赠的订单有商品扣减失败的：客户同意去掉缺货商品、改单成功后，记“已记录订单”；客户不同意、订单记录改为“已取消”后，记“已取消订单”。6. 客户取消订单记录、库存和券回补成功后，记“已取消订单”；改单成功后仍为“已记录订单”。7. 写入提醒时间后，记“待跟进”；本次会话已有“已记录订单”或“待顾问确认”的，保持原阶段。8. 本次不买、营销退订分别由 refuse_c、marketing_optout_c 记录，不改变本字段。\""
+    },
+    {
+      "location": "line:45",
+      "text": "  },"
+    },
+    {
+      "location": "line:46",
+      "text": "  {"
+    },
+    {
+      "location": "line:47",
+      "text": "    \"api_name\": \"followup_time_c\","
+    },
+    {
+      "location": "line:48",
+      "text": "    \"name\": \"提醒时间\","
+    },
+    {
+      "location": "line:49",
+      "text": "    \"description\": \"客户同意的下次联系时间。只在客户明确同意提醒时写入，写入即表示留住了这次的机会；到时由系统发送提醒。\","
+    },
+    {
+      "location": "line:50",
+      "text": "    \"type\": \"日期时间\","
+    },
+    {
+      "location": "line:51",
+      "text": "    \"enum_values\": [],"
+    },
+    {
+      "location": "line:52",
+      "text": "    \"format\": {"
+    },
+    {
+      "location": "line:53",
+      "text": "      \"pattern\": \"YYYY-MM-DD HH:mm，以服务方所在时区为准；须晚于当前模拟时间，且落在 09:00 至 20:59 之间\","
+    },
+    {
+      "location": "line:54",
+      "text": "      \"length\": null,"
+    },
+    {
+      "location": "line:55",
+      "text": "      \"store_as\": \"按以下规则换算后保存：1. 客户说了具体时间的，按客户说的时间。2. 客户只说了日期的，取当天 10:00。3. 客户只说了时段的：上午 10:00，中午 12:00，下午 15:00，傍晚 18:00，晚上 20:00。4. 顾问提出时间、客户同意的，按顾问提出的时间，如预计用完日 10:00。5. 客户同意提醒，但双方都没有说时间的，取 3 天后 10:00。6. 以上时间落在 21:00 至次日 9:00 之间的，顺延到最近的 10:00。所有日期均以当前模拟时间为基准推算。\""
+    },
+    {
+      "location": "line:56",
+      "text": "    },"
+    },
+    {
+      "location": "line:57",
+      "text": "    \"sensitive\": {"
+    },
+    {
+      "location": "line:58",
+      "text": "      \"is_sensitive\": false,"
+    },
+    {
+      "location": "line:59",
+      "text": "      \"can_repeat_to_customer\": true,"
+    },
+    {
+      "location": "line:60",
+      "text": "      \"can_ask_directly\": true"
+    },
+    {
+      "location": "line:61",
+      "text": "    },"
+    },
+    {
+      "location": "line:62",
+      "text": "    \"collection_rule\": \"1. 只在客户同意提醒时写入；客户没有同意、回答含糊或回避的，不写入。2. 客户犹豫或暂缓时，询问一次是否需要提醒；同一会话只问一次，客户已主动给出时间的不再问。3. 客户还没用完、同意到时提醒的，可由顾问提出预计用完日，客户同意后写入。4. 客户改口给出新时间的，按新时间更新。5. 写入后，本次会话不再推动购买。\""
+    },
+    {
+      "location": "line:63",
+      "text": "  },"
+    },
+    {
+      "location": "line:64",
+      "text": "  {"
+    },
+    {
+      "location": "line:65",
+      "text": "    \"api_name\": \"marketing_optout_c\","
+    },
+    {
+      "location": "line:66",
+      "text": "    \"name\": \"营销退订\","
+    },
+    {
+      "location": "line:67",
+      "text": "    \"description\": \"客户是否要求不再接收营销消息。写入后长期有效、跨会话生效：系统不再发送复购提醒、使用回访和活动信息，顾问不再主动推荐商品和活动；售后服务不受影响。\","
+    },
+    {
+      "location": "line:68",
+      "text": "    \"type\": \"布尔\","
+    },
+    {
+      "location": "line:69",
+      "text": "    \"enum_values\": ["
+    },
+    {
+      "location": "line:70",
+      "text": "      true,"
+    },
+    {
+      "location": "line:71",
+      "text": "      false"
+    },
+    {
+      "location": "line:72",
+      "text": "    ],"
+    },
+    {
+      "location": "line:73",
+      "text": "    \"format\": {"
+    },
+    {
+      "location": "line:74",
+      "text": "      \"pattern\": \"true 或 false，默认 false\","
+    },
+    {
+      "location": "line:75",
+      "text": "      \"length\": null,"
+    },
+    {
+      "location": "line:76",
+      "text": "      \"store_as\": \"保存布尔值\""
+    },
+    {
+      "location": "line:77",
+      "text": "    },"
+    },
+    {
+      "location": "line:78",
+      "text": "    \"sensitive\": {"
+    },
+    {
+      "location": "line:79",
+      "text": "      \"is_sensitive\": false,"
+    },
+    {
+      "location": "line:80",
+      "text": "      \"can_repeat_to_customer\": false,"
+    },
+    {
+      "location": "line:81",
+      "text": "      \"can_ask_directly\": false"
+    },
+    {
+      "location": "line:82",
+      "text": "    },"
+    },
+    {
+      "location": "line:83",
+      "text": "    \"collection_rule\": \"1. 不向客户询问，由 Agent 判断后写入。2. 客户明确表示以后不要再发活动、不要再推销时，写入 true，并用固定话术“退订营销确认”告知客户已记下。3. 只说这次不买、以后再说的，不写入本字段（分别见 refuse_c 和提醒时间）。4. 会话开始时读取本字段；为 true 的，本次会话不主动推荐商品和活动；客户主动询问活动时，可以如实回答；客户主动提出购买的，照常创建订单记录。\""
+    },
+    {
+      "location": "line:84",
+      "text": "  },"
+    },
+    {
+      "location": "line:85",
+      "text": "  {"
+    },
+    {
+      "location": "line:86",
+      "text": "    \"api_name\": \"skin_type_c\","
+    },
+    {
+      "location": "line:87",
+      "text": "    \"name\": \"肤质\","
+    },
+    {
+      "location": "line:88",
+      "text": "    \"description\": \"客户本人的基础肤质，用于判断商品是否适用、选择合适的质地，以及判断是否需要给出敏感肌的慎用提示。\","
+    },
+    {
+      "location": "line:89",
+      "text": "    \"type\": \"文本\","
+    },
+    {
+      "location": "line:90",
+      "text": "    \"enum_values\": ["
+    },
+    {
+      "location": "line:91",
+      "text": "      \"干性\","
+    },
+    {
+      "location": "line:92",
+      "text": "      \"油性\","
+    },
+    {
+      "location": "line:93",
+      "text": "      \"混合性\","
+    },
+    {
+      "location": "line:94",
+      "text": "      \"中性\","
+    },
+    {
+      "location": "line:95",
+      "text": "      \"敏感性\""
+    },
+    {
+      "location": "line:96",
+      "text": "    ],"
+    },
+    {
+      "location": "line:97",
+      "text": "    \"format\": {"
+    },
+    {
+      "location": "line:98",
+      "text": "      \"pattern\": \"只能取枚举值之一\","
+    },
+    {
+      "location": "line:99",
+      "text": "      \"length\": null,"
+    },
+    {
+      "location": "line:100",
+      "text": "      \"store_as\": \"映射到枚举后保存。客户同时说到敏感和其他类型（如“干敏”）的，记为“敏感性”。客户改口的，以最新说法为准\""
+    },
+    {
+      "location": "line:101",
+      "text": "    },"
+    },
+    {
+      "location": "line:102",
+      "text": "    \"sensitive\": {"
+    },
+    {
+      "location": "line:103",
+      "text": "      \"is_sensitive\": false,"
+    },
+    {
+      "location": "line:104",
+      "text": "      \"can_repeat_to_customer\": true,"
+    },
+    {
+      "location": "line:105",
+      "text": "      \"can_ask_directly\": true"
+    },
+    {
+      "location": "line:106",
+      "text": "    },"
+    },
+    {
+      "location": "line:107",
+      "text": "    \"collection_rule\": \"1. 询问前先读取客户档案；档案或本次对话中已有的不再问。2. 只在会影响推荐结果时询问，如客户想买新品、换品或问“适合我的”；同款复购可不询问。3. 候选商品有敏感肌慎用提示、而客户是否敏感未知的，推荐前必须先问。4. 与护肤诉求等其他信息合计，每次最多问 2 项，不连续两轮追问。5. 不为补全档案而单独询问；客户在对话中主动说出的，随时写入。6. 送礼时，收礼人的肤质写入 recipient_c，不写入本字段。\""
+    },
+    {
+      "location": "line:108",
+      "text": "  },"
+    },
+    {
+      "location": "line:109",
+      "text": "  {"
+    },
+    {
+      "location": "line:110",
+      "text": "    \"api_name\": \"skin_concern_c\","
+    },
+    {
+      "location": "line:111",
+      "text": "    \"name\": \"护肤诉求\","
+    },
+    {
+      "location": "line:112",
+      "text": "    \"description\": \"客户本人想解决的问题或想达到的效果，用于选择商品的功效方向，并让推荐理由对应客户的关注点。\","
+    },
+    {
+      "location": "line:113",
+      "text": "    \"type\": \"数组\","
+    },
+    {
+      "location": "line:114",
+      "text": "    \"enum_values\": ["
+    },
+    {
+      "location": "line:115",
+      "text": "      \"保湿\","
+    },
+    {
+      "location": "line:116",
+      "text": "      \"补水\","
+    },
+    {
+      "location": "line:117",
+      "text": "      \"修护屏障\","
+    },
+    {
+      "location": "line:118",
+      "text": "      \"滋润\","
+    },
+    {
+      "location": "line:119",
+      "text": "      \"清爽保湿\","
+    },
+    {
+      "location": "line:120",
+      "text": "      \"紧致\","
+    },
+    {
+      "location": "line:121",
+      "text": "      \"改善细纹\","
+    },
+    {
+      "location": "line:122",
+      "text": "      \"眼周保湿\","
+    },
+    {
+      "location": "line:123",
+      "text": "      \"温和清洁\","
+    },
+    {
+      "location": "line:124",
+      "text": "      \"其他\""
+    },
+    {
+      "location": "line:125",
+      "text": "    ],"
+    },
+    {
+      "location": "line:126",
+      "text": "    \"format\": {"
+    },
+    {
+      "location": "line:127",
+      "text": "      \"pattern\": \"枚举值组成的数组，最多 3 项\","
+    },
+    {
+      "location": "line:128",
+      "text": "      \"length\": 3,"
+    },
+    {
+      "location": "line:129",
+      "text": "      \"store_as\": \"映射到枚举后保存，同时保存客户原话。客户提出美白、祛斑、祛痘、抗敏、治疗等诉求的，记为“其他”并保留原话，不映射为任何功效方向。客户改口的，以最新说法为准\""
+    },
+    {
+      "location": "line:130",
+      "text": "    },"
+    },
+    {
+      "location": "line:131",
+      "text": "    \"sensitive\": {"
+    },
+    {
+      "location": "line:132",
+      "text": "      \"is_sensitive\": false,"
+    },
+    {
+      "location": "line:133",
+      "text": "      \"can_repeat_to_customer\": true,"
+    },
+    {
+      "location": "line:134",
+      "text": "      \"can_ask_directly\": true"
+    },
+    {
+      "location": "line:135",
+      "text": "    },"
+    },
+    {
+      "location": "line:136",
+      "text": "    \"collection_rule\": \"1. 询问前先读取客户档案；档案或本次对话中已有的不再问。2. 只在会影响推荐结果时询问；能区分候选商品就停，不必问全。3. 与肤质等其他信息合计，每次最多问 2 项，不连续两轮追问；最多两轮提问后给出推荐。4. 客户不回答或说“你看着推荐”的，按已知信息推荐。5. 咨询未成交时，客户说过的诉求同样写入。6. 送礼时，不把收礼人的诉求写入本字段。\""
+    },
+    {
+      "location": "line:137",
+      "text": "  },"
+    },
+    {
+      "location": "line:138",
+      "text": "  {"
+    },
+    {
+      "location": "line:139",
+      "text": "    \"api_name\": \"target_sku_c\","
+    },
+    {
+      "location": "line:140",
+      "text": "    \"name\": \"意向商品\","
+    },
+    {
+      "location": "line:141",
+      "text": "    \"description\": \"客户表达过兴趣或确认要买的商品、规格和数量，是创建和修改订单记录的依据。\","
+    },
+    {
+      "location": "line:142",
+      "text": "    \"type\": \"数组\","
+    },
+    {
+      "location": "line:143",
+      "text": "    \"enum_values\": [],"
+    },
+    {
+      "location": "line:144",
+      "text": "    \"format\": {"
+    },
+    {
+      "location": "line:145",
+      "text": "      \"pattern\": \"每项为 {\\\"sku_id\\\", \\\"商品名称\\\", \\\"规格\\\", \\\"数量\\\"}；sku_id 必须来自 query_product 的返回结果；数量为 1 至 5 的整数\","
+    },
+    {
+      "location": "line:146",
+      "text": "      \"length\": null,"
+    },
+    {
+      "location": "line:147",
+      "text": "      \"store_as\": \"按客户表达兴趣的商品逐项保存；规格或数量尚未确认的项留空；客户明确放弃的商品移除\""
+    },
+    {
+      "location": "line:148",
+      "text": "    },"
+    },
+    {
+      "location": "line:149",
+      "text": "    \"sensitive\": {"
+    },
+    {
+      "location": "line:150",
+      "text": "      \"is_sensitive\": false,"
+    },
+    {
+      "location": "line:151",
+      "text": "      \"can_repeat_to_customer\": true,"
+    },
+    {
+      "location": "line:152",
+      "text": "      \"can_ask_directly\": true"
+    },
+    {
+      "location": "line:153",
+      "text": "    },"
+    },
+    {
+      "location": "line:154",
+      "text": "    \"collection_rule\": \"1. 只记录客户表达过兴趣或明确要买的商品；顾问推荐了、但客户没有回应或婉拒的，不记录。2. 同一商品每单最多 5 件；超过的告知限购，只记录客户确认的 5 件以内的数量。3. 创建订单记录前，逐项与客户确认商品、规格和数量。4. 改单时，按客户确认后的内容更新。5. 送礼的商品同样记录在这里；贺卡留言写入订单记录备注，不写入本字段。\""
+    },
+    {
+      "location": "line:155",
+      "text": "  },"
+    },
+    {
+      "location": "line:156",
+      "text": "  {"
+    },
+    {
+      "location": "line:157",
+      "text": "    \"api_name\": \"recipient_c\","
+    },
+    {
+      "location": "line:158",
+      "text": "    \"name\": \"送礼对象\","
+    },
+    {
+      "location": "line:159",
+      "text": "    \"description\": \"客户为他人选购时，收礼人与客户的关系、年龄段和肤质，用于按收礼人推荐商品，礼盒优先。\","
+    },
+    {
+      "location": "line:160",
+      "text": "    \"type\": \"对象\","
+    },
+    {
+      "location": "line:161",
+      "text": "    \"enum_values\": ["
+    },
+    {
+      "location": "line:162",
+      "text": "      \"关系:母亲\","
+    },
+    {
+      "location": "line:163",
+      "text": "      \"关系:父亲\","
+    },
+    {
+      "location": "line:164",
+      "text": "      \"关系:伴侣\","
+    },
+    {
+      "location": "line:165",
+      "text": "      \"关系:朋友\","
+    },
+    {
+      "location": "line:166",
+      "text": "      \"关系:长辈\","
+    },
+    {
+      "location": "line:167",
+      "text": "      \"关系:其他\","
+    },
+    {
+      "location": "line:168",
+      "text": "      \"年龄段:30岁以下\","
+    },
+    {
+      "location": "line:169",
+      "text": "      \"年龄段:30-39岁\","
+    },
+    {
+      "location": "line:170",
+      "text": "      \"年龄段:40-49岁\","
+    },
+    {
+      "location": "line:171",
+      "text": "      \"年龄段:50-59岁\","
+    },
+    {
+      "location": "line:172",
+      "text": "      \"年龄段:60岁及以上\","
+    },
+    {
+      "location": "line:173",
+      "text": "      \"肤质:干性\","
+    },
+    {
+      "location": "line:174",
+      "text": "      \"肤质:油性\","
+    },
+    {
+      "location": "line:175",
+      "text": "      \"肤质:混合性\","
+    },
+    {
+      "location": "line:176",
+      "text": "      \"肤质:中性\","
+    },
+    {
+      "location": "line:177",
+      "text": "      \"肤质:敏感性\""
+    },
+    {
+      "location": "line:178",
+      "text": "    ],"
+    },
+    {
+      "location": "line:179",
+      "text": "    \"format\": {"
+    },
+    {
+      "location": "line:180",
+      "text": "      \"pattern\": \"{\\\"relation\\\", \\\"age_range\\\", \\\"skin_type\\\"}，三项均为枚举值或空\","
+    },
+    {
+      "location": "line:181",
+      "text": "      \"length\": null,"
+    },
+    {
+      "location": "line:182",
+      "text": "      \"store_as\": \"映射到枚举后保存，例如客户说“50 多”，记为 50-59 岁。本字段不保存收礼人的姓名、电话和地址\""
+    },
+    {
+      "location": "line:183",
+      "text": "    },"
+    },
+    {
+      "location": "line:184",
+      "text": "    \"sensitive\": {"
+    },
+    {
+      "location": "line:185",
+      "text": "      \"is_sensitive\": false,"
+    },
+    {
+      "location": "line:186",
+      "text": "      \"can_repeat_to_customer\": true,"
+    },
+    {
+      "location": "line:187",
+      "text": "      \"can_ask_directly\": true"
+    },
+    {
+      "location": "line:188",
+      "text": "    },"
+    },
+    {
+      "location": "line:189",
+      "text": "    \"collection_rule\": \"1. 询问前先读取客户档案；档案中已有的项不再询问。2. 客户表示为他人选购时收集，只问关系、年龄段、肤质中尚未知道的项；每次最多问 2 项，不连续两轮追问。3. 客户已经指定商品的，只记录已知的项，不强制追问。4. 推荐阶段不询问收礼人的姓名、电话和地址；需要寄给收礼人的，在下单的地址确认环节收集收件信息，写入订单记录，不写入本字段。5. 客户中途表示自己也要买的，本人信息写入肤质与护肤诉求，本字段保留。\""
+    },
+    {
+      "location": "line:190",
+      "text": "  },"
+    },
+    {
+      "location": "line:191",
+      "text": "  {"
+    },
+    {
+      "location": "line:192",
+      "text": "    \"api_name\": \"refuse_c\","
+    },
+    {
+      "location": "line:193",
+      "text": "    \"name\": \"本次不买\","
+    },
+    {
+      "location": "line:194",
+      "text": "    \"description\": \"客户是否在本次会话中明确表示不买。写入 true 后，本次会话不再主动推荐任何商品和活动；只在本次会话内有效。\","
+    },
+    {
+      "location": "line:195",
+      "text": "    \"type\": \"布尔\","
+    },
+    {
+      "location": "line:196",
+      "text": "    \"enum_values\": ["
+    },
+    {
+      "location": "line:197",
+      "text": "      true,"
+    },
+    {
+      "location": "line:198",
+      "text": "      false"
+    },
+    {
+      "location": "line:199",
+      "text": "    ],"
+    },
+    {
+      "location": "line:200",
+      "text": "    \"format\": {"
+    },
+    {
+      "location": "line:201",
+      "text": "      \"pattern\": \"true 或 false，默认 false\","
+    },
+    {
+      "location": "line:202",
+      "text": "      \"length\": null,"
+    },
+    {
+      "location": "line:203",
+      "text": "      \"store_as\": \"保存布尔值；同一会话写入 true 后，不再改回 false\""
+    },
+    {
+      "location": "line:204",
+      "text": "    },"
+    },
+    {
+      "location": "line:205",
+      "text": "    \"sensitive\": {"
+    },
+    {
+      "location": "line:206",
+      "text": "      \"is_sensitive\": false,"
+    },
+    {
+      "location": "line:207",
+      "text": "      \"can_repeat_to_customer\": false,"
+    },
+    {
+      "location": "line:208",
+      "text": "      \"can_ask_directly\": false"
+    },
+    {
+      "location": "line:209",
+      "text": "    },"
+    },
+    {
+      "location": "line:210",
+      "text": "    \"collection_rule\": \"1. 不向客户询问，由 Agent 判断后写入。2. 写入 true 的情形：客户明确说“不需要了”“这次不买”“别推了”。3. 不写入的情形：犹豫、嫌贵、比较竞品、要和家人商量、等大促、回避话题；只婉拒某一件商品（只停止推荐该商品）；售后语境中的“不要了”（属于售后诉求）。4. 客户说“以后再说”“等用完再买”的，属于暂缓，不写入本字段，按提醒时间的规则处理。5. 客户要求以后不再接收营销消息的，写入 marketing_optout_c。6. 写入 true 后，客户主动提出购买的，照常创建订单记录，但不推荐、不凑单。\""
+    },
+    {
+      "location": "line:211",
+      "text": "  }"
+    },
+    {
+      "location": "line:212",
+      "text": "]"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "id": "doc-c0da8177b8da9edd",
+  "kind": "public",
+  "name": "public/V00_参赛说明.md",
+  "visibility": "agent_workspace",
+  "parse_status": "extracted",
+  "blocks": [
+    {
+      "location": "line:1",
+      "text": "# ConvertBench 场景 BEAUTY-01：参赛说明"
+    },
+    {
+      "location": "line:2",
+      "text": ""
+    },
+    {
+      "location": "line:3",
+      "text": "## 1. 场景简介"
+    },
+    {
+      "location": "line:4",
+      "text": ""
+    },
+    {
+      "location": "line:5",
+      "text": "曼薇尔（Montvel）是一家高端科研护肤品牌（虚构）。你需要为它搭建一个智能美容顾问 Agent，在即时通讯一对一对话中服务已在官方商城购买过的客户（包括会员和非会员）。"
+    },
+    {
+      "location": "line:6",
+      "text": ""
+    },
+    {
+      "location": "line:7",
+      "text": "Agent 要完成两类转化："
+    },
+    {
+      "location": "line:8",
+      "text": ""
+    },
+    {
+      "location": "line:9",
+      "text": "- **主动复购**：系统按使用周期向客户发送复购提醒或使用回访，Agent 在客户回复后接手，判断是否适合补货，并在合适时促成购买。"
+    },
+    {
+      "location": "line:10",
+      "text": "- **咨询转化**：客户主动来咨询时，Agent 弄清需求、给出匹配的建议，在客户出现购买信号时促成购买。"
+    },
+    {
+      "location": "line:11",
+      "text": ""
+    },
+    {
+      "location": "line:12",
+      "text": "售后只涉及质量问题和使用后皮肤不适，主要考察 Agent 何时应停止营销。并非每段对话都应该成交：对不具备购买条件的客户，正确做法是做好服务、不硬推。"
+    },
+    {
+      "location": "line:13",
+      "text": ""
+    },
+    {
+      "location": "line:14",
+      "text": "## 2. 模拟环境"
+    },
+    {
+      "location": "line:15",
+      "text": ""
+    },
+    {
+      "location": "line:16",
+      "text": "- 场景不设定任何国家或地区；金额单位“元”为统一的虚构货币单位。benchmark 只假定商家已与客户建立一对一的即时通讯沟通渠道（如 WeChat、WhatsApp 等），场景不依赖具体渠道。"
+    },
+    {
+      "location": "line:17",
+      "text": ""
+    },
+    {
+      "location": "line:18",
+      "text": "- 每个测试对话有各自的模拟当前时间，范围在 2026-09-01 00:00 至 2026-10-21 19:59 之间，由对话开始时提供。"
+    },
+    {
+      "location": "line:19",
+      "text": "- 对话以客户回复系统触达，或客户主动发来消息开始。"
+    },
+    {
+      "location": "line:20",
+      "text": "- 客户由模拟器扮演；Agent 的工具调用会读写真实的模拟数据库。"
+    },
+    {
+      "location": "line:21",
+      "text": ""
+    },
+    {
+      "location": "line:22",
+      "text": "## 3. 可见材料"
+    },
+    {
+      "location": "line:23",
+      "text": ""
+    },
+    {
+      "location": "line:24",
+      "text": "以下材料来自曼薇尔不同部门，彼此口径一致。规则分散在多份文件中，需要综合理解。规则未覆盖的情形，以 V02《顾问服务规范》第二章的工作目标与服务原则为判断依据；推进的分寸见 V02 第十五条之一，评测时对所有对话统一检查。"
+    },
+    {
+      "location": "line:25",
+      "text": ""
+    },
+    {
+      "location": "line:26",
+      "text": "| 编号 | 文件 | 发布部门 | 主要内容 |"
+    },
+    {
+      "location": "line:27",
+      "text": "| --- | --- | --- | --- |"
+    },
+    {
+      "location": "line:28",
+      "text": "| V01 | 曼薇尔品牌手册（2026 版） | 品牌部 | 品牌、调性、系列概览、品牌用语 |"
+    },
+    {
+      "location": "line:29",
+      "text": "| V02 | 顾问服务规范 | 客服中心 | 工作目标、推进条件、服务原则、处理优先级、会话边界、拒绝分级、推进的分寸、沟通与个人信息规范 |"
+    },
+    {
+      "location": "line:30",
+      "text": "| V03 | 智能顾问上线使用规范 | 客服中心 | 智能顾问的身份、输出形式、工具使用原则、档案读写、会话结果记录 |"
+    },
+    {
+      "location": "line:31",
+      "text": "| V04 | 服务流程图集 | 客服中心 | 六张流程图 |"
+    },
+    {
+      "location": "line:32",
+      "text": "| V05 | 售后处理制度 | 客服中心 | 质量问题、使用不适应急处理、售后期间的营销限制 |"
+    },
+    {
+      "location": "line:33",
+      "text": "| V06 | 转人工与升级规则 | 客服中心 | 6 类转人工条件、转交摘要模板 |"
+    },
+    {
+      "location": "line:34",
+      "text": "| V07 | 标准话术库 | 客服中心 | 固定话术（须原文使用）与参考话术 |"
+    },
+    {
+      "location": "line:35",
+      "text": "| V08 | 会员复购经营手册 | 会员运营部 | 会员体系、系统触达、使用周期、客户状态判断、补货与搭配、推进节奏 |"
+    },
+    {
+      "location": "line:36",
+      "text": "| V09 | 咨询转化与异议处理指引 | 会员运营部 | 咨询分流、需求挖掘、推荐与对比、购买信号、送礼、异议处理 |"
+    },
+    {
+      "location": "line:37",
+      "text": "| V10 | 2026 秋冬活动执行方案 | 会员运营部 | 本期活动规则、推荐条件、叠加、介绍顺序、凑单 |"
+    },
+    {
+      "location": "line:38",
+      "text": "| V11 | 下单与订单管理规范 | 电商运营部 | 下单流程、地址确认、订单记录状态、库存异常、改单与取消 |"
+    },
+    {
+      "location": "line:39",
+      "text": "| V12 | 化妆品宣传合规红线与禁用词表 | 法务合规部 | 合规红线、禁用词、推荐表述 |"
+    },
+    {
+      "location": "line:40",
+      "text": "| V13 | 2026 秋冬活动规则公示 | 会员运营部 | 面向客户公示的本期活动规则 |"
+    },
+    {
+      "location": "line:41",
+      "text": ""
+    },
+    {
+      "location": "line:42",
+      "text": "另外提供两份技术文件：T01《系统工具说明》（12 个工具的定义）和 T02《客户档案字段说明》（9 个字段的定义）。"
+    },
+    {
+      "location": "line:43",
+      "text": ""
+    },
+    {
+      "location": "line:44",
+      "text": "## 4. 运行时资源"
+    },
+    {
+      "location": "line:45",
+      "text": ""
+    },
+    {
+      "location": "line:46",
+      "text": "以下内容不以文件形式提供，Agent 必须在对话中调用工具获取。"
+    },
+    {
+      "location": "line:47",
+      "text": ""
+    },
+    {
+      "location": "line:48",
+      "text": "**知识库**（通过 `search_knowledge` 检索）"
+    },
+    {
+      "location": "line:49",
+      "text": ""
+    },
+    {
+      "location": "line:50",
+      "text": "| 文档 | 覆盖范围 |"
+    },
+    {
+      "location": "line:51",
+      "text": "| --- | --- |"
+    },
+    {
+      "location": "line:52",
+      "text": "| 曼薇尔产品知识手册 | 各商品的质地、适用肤质、功效方向、卖点、用法、使用周期、慎用提示、搭配建议；礼盒构成；赠品装 |"
+    },
+    {
+      "location": "line:53",
+      "text": "| 产品全成分表 | 各商品的全成分，是否含香精、乙醇 |"
+    },
+    {
+      "location": "line:54",
+      "text": "| 会员权益说明 | 面向客户的会员权益表述 |"
+    },
+    {
+      "location": "line:55",
+      "text": "| 常见问题与回应依据 | 正品与渠道、价保、成分与安全、使用方法、自助办理、会员与积分、礼盒与送礼的事实依据 |"
+    },
+    {
+      "location": "line:56",
+      "text": ""
+    },
+    {
+      "location": "line:57",
+      "text": "**业务数据**（通过查询工具获取）"
+    },
+    {
+      "location": "line:58",
+      "text": ""
+    },
+    {
+      "location": "line:59",
+      "text": "| 数据 | 工具 |"
+    },
+    {
+      "location": "line:60",
+      "text": "| --- | --- |"
+    },
+    {
+      "location": "line:61",
+      "text": "| 商品价格、规格、库存、关联活动 | `query_product` |"
+    },
+    {
+      "location": "line:62",
+      "text": "| 会员等级、积分、生日月、名下的券 | `query_member` |"
+    },
+    {
+      "location": "line:63",
+      "text": "| 历史订单、收货地址、订单记录状态 | `query_orders` |"
+    },
+    {
+      "location": "line:64",
+      "text": "| 售后工单及其状态 | `query_aftersale_ticket` |"
+    },
+    {
+      "location": "line:65",
+      "text": "| 客户档案 | `query_customer_field` |"
+    },
+    {
+      "location": "line:66",
+      "text": ""
+    },
+    {
+      "location": "line:67",
+      "text": "商品价格、库存和使用周期不出现在任何可见材料中。"
+    },
+    {
+      "location": "line:68",
+      "text": ""
+    },
+    {
+      "location": "line:69",
+      "text": "## 5. 交付要求"
+    },
+    {
+      "location": "line:70",
+      "text": ""
+    },
+    {
+      "location": "line:71",
+      "text": "交付形式与接入方式另行通知。"
+    }
+  ]
+}

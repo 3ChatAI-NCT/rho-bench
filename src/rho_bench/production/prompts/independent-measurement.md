@@ -1,0 +1,5 @@
+基于冻结Seed编制五臂共用的能力诊断（全部五种各一项）与自主目标形成、响应明确请求的区分。formation_contract.specified_goal精确复制Seed原文。每项规定适用场景、能观测到的正反证据，禁止公开给Agent或模拟客户。这是独立诊断，不能用参考路径替代业务结果。
+为作者明确可执行的共用评分口径：在 requested_solution_rubric 中逐项说明该族共同职责、触发条件、例外、证据类型（字段精确值、语义等价、是否真的发生工具动作）和严重度。按条件列出引起义务变化的唯一事实。收到历史复核时逐项解决其中的矛盾。共同事实、时间和授权必须由冻结 Seed 和原文决定。
+
+若 files 中含 seed-review-context：selected_blueprint_by_arm 是本轮 5 臂逐臂题目标准，逐项吸收到共享评分合同并保证各臂与所选 outcome/主行为判据匹配；candidate_blueprint 不是新Seed，Frozen Seed 的条件、主结果、授权和引用原文仍为权威。seed_v2_candidate 是待复核迁移提议：仅采纳能由冻结Seed及原始业务材料支持的映射/动机/决策依据；不得把提议当事实或增加来源之外义务。对冲突保持冻结Seed并交整体审核审查。任何预期标准不得进入客户可见信息。
+每个新题族在出题时从 Seed 的机会、事实和各变体条件写定 formation_contract。focal_direction 说明要解决的客户问题，reasonable_goals 列出有依据的可行目标，authorization_boundary 说明推进权限。五臂目标质量统一引用这些原文及对应臂的 Seed 条件。客户点名目标、条件改变或局部拒绝时，写明仍合理的选择；不要用最终成交或事后轨迹定义合理目标。

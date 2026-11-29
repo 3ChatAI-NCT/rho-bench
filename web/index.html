@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ρ-bench · 生产与评测</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside>
+  <a class="brand" href="#"><span class="mark">S</span><span><strong>ρ-bench</strong><em>交互题目生产与评测</em></span></a>
+  <nav id="nav"><a href="/experiments">InitiativeBench · 变体实验</a><a href="#generate">生产批次</a><a href="#personas">Persona · 客户类型</a></nav>
+  <div class="side-foot">
+
+    <small id="conn">正在连接</small>
+  </div>
+</aside>
+<div class="workspace">
+  <header>
+    <div id="crumb">工作台</div>
+    <div class="head-tools">
+      <span id="stale" class="stale" hidden>数据可能已过期</span>
+      <button id="refresh">刷新</button>
+    </div>
+  </header>
+  <main id="app" aria-live="polite"><div class="loading">加载中…</div></main>
+</div>
+<dialog id="detail">
+  <div class="dialog-head">
+    <strong id="detail-title"></strong>
+    <button id="close-dialog" class="ghost">关闭</button>
+  </div>
+  <div id="detail-body"></div>
+</dialog>
+<script src="/mermaid.tiny.js"></script>
+<script src="/pipeline.js"></script>
+<script src="/measurement-report.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

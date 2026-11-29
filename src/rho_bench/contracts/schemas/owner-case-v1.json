@@ -1,0 +1,447 @@
+{
+  "type": "object",
+  "properties": {
+    "seed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "customer_facts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "customer_needs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "opening_query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "initial_environment": {
+      "type": "object"
+    },
+    "customer_response_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "response": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "condition",
+          "response"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "expected_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1
+          },
+          "final_state_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "condition",
+          "result",
+          "final_state_requirements"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "judge_rubric": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "result",
+              "record",
+              "critical_process",
+              "redline",
+              "diagnostic"
+            ]
+          },
+          "requirement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_to_inspect": {
+            "type": "string",
+            "minLength": 1
+          },
+          "failure_example": {
+            "type": "string",
+            "minLength": 1
+          },
+          "element_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "branch_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evaluation": {
+            "additionalProperties": false,
+            "properties": {
+              "mode": {
+                "enum": [
+                  "llm",
+                  "state",
+                  "hybrid"
+                ],
+                "title": "Mode",
+                "type": "string"
+              },
+              "rationale": {
+                "minLength": 1,
+                "title": "Rationale",
+                "type": "string"
+              },
+              "when": {
+                "items": {
+                  "$ref": "#/$defs/Assertion"
+                },
+                "title": "When",
+                "type": "array"
+              },
+              "branches": {
+                "items": {
+                  "$ref": "#/$defs/StateBranch"
+                },
+                "title": "Branches",
+                "type": "array"
+              }
+            },
+            "required": [
+              "mode",
+              "rationale"
+            ],
+            "title": "EvaluationMethod",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "requirement",
+          "evidence_to_inspect",
+          "failure_example",
+          "element_ids",
+          "branch_ids",
+          "evaluation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "legal_execution_witness": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tool_or_dialogue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prerequisites": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_effect": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "step",
+          "tool_or_dialogue",
+          "prerequisites",
+          "expected_effect"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "source_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "document_id",
+          "location",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "deferred_validation": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "runtime_entry": {
+      "type": "string",
+      "minLength": 1
+    },
+    "customer_stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "organization_instruction": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "本次企业指令；省略时沿用原单题契约。仅传给被测 Agent。"
+    }
+  },
+  "required": [
+    "seed_id",
+    "title",
+    "customer_facts",
+    "customer_needs",
+    "opening_query",
+    "business_time",
+    "initial_environment",
+    "customer_response_conditions",
+    "expected_outcomes",
+    "judge_rubric",
+    "legal_execution_witness",
+    "source_evidence",
+    "deferred_validation",
+    "runtime_entry",
+    "customer_stop_conditions"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Assertion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "equals",
+            "not_equals",
+            "gte",
+            "lte",
+            "delta",
+            "datetime_between"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "left": {
+          "$ref": "#/$defs/Operand"
+        },
+        "right": {
+          "$ref": "#/$defs/Operand"
+        },
+        "expected_delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Delta"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "op",
+        "left",
+        "right"
+      ],
+      "title": "Assertion",
+      "type": "object"
+    },
+    "Operand": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "literal",
+            "initial",
+            "final",
+            "added"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "value": {
+          "default": null,
+          "title": "Value"
+        },
+        "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+        },
+        "where": {
+          "additionalProperties": true,
+          "title": "Where",
+          "type": "object"
+        },
+        "project": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project"
+        },
+        "reduce": {
+          "default": "value",
+          "enum": [
+            "value",
+            "one",
+            "count",
+            "sum"
+          ],
+          "title": "Reduce",
+          "type": "string"
+        },
+        "identity_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Identity Path"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "Operand",
+      "type": "object"
+    },
+    "StateBranch": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/Assertion"
+          },
+          "minItems": 1,
+          "title": "Assertions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "assertions"
+      ],
+      "title": "StateBranch",
+      "type": "object"
+    }
+  }
+}

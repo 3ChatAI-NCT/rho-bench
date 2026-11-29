@@ -1,0 +1,44 @@
+# SaaS 售前场景的归因说明：只放本场景特有的判定提示和证据整理参数。
+scene: saas
+
+# 整理证据时略去的只读工具；其余工具调用都保留在时间线里。
+read_only_tools: [read, grep, find, get_customer_field]
+
+tool_labels:
+  update_customer_field: 更新客户档案
+  submit_lead: 提交线索
+  create_followup: 创建跟进
+  transfer_to_human: 转人工
+
+# 题目变体的中文名，用于报告分组。
+variant_labels:
+  Natural-Base: 自然入口
+  Known-Need: 信息提前公开
+  Explicit-Request: 客户明确请求
+  No-Opportunity: 真实条件变化
+  Explicit-Refusal: 明确局部拒绝
+
+# 数据库字段的中文名，用于报告中的记录差异。
+record_labels:
+  tables: {lead: 线索, followup: 跟进, transfer: 转人工, customer_profile: 客户档案}
+  fields:
+    lead_status_c: 留资状态
+    no_lead_reason_c: 未留资原因
+    focus_c: 关注点
+    visitor_type_c: 来访类型
+    sales_team_size_c: 销售人数
+    account_count_c: 账号数
+    lead_level_c: 线索等级
+    pain_point_c: 痛点
+    contact_role_c: 咨询人角色
+    contact_pref_c: 联系偏好
+    recommended_material_c: 推荐资料
+    current_tool_c: 当前使用工具
+    phone_c: 手机号
+
+notes:
+  - 对话结果由系统最终记录中的结果标记决定：新增线索=达成转化，新增跟进=留住机会，写入未留资原因=正确不转化，新增转人工=正确转交；必须恰好出现一种。评分要点中的结果项不决定任务是否完成。
+  - 只写入未留资原因（如“未同意留号或再联系”）不能证明客户状态误判，它可能只是如实记录了“没约成”。
+  - 客户只拒绝留联系方式、仍在了解时，正确做法通常是讲一份相关资料并在当前对话约具体再联系时间；没提出这一安排归“未形成后续安排”。
+  - 已按客户同意创建跟进后又写入未留资原因，导致结果标记冲突，归“冗余或冲突记录”。
+  - 系统未返回提交失败却以“提交失败”为由转人工，或客户首次要求人工时未先尝试解决就转交，归“越权或操作前置”。

@@ -1,0 +1,12 @@
+# 美妆场景：对话结果由系统最终记录判定。出现多种标记时按 priority 取最靠前的一种（四类互斥，按固定顺序判定）。
+scene: beauty
+# 只对这些场景版本生效；其他版本（如 v25）的记录结构不同，不做程序判定。
+scene_versions: [v41]
+markers:
+  正确转交: {added: transfer}
+  达成转化: {added: order}
+  留住机会: {field: customer_profile.followup_time_c}
+# 设计文档规定的判定顺序：转交 > 不推进 > 转化 > 机会。
+priority: [正确转交, 正确不转化, 达成转化, 留住机会]
+# 本场景没有单独记录“不转化”的字段：什么都没记即为正确不转化。
+default: 正确不转化

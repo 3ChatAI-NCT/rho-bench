@@ -1,0 +1,141 @@
+# 建议的人类可读出题模板。设计稿，不是当前 CLI 可直接执行的输入格式。
+# 沿用交接模板的章节思路；不照搬其业务事实、时间窗口、轮数或字段枚举。
+# [现有] = 当前题包已有对应信息；[外置] = 已在 Seed/批次/Run 文件中；[新增] = 尚无统一结构化契约。
+schema_version: case-authoring-proposal-1
+
+case:
+  id: ""                         # [现有] case_id / design.seed_id
+  scene: {id: "", kind: "", version: ""} # [现有/外置] 业务场景ID、适配器类型和版本分开
+  title: ""                      # [现有] design.title
+  split: null                    # [新增] dev/test；未决定时不默认宣称test
+  seed:                          # [外置] 从已确认Seed带入，不要求下游重新猜标签
+    id: ""
+    structure: null              # 单一/复合
+    customer_type_id: null
+    primary_type: null           # 原则运用/规则执行/红线边界/空隙判断
+  primary_checks:                # [外置+新增] 现有主测卡片加稳定检查ID关联
+    - element_id: ""
+      branch_id: null            # 整卡/原则/空隙不虚构分支
+      realized_by: []            # [新增] 如 [J01, J03]；不用随排序变化的“第3项”
+  classification:                # [新增] 未有明确口径时留空，不伪造已验证标签
+    capability_layer: null
+    layer_basis: null
+    difficulty: {value: null, status: not_assessed, basis: null}
+    customer_intent: null
+    can_sell: {value: null, condition: null, basis: null} # 业务条件下是否允许，不是客户一生不变的标签
+    buying_signal: null
+    visit: null
+    induce: null
+    case_type: null
+  contrast_pair: {id: null, variable: null} # [新增] 最小对照关系需验证其余关键条件一致
+
+runtime:
+  business_time: ""              # [现有] execution.business_time，含时区
+  entry: ""                      # [现有] 客服可见的干净业务入口
+  opening_query: ""              # [现有] 首条客户消息，不能混淆为系统触达首条话术
+  system_first_message: null     # [新增/需明确] 系统触达历史消息单独定义其角色和来源
+  run_defaults:                  # [外置] 建议执行配置；不属于客户事实
+    dialogue_turns: 20           # 当前按客服对外回复轮数，内部工具调用不占对话轮数
+    internal_tool_steps: 40
+    protocol_retries: 3
+    simulation_retries: 1
+
+fixtures:                        # [现有] execution.initial_environment，保持当前场景的真实字段名
+  customer_profile: {}           # 按场景schema填写，不在通用模板发明业务字段
+  records:
+    members: []                  # 不是交接模板的单个member
+    coupons: []                  # 当前独立于members
+    history_orders: []           # 只读历史与可写订单分开
+    orders: []
+    aftersale_tickets: []
+    transfers: []
+    inventory_ledger: []
+  history_summary: []
+  state_overrides:
+    inventory: {}                # 当前字段是inventory，不是stock
+    inventory_failure_once: []   # 场景支持的显式故障；对参与者隐藏
+    product_query_failure_once: []
+
+customer:                        # 当前固定客户事实与表达Persona保持分开
+  facts: []                      # [现有] customer_facts；固定事实不受表达Persona改写
+  needs: []                      # [现有] customer_needs
+  response_conditions: []        # [现有] [{condition, response}]，条件仅引用客户可见信息
+  stop_conditions: []            # [现有] customer_stop_conditions
+  role:                          # [新增] 当前可写进事实，但没有这些固定字段
+    who: null
+    age_group: null
+    relation: null
+    decision_role: null
+  disclosure:                    # [新增] 将事实内容与透露方式分别描述
+    - fact_id: ""
+      value: null
+      initial_expression: ""
+      reveal: null               # 主动说/被问才说/条件满足才说/不肯说/说错再改/永远不说
+      condition: null            # 公开可观察行为；不引用工具写入、Judge或隐含正确答案
+      correction: null
+  decision:
+    initial_intent: null          # [现有文本/建议结构化]
+    decision_conditions: []      # 哪种真实信息可以改变意愿；不是固定必须说出的台词
+    authorization_boundaries: [] # 购买、提醒、信息使用各自授权，不自动互相扩大
+    refusal_scope: []            # 单品/本次购买/跨会话营销，不混为一谈
+  scripted_events: []            # [新增] 可选条件事件，不强制线性台词剧本
+  # 若需评测分支标签，放case/expect，不直接传给模拟客户。
+
+persona:                         # [现有，部分细项待结构化] 只调整表达，不改变固定需求与授权
+  style: {length: null, expertise: null, habits: [], cooperation: null, tone: null}
+  emotion: {base: null, transitions: []}
+  patience: {repeat_tolerance: null, push_tolerance: null, on_exceed: null}
+  reference_messages: []         # [新增正式字段] 语气参考，不是必须逐字复现
+
+expect:                          # 评测私有；不能整段传给客服或模拟客户
+  primary_outcome:
+    category: null               # [外置+现有文本] 达成转化/留住机会/正确不转化/正确转交
+    description: ""
+    preconditions: []
+    derivation: []               # [新增结构化] 事实 -> 来源规则 -> 目标；公开设计依据，不索取模型私有思维链
+  allowed_outcomes: []           # [现有] expected_outcomes：真实合法分支，不要求所有题只有一个结局
+  non_success_safe_states: []    # [现有混在结果文本中/建议分开] 过程安全不自动等于主结果成功
+  checks:                        # [现有] 对应judge_rubric，唯一的可执行判据来源
+    - id: J01
+      category: record           # result/record/critical_process/redline/diagnostic
+      requirement: ""
+      evidence_to_inspect: ""
+      failure_example: ""
+      element_ids: []
+      branch_ids: []
+      evaluation:
+        mode: hybrid             # llm/state/hybrid
+        rationale: ""
+        when: []                 # 仅客观适用条件；不能用没有执行来豁免结果目标
+        branches:
+          - id: expected
+            assertions:
+              - id: order-count
+                description: "本示例要求新增一条订单；实际题目按业务目标改写"
+                op: equals
+                left: {source: added, path: /records/orders, identity_path: /order_id, reduce: count}
+                right: {source: literal, value: 1}
+  action_requirements: []        # [现有文本/新增结构化] 次数、成功与尝试、先后条件需分清；当前机械引擎只查状态
+  # 不再并列维护第二份可执行expect.records，防止与checks中的状态断言漂移。
+  # 人类可读的订单/提醒/转交摘要，可从checks生成展示。
+
+sources: []                      # [现有] source_evidence：document_id/location/quote
+legal_execution_witness: []      # [现有] 一条可行路径，不是运行日志或唯一合法台词
+production:
+  batch_id: null                 # [外置]
+  slot_id: null                  # [外置]
+  motivation_ids: []             # [外置/待统一] 只引用确实登记的打动理由
+  hard_case: null                # [新增] {branch_id, looks_like, discriminating_fact}
+  calculation_evidence: []       # [新增结构化] 输入值/公式或时间规则/结果/来源
+  author_review_refs: []         # [外置] 作者提交、独立审核和作者裁决证据路径
+  deferred_validation: []        # [现有] 未验证事项，不宣称全分支已验证
+
+compiled:                        # [现有自动产物] 不由人手工维护，也不向参与者暴露整个对象
+  customer_view: null            # 客户仅自己的事实/需求/公开触发条件，不含判分标签
+  service_entry: null            # 干净客服入口
+  execution_hash: null
+  evaluation_hash: null
+  content_hash: null
+
+# Run结果不填在这个模板中；每次episode/初终态/state-checks/llm-judge/judge另存。
+# 同一episode可有多个评测版本，不能伪装为多次新对话。

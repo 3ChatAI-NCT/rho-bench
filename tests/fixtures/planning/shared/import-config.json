@@ -1,0 +1,37 @@
+{
+  "scene_id": "BEAUTY-01",
+  "title": "重构后五题全流程验收：原材料重新导入",
+  "revision": "e2e5-20261028",
+  "inputs": [
+    {
+      "id": "public",
+      "kind": "public",
+      "path": "reports/material-comparison/20261027-v1.1/BEAUTY-01交接包/1_题干素材/01_可见材料",
+      "visibility": "agent_workspace"
+    },
+    {
+      "id": "knowledge",
+      "kind": "knowledge",
+      "path": "reports/material-comparison/20261027-v1.1/BEAUTY-01交接包/1_题干素材/02_运行时材料_知识库",
+      "visibility": "knowledge_tool_only"
+    },
+    {
+      "id": "fixed",
+      "kind": "fixed",
+      "path": "reports/material-comparison/20261027-v1.1/BEAUTY-01交接包/1_题干素材/固定数据与约定",
+      "visibility": "authoring_only"
+    },
+    {
+      "id": "cards",
+      "kind": "cards",
+      "path": "reports/material-comparison/20261027-v1.1/BEAUTY-01交接包/2_附加数据/业务要素库.yaml",
+      "visibility": "authoring_only"
+    },
+    {
+      "id": "motivations",
+      "kind": "motivations",
+      "path": "reports/material-comparison/20261027-v1.1/BEAUTY-01交接包/2_附加数据/打动理由库.yaml",
+      "visibility": "authoring_only"
+    }
+  ]
+}

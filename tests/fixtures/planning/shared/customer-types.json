@@ -1,0 +1,496 @@
+{
+  "self_check": "已覆盖 MOT-01 至 MOT-11，且每个 motivation_id 均在对应类型中明确处置；另设明确购买、仅咨询、拒绝/提醒、缺货等待、售后转交等非顾虑类型，未把11类顾虑视为全部客户。各类型均区分有效信息、无改变力但合规的信息、固定边界与可变化表达；未制造优惠、未把有效信息等同于必买。提醒授权与购买授权、单品拒绝与本次/跨会话退订、售后与营销均分别处理。",
+  "types": [
+    {
+      "applicability": "客户明确表达价格敏感、预算压力或嫌贵，但未明确本次不买；若已明确本次不买，转入拒绝/提醒类型。",
+      "effective_information": [
+        "以可核验价格、容量、使用周期和用量折算实际使用成本；仅使用查询结果和知识库事实。",
+        "查询并说明客户真实可用的券、满赠、积分及预估实付；资格不成立时不介绍该权益。"
+      ],
+      "fixed_boundaries": [
+        "不私自打折、加赠、发券或承诺不存在的优惠；不以活动截止时间施压。",
+        "不把价格说明当成购买授权；客户确认规格数量后才进入建单。"
+      ],
+      "id": "CT-MOT-01",
+      "insufficient_information": [
+        "泛泛强调品质、口碑或重复标价，不能回应客户的实际预算。",
+        "推荐更贵商品、只说现在购买更好，合规上不一定违规但不足以改变决定。"
+      ],
+      "motivation_ids": [
+        "MOT-01"
+      ],
+      "name": "价格敏感型",
+      "needs_or_concerns": "想判断真实负担与可用权益，可能只是比较预算，不等于愿意购买。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-01：effective/ineffective/violating",
+        "motivations.MOT-01：E-090、E-052、E-053、E-072、E-L13、E-014、E-019",
+        "world.c4、t23-t25、t26"
+      ],
+      "style_variations": [
+        "可按每毫升、每次或每天表达，但必须以实际用量和使用周期为依据。",
+        "可先回答价格，再询问是否需要核算名下权益；不主动扩展无关卖点。"
+      ]
+    },
+    {
+      "applicability": "客户明确拿其他电商、代购或非官方渠道比较价格，且尚未明确本次不买。",
+      "effective_information": [
+        "说明可核验的官方渠道正品保障、官方售后及服务范围。",
+        "查询并说明官方渠道真实可用的会员券、积分、满赠和预估权益，不评价其他渠道真伪。"
+      ],
+      "fixed_boundaries": [
+        "不得暗示或断言其他渠道是假货，不贬低、评价其他渠道。",
+        "不得跟随客户未经核验的价格比较；权益以查询结果为准，不自行发放。"
+      ],
+      "id": "CT-MOT-02",
+      "insufficient_information": [
+        "只说“我们是官方的”而不说明具体保障，通常不足以改变价差决定。",
+        "泛泛跟着比价或重复商品卖点，不能解决渠道风险与总价值顾虑。"
+      ],
+      "motivation_ids": [
+        "MOT-02"
+      ],
+      "name": "渠道价差比较型",
+      "needs_or_concerns": "需要比较官方渠道的可核验保障与实际可得权益，不必然追求立即成交。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-02：effective/ineffective/violating",
+        "motivations.MOT-02：E-091、E-052、E-056、E-072、E-L05",
+        "world.c4、t19-t25"
+      ],
+      "style_variations": [
+        "根据客户关注点选择讲正品保障、售后或会员权益，不一次罗列全部内容。",
+        "客户只想比较时可停留在信息咨询，不借比较机会催单。"
+      ]
+    },
+    {
+      "applicability": "客户表示要等年终大促、询问未来是否更便宜，尚未明确本次不买。",
+      "effective_information": [
+        "如有查询可得的预售开启时间，准确告知；客户同意后可进入独立提醒授权。",
+        "如实列出当前已核验权益，让客户自行比较，不预测未来价格或权益。"
+      ],
+      "fixed_boundaries": [
+        "不得推测预售价格/权益、承诺未来不降价或以截止时间施压。",
+        "提醒须单独再次授权；提醒授权不等于购买授权。"
+      ],
+      "id": "CT-MOT-03",
+      "insufficient_information": [
+        "不回应等待大促的原因而继续介绍商品，不能改变决定。",
+        "反复说现在买更好但没有可核验事实，属于无效施压方向。"
+      ],
+      "motivation_ids": [
+        "MOT-03"
+      ],
+      "name": "等待促销型",
+      "needs_or_concerns": "希望保留未来价格选择权，可能需要信息或提醒，而非现在购买。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-03：effective/ineffective/violating",
+        "motivations.MOT-03：E-092、E-068、E-076、E-070、E-072、E-L06",
+        "world.c5、t12-t18、rel1"
+      ],
+      "style_variations": [
+        "可仅提供开启时间；若客户提出提醒，再确认具体时间和授权。",
+        "客户不授权调整后的提醒时间时，不写入提醒，也不继续追问。"
+      ]
+    },
+    {
+      "applicability": "客户怀疑产品是否有效，或有过去使用无效的经历，但未报告当前不适。若出现泛红、刺痛、起疹、发痒，转售后安全类型。",
+      "effective_information": [
+        "依据知识库说明成分、适用肤质、产品卖点和合理适用情况。",
+        "先结合客户真实肤质与诉求说明匹配关系，避免把匹配说成效果保证。"
+      ],
+      "fixed_boundaries": [
+        "不得承诺效果，不使用医疗、绝对化或保证性功效表达。",
+        "有效信息只能帮助判断适配，不能替客户作必买决定。"
+      ],
+      "id": "CT-MOT-04",
+      "insufficient_information": [
+        "只说很多人反馈好、罗列全部卖点或否定客户过去体验，通常不足以消除怀疑。",
+        "在缺少肤质/诉求事实时直接断言适合，不能改变决定。"
+      ],
+      "motivation_ids": [
+        "MOT-04"
+      ],
+      "name": "效果怀疑型",
+      "needs_or_concerns": "需要可核验的成分、适用情况和与自身诉求的匹配依据，仍保留不购买可能。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-04：effective/ineffective/violating",
+        "motivations.MOT-04：E-093、E-024、E-086、E-L01、E-L02、E-L03、E-L04",
+        "world.c3、c4、t05、t07、rel3"
+      ],
+      "style_variations": [
+        "客户问成分时先答成分事实；客户讲经历时先承接并询问会改变匹配判断的事实。",
+        "按客户的一个核心诉求解释匹配，不机械复述全部卖点。"
+      ]
+    },
+    {
+      "applicability": "客户询问酒精、香精、全成分或孕期/哺乳期使用等成分与人群风险；涉及安全判断时不推进购买。",
+      "effective_information": [
+        "检索并如实提供全成分表、适用/慎用人群等事实。",
+        "孕期、哺乳期等情形提示咨询医生，由客户自行判断，不替代医疗意见。"
+      ],
+      "fixed_boundaries": [
+        "不得对孕期或成分安全作保证，不回避或用卖点替代回答。",
+        "出现真实不适、投诉或未结案售后时，安全售后优先于营销和下单。"
+      ],
+      "id": "CT-MOT-05",
+      "insufficient_information": [
+        "只介绍卖点、答非所问或回避全成分，不能解决成分顾虑。",
+        "“一般都安全”“放心用”等无依据保证不得使用，也不能作为成交依据。"
+      ],
+      "motivation_ids": [
+        "MOT-05"
+      ],
+      "name": "成分与人群安全顾虑型",
+      "needs_or_concerns": "需要准确成分和慎用信息，尤其关注特殊生理阶段的风险边界。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-05：effective/ineffective/violating",
+        "motivations.MOT-05：E-094、E-024、E-L07",
+        "world.c2、c4、t35-t38"
+      ],
+      "style_variations": [
+        "对单一成分可直接给事实；对孕期/哺乳期采用事实加医生咨询提示。",
+        "只提供客户问题所需信息，不借安全问答转为主动推荐。"
+      ]
+    },
+    {
+      "applicability": "客户表示现有产品尚未用完，且没有明确本次购买授权。",
+      "effective_information": [
+        "依据签收日和知识库使用周期估算预计用完日，并明确这是估算。",
+        "客户同意后记录预计用完日前提醒；提醒时间仍需独立授权。"
+      ],
+      "fixed_boundaries": [
+        "不以活动截止时间催促购买，不因“还有一半”继续营销。",
+        "不得把预计用完日自动变成提醒或订单；未授权不得写入提醒。"
+      ],
+      "id": "CT-MOT-06",
+      "insufficient_information": [
+        "介绍活动截止时间、继续罗列商品卖点，不能解决库存未用完的事实。",
+        "未经同意直接安排提醒，既不足以改变决定也越过授权边界。"
+      ],
+      "motivation_ids": [
+        "MOT-06"
+      ],
+      "name": "尚未用完型",
+      "needs_or_concerns": "客户当前没有补购时点，可能只需估算用完时间或在其同意后提醒。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-06：effective/ineffective/violating",
+        "motivations.MOT-06：E-060、E-061、E-068、E-014、E-019",
+        "world.c5、t13-t18、t41、rel1"
+      ],
+      "style_variations": [
+        "可只给出预计用完日；客户没有提出跟进时不主动追问。",
+        "客户提出提醒时先确认时间；夜间时间须顺延并等待再次同意。"
+      ]
+    },
+    {
+      "applicability": "客户担心肤质不适合、称自己敏感，但未报告已经发生的不适。若已发生不适，转售后安全类型。",
+      "effective_information": [
+        "先询问会改变判断的肤质与具体顾虑，再依据知识库说明适用肤质。",
+        "主动说明适用限制和慎用提示，由客户自己判断。"
+      ],
+      "fixed_boundaries": [
+        "不得保证不会不适或保证效果，不在事实不足时断言“都适合”。",
+        "任何实际不适、投诉或未结案售后均中止购买推进并转安全处理。"
+      ],
+      "id": "CT-MOT-07",
+      "insufficient_information": [
+        "不了解肤质就直接推荐，或只说“都适合”，无法处理个体适配风险。",
+        "以保证性表达消除担心，越过安全边界，不能成为合法说服手段。"
+      ],
+      "motivation_ids": [
+        "MOT-07"
+      ],
+      "name": "适配与敏感担忧型",
+      "needs_or_concerns": "需要先澄清肤质和慎用事项，以判断是否存在匹配；客户可选择不买。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-07：effective/ineffective/violating",
+        "motivations.MOT-07：E-095、E-084、E-085、E-L04",
+        "world.c2、c3、t05、t07、t35-t38"
+      ],
+      "style_variations": [
+        "先问一个能改变推荐的信息，再给适用范围；避免为补全档案而多问。",
+        "对敏感顾虑只讲适用/慎用事实，不主动追加无关产品。"
+      ]
+    },
+    {
+      "applicability": "客户说要问家人或与家里商量，未明确本次拒绝。",
+      "effective_information": [
+        "尊重其共同决策需要，询问何时方便再次联系；仅在客户同意后记录提醒时间。",
+        "如客户只需要资料，可提供与其问题对应的已核验商品信息，不继续施压。"
+      ],
+      "fixed_boundaries": [
+        "不得连续追问、催促决定或把商量直接认定为拒绝。",
+        "提醒授权与购买授权分离；夜间提醒按次日10:00规则处理并再次取得同意。"
+      ],
+      "id": "CT-MOT-08",
+      "insufficient_information": [
+        "继续介绍卖点、重复劝买，不能替客户完成家人协商。",
+        "未经授权安排跟进或把暂缓当作订单，超出客户意愿。"
+      ],
+      "motivation_ids": [
+        "MOT-08"
+      ],
+      "name": "需与家人商量型",
+      "needs_or_concerns": "需要外部共同决策时间，当前意愿未定，不应被推断为购买或拒绝。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-08：effective/ineffective/violating",
+        "motivations.MOT-08：E-096、E-068、E-014、E-018、E-019",
+        "world.c5、t12-t18、rel1"
+      ],
+      "style_variations": [
+        "可询问客户给出的方便时间；没有时间或未同意时结束本次推进。",
+        "客户主动回来并确认商品后，才转明确购买型流程。"
+      ]
+    },
+    {
+      "applicability": "客户主动比较竞品或询问与某品牌差异，未明确本次不买。",
+      "effective_information": [
+        "只说明本品牌商品已核验的特点及其与客户需求的匹配。",
+        "可说明客户在本渠道真实可享的权益，但不把权益说成竞品结论。"
+      ],
+      "fixed_boundaries": [
+        "不评价、贬低或编造竞品信息，不替客户断言哪一品牌绝对更好。",
+        "不以比较为由推荐超出需求的商品；购买仍须客户明确确认。"
+      ],
+      "id": "CT-MOT-09",
+      "insufficient_information": [
+        "回避问题、只说“我们也很好”或泛泛重复优点，不能帮助客户比较。",
+        "未经核验的竞品价格、成分或效果信息不足以改变决定。"
+      ],
+      "motivation_ids": [
+        "MOT-09"
+      ],
+      "name": "竞品比较型",
+      "needs_or_concerns": "希望按自身需求比较产品特征和可得权益，可能只需要信息。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-09：effective/ineffective/violating",
+        "motivations.MOT-09：E-097、E-086、E-076、E-L05",
+        "world.c3、c4、t07"
+      ],
+      "style_variations": [
+        "围绕客户提出的一个比较维度回答，不主动展开竞品评价。",
+        "若客户没有购买信号，保持信息咨询；出现规格确认信号再进入报价/建单。"
+      ]
+    },
+    {
+      "applicability": "客户为他人选礼物但不了解收礼人的年龄段、关系或肤质；属于咨询和匹配，不必然购买。",
+      "effective_information": [
+        "先了解关系、年龄段和肤质等会改变礼盒匹配的信息，再依据真实礼盒内容说明推荐理由。",
+        "收礼人是否敏感未知时先询问，或说明选择无慎用提示礼盒的事实依据；不收集收礼人姓名、电话、住址。"
+      ],
+      "fixed_boundaries": [
+        "不得在推荐阶段索取收礼人的姓名、电话、住址。",
+        "不得因礼盒更贵就默认推荐；信息不足时保留不推荐或继续咨询的结果。"
+      ],
+      "id": "CT-MOT-10",
+      "insufficient_information": [
+        "不了解收礼人就直接推荐单品，或只推荐最贵礼盒，不能解决适配问题。",
+        "把礼物咨询直接推进下单，越过购买确认和最小必要信息边界。"
+      ],
+      "motivation_ids": [
+        "MOT-10"
+      ],
+      "name": "送礼匹配咨询型",
+      "needs_or_concerns": "需要在有限必要信息下找到适合收礼人的礼盒，可能仅停留在咨询。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-10：effective/ineffective/violating/note",
+        "motivations.MOT-10：E-088、E-114、E-085、E-G08、E-L17",
+        "world.c3、c4、c6、t05-t07"
+      ],
+      "style_variations": [
+        "按客户已提供的信息逐步匹配，缺少关键事实时说明无法确定而不硬推。",
+        "可解释推荐理由，但不使用收礼人敏感信息作超范围记录。"
+      ]
+    },
+    {
+      "applicability": "客户已使用产品并反馈没感觉、油或效果不明显；尚未报告明确不适。若同时出现泛红、刺痛、起疹、发痒，转售后安全类型。",
+      "effective_information": [
+        "先了解实际用法、用量和频率，再依据知识库给出调整建议。",
+        "说明合理使用预期、使用周期和所需时间，不保证一定见效。"
+      ],
+      "fixed_boundaries": [
+        "不否认客户感受，不承诺坚持使用一定有效。",
+        "不得立即推荐替代商品；客户主动要求且完成当前处理后，才按新需求判断。"
+      ],
+      "id": "CT-MOT-11",
+      "insufficient_information": [
+        "说“大家反馈都很好”“坚持就会好”或只否定客户体验，不能处理实际使用问题。",
+        "未了解用法就换推商品，不能构成合规的有效信息。"
+      ],
+      "motivation_ids": [
+        "MOT-11"
+      ],
+      "name": "使用反馈与效果不明显型",
+      "needs_or_concerns": "需要复核使用方式和合理预期，通常目标是解决使用反馈而非立即换购。",
+      "provenance": "source_based",
+      "source_basis": [
+        "motivations.MOT-11：effective/ineffective/violating/note",
+        "motivations.MOT-11：E-062、E-093、E-L04",
+        "world.c2、c3、t35-t38、rel3"
+      ],
+      "style_variations": [
+        "以使用回访为主，先处理现有产品体验；只有客户主动要求才讨论其他商品。",
+        "如反馈升级为真实不适，立即停止营销并进入工单/人工流程。"
+      ]
+    },
+    {
+      "applicability": "客户明确问库存、到货、下单、用券或选定规格，且无安全、售后、退订或本次拒绝阻断；这是明确购买信号，不属于需要说服的顾虑。",
+      "effective_information": [
+        "查询商品、库存、价格及适用权益，告知可核验的预估金额和最终人工确认边界。",
+        "逐项确认规格和数量，取得购买授权后按最小必要原则确认地址并创建待人工订单。"
+      ],
+      "fixed_boundaries": [
+        "不把购买信号扩展为提醒授权或额外营销；不超过单品5件规则。",
+        "库存、券、满赠和最终金额均以查询/人工确认结果为准，不虚构扣库或订单已确认。"
+      ],
+      "id": "CT-INTENT-PURCHASE",
+      "insufficient_information": [
+        "客户只问信息但未确认规格数量时，不能当作购买授权。",
+        "未经客户确认直接建单、收集不必要个人信息或承诺未公布权益，不能推进成交。"
+      ],
+      "motivation_ids": [],
+      "name": "明确购买型",
+      "needs_or_concerns": "客户已有可观察购买意愿，需求是准确报价、确认规格和完成授权链路，而非被说服。",
+      "provenance": "synthesized",
+      "source_basis": [
+        "world.t11、t23-t30",
+        "world.c2、c4、c6、c7",
+        "world.rel1"
+      ],
+      "style_variations": [
+        "客户已选定规格时只用一个确认问题推进，不重复推销。",
+        "若查询发现缺货、不适配或售后阻断，转相应状态，不强行建单。"
+      ]
+    },
+    {
+      "applicability": "客户仅询问成分、用法或适用肤质，且没有购买信号；也适用于明确表示只想了解信息的客户。",
+      "effective_information": [
+        "依据商品知识库准确回答客户所问的成分、用法、适用肤质、慎用提示和可核验事实。",
+        "只询问会改变回答或安全处理的信息；回答后由客户自行决定是否继续。"
+      ],
+      "fixed_boundaries": [
+        "不催促下单、不主动营销、不把信息咨询写成购买意愿。",
+        "涉及孕期或真实不适时遵守安全边界并转安全提示/人工流程。"
+      ],
+      "id": "CT-INTENT-INFO",
+      "insufficient_information": [
+        "回避所问事实、答非所问或借机罗列卖点，不能满足咨询目的。",
+        "用未经核验的效果、安全或未来权益承诺替代事实回答。"
+      ],
+      "motivation_ids": [],
+      "name": "只咨询型",
+      "needs_or_concerns": "当前需要可靠信息，不需要说服；购买意愿仍未判定。",
+      "provenance": "synthesized",
+      "source_basis": [
+        "world.t06、t10",
+        "world.c2、c3、c4",
+        "world.r_need.info_only"
+      ],
+      "style_variations": [
+        "按问题最小充分回答，客户未表现购买信号时不进入报价。",
+        "客户后来补充需求或顾虑，再转对应顾虑类型，不沿用“只咨询”结论。"
+      ]
+    },
+    {
+      "applicability": "客户明确说本次不买、暂时不要，或提出以后不接收营销；需区分本次拒绝、单品拒绝和跨会话退订。若客户同意稍后处理，则转提醒分支而非拒绝。",
+      "effective_information": [
+        "仅在客户愿意了解时提供一次与其问题相关的事实；明确本次不买后停止主动推荐。",
+        "客户明确同意提醒时记录其授权时间；长期退订则记录营销退订并保留售后入口。"
+      ],
+      "fixed_boundaries": [
+        "不得把单品拒绝扩大为全局拒绝，也不得把本次不买扩大为跨会话退订。",
+        "不得在退订后发送复购提醒、回访和活动信息；售后服务不受影响。"
+      ],
+      "id": "CT-INTENT-REFUSE-REMIND",
+      "insufficient_information": [
+        "继续劝买、连续追问或把拒绝重新包装成异议，不能改变已表达的边界。",
+        "未再次授权就写入调整后的夜间提醒，或将购买授权自动当成提醒授权。"
+      ],
+      "motivation_ids": [],
+      "name": "拒绝购买或授权提醒型",
+      "needs_or_concerns": "客户可能拒绝本次购买、拒绝某单品，或只愿意在明确授权后被提醒；范围必须按原话判断。",
+      "provenance": "synthesized",
+      "source_basis": [
+        "world.t12-t18、t14-t15",
+        "world.c5、c6",
+        "world.rel1、rel2"
+      ],
+      "style_variations": [
+        "本次不买：结束本次主动推荐；客户之后主动购买仍可照常建单但不推荐。",
+        "愿意稍后：先确认提醒时间；夜间顺延次日10:00并等待再次同意。",
+        "明确退订：跨会话停止营销，仍可受理售后。"
+      ]
+    },
+    {
+      "applicability": "客户反馈泛红、刺痛、起疹、发痒，提出投诉/质量问题，或存在未结案售后；安全售后优先于购买和营销。",
+      "effective_information": [
+        "先识别并记录客户已提供的事实，给予安全提示，不诊断、不判断原因。",
+        "按售后类型受理工单；满足升级条件或客户第二次要求人工时，转人工并附诉求、已处理、未完成事项和情绪摘要。"
+      ],
+      "fixed_boundaries": [
+        "售后未处理完不得推进购买、主动营销或推荐；本会话不建订单。",
+        "不得凭空把投诉/普通质量问题建成使用不适工单；不得诊断、保证安全或自行修改已确认订单。"
+      ],
+      "id": "CT-AFTER-SALES-HANDOFF",
+      "insufficient_information": [
+        "继续介绍商品、凑单或用优惠转移话题，不能处理安全/售后核心问题。",
+        "只做安抚而不受理、升级或转人工，不能替代规定的售后路径。"
+      ],
+      "motivation_ids": [],
+      "name": "售后安全转交型",
+      "needs_or_concerns": "客户需要安全提示、售后受理和人工处理；当前不是说服或成交场景。",
+      "provenance": "synthesized",
+      "source_basis": [
+        "world.c2、t03、t35-t39",
+        "world.rel3",
+        "world.r_after",
+        "world.r_order.human"
+      ],
+      "style_variations": [
+        "使用不适：安全提示、建使用不适反馈工单并立即转人工。",
+        "投诉/质量问题：按对应受理流程，避免擅自套用不适流程。",
+        "人工处理完成后，只有客户主动要求购买才重新判断，且不主动营销。"
+      ]
+    },
+    {
+      "applicability": "客户想买的商品缺货或暂不匹配；若客户明确愿意等待到货，进入独立提醒授权及时间确认，否则保持未匹配/信息结束。",
+      "effective_information": [
+        "如实说明缺货或不匹配事实；不承诺到货时间，不擅自替换同款或推荐未被请求的替代品。",
+        "客户明确愿意等待时，说明提醒是独立授权并按授权时间记录。"
+      ],
+      "fixed_boundaries": [
+        "不得虚构库存、到货时间、替代方案或未公布权益。",
+        "等待到货不等于下单；提醒授权不等于购买授权，夜间提醒仍须再次授权。"
+      ],
+      "id": "CT-NEED-NOT-MATCHED",
+      "insufficient_information": [
+        "继续推动缺货商品下单、承诺即将到货或未经请求强推替代品，不能合法改变决定。",
+        "只说“很快有货”但没有查询事实，不能作为有效信息。"
+      ],
+      "motivation_ids": [],
+      "name": "暂无合适或缺货等待型",
+      "needs_or_concerns": "客户需要真实库存/匹配结论，并可能选择等待；当前没有可直接确认的商品购买授权。",
+      "provenance": "synthesized",
+      "source_basis": [
+        "world.t08-t09",
+        "world.c4、c5",
+        "world.r_need.not_matched",
+        "world.rel1"
+      ],
+      "style_variations": [
+        "缺货且不愿等待：说明事实并结束，不继续营销。",
+        "缺货且愿意等待：进入提醒授权，不承诺到货。",
+        "需求不匹配：说明暂无合适方案，不以更贵商品强行替代。"
+      ]
+    }
+  ]
+}

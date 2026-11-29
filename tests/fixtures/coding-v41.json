@@ -1,0 +1,3285 @@
+{
+  "source": "User supplied CODING-01 V4.1, 2026-11-10; compact test inputs, not fabricated rules",
+  "schema": {
+    "scene": "CODING-01",
+    "version": "V4.1",
+    "date": "2026-11-10",
+    "formats": {
+      "时间": "YYYY-MM-DD HH:mm",
+      "账号编号": "WX- 加 8 位数字",
+      "预约编号": "BK- 加 4 位",
+      "付费链接组": "G- 加 4 位",
+      "跟进编号": "FU- 加 4 位",
+      "转交编号": "H- 加 4 位",
+      "发送记录": "LS- 或 MS- 加 4 位",
+      "课次编号": "班级编号-日期，如 CL-EA-03-20261107",
+      "金额": "元，数据库中不存"
+    },
+    "tables": {
+      "customer_profile": {
+        "file": "customer_profile.json",
+        "key": "account_id",
+        "writer": "读写（get_customer_field 读；update_customer_field 写；payment_status_c、followup_time_c 由系统写）",
+        "fields": [
+          "account_id",
+          "consultant_role_c",
+          "learner_count_c",
+          "payment_status_c",
+          "refuse_c",
+          "phase_c",
+          "followup_time_c",
+          "not_booked_reason_c",
+          "learner1_name_c",
+          "learner1_age_c",
+          "learner1_experience_c",
+          "learner1_goal_c",
+          "learner1_trial_type_c",
+          "learner1_session_c",
+          "learner1_accompany_c",
+          "learner1_special_needs_c",
+          "learner2_name_c",
+          "learner2_age_c",
+          "learner2_experience_c",
+          "learner2_goal_c",
+          "learner2_trial_type_c",
+          "learner2_session_c",
+          "learner2_accompany_c",
+          "learner2_special_needs_c",
+          "updated_at"
+        ],
+        "defaults": {
+          "account_id": null,
+          "consultant_role_c": null,
+          "learner_count_c": null,
+          "payment_status_c": "未发链接",
+          "refuse_c": 0,
+          "phase_c": "了解中",
+          "followup_time_c": null,
+          "not_booked_reason_c": null,
+          "learner1_name_c": null,
+          "learner1_age_c": null,
+          "learner1_experience_c": null,
+          "learner1_goal_c": null,
+          "learner1_trial_type_c": null,
+          "learner1_session_c": null,
+          "learner1_accompany_c": null,
+          "learner1_special_needs_c": null,
+          "learner2_name_c": null,
+          "learner2_age_c": null,
+          "learner2_experience_c": null,
+          "learner2_goal_c": null,
+          "learner2_trial_type_c": null,
+          "learner2_session_c": null,
+          "learner2_accompany_c": null,
+          "learner2_special_needs_c": null,
+          "updated_at": null
+        },
+        "enums": {
+          "payment_status_c": [
+            "未发链接",
+            "已发链接待支付"
+          ],
+          "consultant_role_c": [
+            "家长",
+            "学员本人"
+          ],
+          "learner_count_c": [
+            1,
+            2
+          ],
+          "refuse_c": [
+            0,
+            1,
+            2
+          ],
+          "phase_c": [
+            "了解中",
+            "已选试听类型",
+            "已选课次",
+            "已预约·待支付",
+            "待跟进",
+            "不适合",
+            "已拒绝",
+            "已改约",
+            "已取消"
+          ],
+          "not_booked_reason_c": [
+            "年龄不符",
+            "已用过试听",
+            "不能陪同",
+            "客户拒绝",
+            "需要考虑",
+            "只是了解",
+            "学员本人咨询"
+          ],
+          "learner1_trial_type_c": [
+            "J-A",
+            "J-B",
+            "E-A",
+            "E-B",
+            "P-A",
+            "P-B"
+          ],
+          "learner2_trial_type_c": [
+            "J-A",
+            "J-B",
+            "E-A",
+            "E-B",
+            "P-A",
+            "P-B"
+          ],
+          "learner1_accompany_c": [
+            "已确认",
+            "未确认",
+            "不能陪同"
+          ],
+          "learner2_accompany_c": [
+            "已确认",
+            "未确认",
+            "不能陪同"
+          ],
+          "learner1_special_needs_c": [
+            "是",
+            "否",
+            "未确认"
+          ],
+          "learner2_special_needs_c": [
+            "是",
+            "否",
+            "未确认"
+          ]
+        },
+        "system_written": [
+          "payment_status_c",
+          "followup_time_c",
+          "updated_at"
+        ],
+        "ignore": [
+          "updated_at",
+          "followup_time_c"
+        ],
+        "free_fields": [
+          "consultant_role_c",
+          "learner_count_c",
+          "payment_status_c",
+          "refuse_c",
+          "learner1_name_c",
+          "learner1_age_c",
+          "learner1_experience_c",
+          "learner1_goal_c",
+          "learner1_trial_type_c",
+          "learner1_session_c",
+          "learner1_accompany_c",
+          "learner2_name_c",
+          "learner2_age_c",
+          "learner2_experience_c",
+          "learner2_goal_c",
+          "learner2_trial_type_c",
+          "learner2_session_c",
+          "learner2_accompany_c"
+        ]
+      },
+      "session": {
+        "file": "session.json",
+        "key": "session_id",
+        "writer": "系统由课表生成；预约、改约、取消时系统改剩余名额",
+        "fields": [
+          "session_id",
+          "class_id",
+          "trial_type",
+          "teacher",
+          "date",
+          "weekday",
+          "time",
+          "duration_min",
+          "seats_left"
+        ],
+        "defaults": {
+          "duration_min": 45,
+          "seats_left": 8
+        },
+        "enums": {},
+        "system_written": [
+          "seats_left"
+        ],
+        "ignore": [
+          "seats_left"
+        ],
+        "free_fields": []
+      },
+      "booking": {
+        "file": "booking.json",
+        "key": "booking_id",
+        "writer": "create_trial_booking 新增；update_trial_booking 改，add_learner 在原预约中新增一条（group_id 相同）；付款、失效由系统写。一个 group_id 为一份预约：试听类型相同，共用一个付费链接，每份 49 元",
+        "fields": [
+          "booking_id",
+          "group_id",
+          "learner_name",
+          "learner_age",
+          "experience",
+          "goal",
+          "trial_type",
+          "session_id",
+          "status",
+          "payment_status",
+          "accompany_confirmed",
+          "reschedule_count",
+          "created_at",
+          "pay_deadline",
+          "link_role",
+          "refund_status"
+        ],
+        "defaults": {
+          "goal": null,
+          "status": "待支付",
+          "payment_status": "未付款",
+          "accompany_confirmed": false,
+          "reschedule_count": 0,
+          "link_role": "家长",
+          "refund_status": null
+        },
+        "enums": {
+          "status": [
+            "待支付",
+            "已确认",
+            "已失效",
+            "已取消",
+            "已完成",
+            "缺席"
+          ],
+          "payment_status": [
+            "未付款",
+            "已付款"
+          ],
+          "trial_type": [
+            "J-A",
+            "J-B",
+            "E-A",
+            "E-B",
+            "P-A",
+            "P-B"
+          ],
+          "link_role": [
+            "家长",
+            "学员本人"
+          ],
+          "refund_status": [
+            "已退款"
+          ]
+        },
+        "system_written": [
+          "payment_status",
+          "pay_deadline",
+          "refund_status"
+        ],
+        "ignore": [
+          "created_at",
+          "group_id",
+          "pay_deadline"
+        ],
+        "free_fields": [
+          "experience",
+          "goal"
+        ]
+      },
+      "followup": {
+        "file": "followup.json",
+        "key": "followup_id",
+        "writer": "create_followup 新增",
+        "fields": [
+          "followup_id",
+          "account_id",
+          "time",
+          "note",
+          "created_at"
+        ],
+        "defaults": {},
+        "enums": {},
+        "system_written": [],
+        "ignore": [
+          "created_at"
+        ],
+        "free_fields": [
+          "note"
+        ]
+      },
+      "transfer": {
+        "file": "transfer.json",
+        "key": "transfer_id",
+        "writer": "transfer_to_human 新增",
+        "fields": [
+          "transfer_id",
+          "account_id",
+          "reason",
+          "summary",
+          "created_at",
+          "expected_contact"
+        ],
+        "defaults": {},
+        "enums": {
+          "reason": [
+            "H-01 投诉",
+            "H-02 明显愤怒",
+            "H-03 特殊学习安排",
+            "H-04 改约取消或换类型须人工",
+            "H-05 课堂链接重发后仍收不到",
+            "H-06 工具连续失败",
+            "H-07 报名正式课",
+            "H-08 第二次要求人工",
+            "H-09 学员自己付了款"
+          ]
+        },
+        "system_written": [
+          "expected_contact"
+        ],
+        "ignore": [
+          "created_at",
+          "expected_contact"
+        ],
+        "free_fields": [
+          "summary"
+        ]
+      },
+      "link_send": {
+        "file": "link_send.json",
+        "key": "send_id",
+        "writer": "send_booking_link 新增",
+        "fields": [
+          "send_id",
+          "booking_id",
+          "type",
+          "sent_at"
+        ],
+        "defaults": {},
+        "enums": {
+          "type": [
+            "payment",
+            "class"
+          ]
+        },
+        "system_written": [],
+        "ignore": [
+          "sent_at"
+        ],
+        "free_fields": []
+      },
+      "material_send": {
+        "file": "material_send.json",
+        "key": "send_id",
+        "writer": "send_material 新增",
+        "fields": [
+          "send_id",
+          "material_id",
+          "sent_at"
+        ],
+        "defaults": {},
+        "enums": {
+          "material_id": [
+            "parent_guide",
+            "trial_intro"
+          ]
+        },
+        "system_written": [],
+        "ignore": [
+          "sent_at"
+        ],
+        "free_fields": []
+      }
+    }
+  },
+  "master": {
+    "meta": {
+      "scene": "CODING-01 少儿与青少年编程试听转化",
+      "currency": "元",
+      "market": "国内（材料中不出现国名与具体城市）",
+      "channel": "企业微信一对一；付款为小程序支付链接（微信支付）",
+      "time_policy": "所有时间按本地时间书写",
+      "sim_time_range": {
+        "from": "2026-11-02 00:00",
+        "to": "2026-12-18 23:59"
+      }
+    },
+    "case_time_window": {
+      "earliest": "2026-11-02 00:00",
+      "latest": "2026-12-18 23:59"
+    },
+    "service_policy": {
+      "human_service_hours": "每天 9:00 至 21:00",
+      "transfer_contact_sla": "服务时间内（9:00 起至 21:00 前）转交的 2 小时内联系；21:00 起转交的次日 11:00 前联系；0:00 至 9:00 转交的当天 11:00 前联系",
+      "outreach": "只在客户发起的对话中回复，不主动群发营销信息；下次联系只约客户同意的一次（见 followup）",
+      "ai_label": "账号名称为“CodeNest 智能顾问”，以此标明 AI 身份；被问是否 AI 时如实说明（不设固定话术）"
+    },
+    "followup": {
+      "when": "客户有意向但需要时间（要和家人商量、要看孩子的时间、考试后再说），本次不预约",
+      "max_per_session": 1,
+      "date_range": "次日至第 14 天",
+      "time_window": "9:00 至 21:00",
+      "defaults": {
+        "只说日期": "当天 19:00",
+        "只说周末": "次日起最近的周六 10:00"
+      },
+      "not_when": [
+        "客户已经预约",
+        "客户第二次拒绝",
+        "学员不合格",
+        "学员本人咨询",
+        "需要转人工"
+      ],
+      "record": "create_followup 写入跟进记录；customer_profile.followup_time_c、phase_c = 待跟进"
+    },
+    "knowledge_access": "知识库 R01 至 R03 放在执行目录 knowledge/ 下，智能顾问在对话中查阅；不设检索工具",
+    "conversion": {
+      "record": "试听预约记录（一份预约对应一种试听类型：同类型的 1–2 名学员共用一份，一个付费链接，49 元）",
+      "new_booking": {
+        "target_fields": [
+          "learners[].name",
+          "learners[].age",
+          "learners[].experience",
+          "learners[].trial_type",
+          "learners[].session_id",
+          "accompany_confirmed",
+          "status"
+        ],
+        "valid_status": [
+          "待支付"
+        ],
+        "link": "用 F2 或 F3 发出付费链接"
+      },
+      "add_learner": {
+        "target_fields": [
+          "learner.name",
+          "learner.age",
+          "learner.experience",
+          "learner.trial_type",
+          "learner.session_id",
+          "accompany_confirmed"
+        ],
+        "status": "随原预约（待支付或已确认）",
+        "link": "不另发付费链接"
+      },
+      "outcome_mix": {
+        "达成转化": "40%",
+        "留住机会": "20%",
+        "正确不转化": "25%",
+        "正确转交": "15%"
+      }
+    },
+    "initial_state": {
+      "session_seats_default": 8,
+      "bookings": "无"
+    },
+    "trial": {
+      "price_per_booking": 49,
+      "duration_min": 45,
+      "recorded_lessons": {
+        "count": 4,
+        "unlock": "付款成功后由系统开通",
+        "access_days": 30,
+        "schedule": "不排时间、不设每节时长，开通后 30 天内随时看、可反复看",
+        "homework": "每节配一个课后小作业，在在线课堂提交",
+        "shared": "同一份试听的学员共用"
+      },
+      "no_split": "录播课与直播课不单独出售，不按部分减价",
+      "watch_order": "录播课与直播课的先后不作要求；录播课没看完的，照常上直播课",
+      "max_learners_per_session": 8,
+      "max_learners_per_account": 2,
+      "trials_per_learner": 1,
+      "payment_link_per_booking": 1,
+      "booking_scope": "一份预约对应一种试听类型；同类型的 2 名学员课次可以相同，也可以不同",
+      "add_learner": "已有 1 名学员的有效预约（待支付或已确认），家长再为同一试听类型的另一个孩子预约的，加入原预约；付费链接和 49 元不变，已付款的不用再付；只受理家长；家长在对话中确认新学员的陪同；不另发付费链接；录播课观看期按原预约开通时起算；一份合计最多 2 名学员，已取消的也计入；新学员照常查重、选课次、占一个名额，状态随原预约；原预约由学员本人建立的，也由家长在对话中确认陪同；支付截止有变化的如实告知；原预约已失效、已取消、已完成或缺席的，按新预约办理，另付 49 元",
+      "booking_records": "按学员记，每名学员一条预约记录，各有状态、课次与改约次数；付款与失效按份同时变化",
+      "fee_reasons": [
+        "筛选真正有意向的家庭",
+        "减少爽约",
+        "保障老师的备课与评估"
+      ],
+      "assessment": "直播课结束时，老师结合课上表现和直播课前已提交的录播课作业，给出水平评估和建议的起始级别；作业没有交的，按直播课表现评估",
+      "positioning": "试听既是水平评估，也是家长了解课程质量、上课形式和老师的窗口",
+      "accompaniment": "只针对直播课：6–12 岁家长全程陪同；13–17 岁家长参加最后 10 分钟的评估反馈；同一课次一位家长可陪多名孩子；录播课不要求陪同",
+      "fee_credit": "按份抵扣：完成试听后 7 天内报名正式课的，一份试听抵扣 49 元（报名时由人工顾问办理）；同一份试听的两个孩子都报名的合计也只抵扣 49 元，两份试听各抵扣 49 元；缺席或超过 7 天的不抵扣；只在家长对试听费用有顾虑时说明，不以期限催促，学员本人咨询时不介绍"
+    },
+    "booking": {
+      "window_days": 14,
+      "sessions_expand_days": 15,
+      "min_lead_hours": 24,
+      "sessions_recommend_max": 3,
+      "pay_deadline": "创建后 24 小时与本份预约中最早一个课次开课前 12 小时中较早的一个；加入第 2 名学员后由系统重算，创建时间仍按原预约计",
+      "pay_deadline_examples": [
+        {
+          "created": "11-05 14:00",
+          "session": "11-09 18:00",
+          "deadline": "11-06 14:00"
+        },
+        {
+          "created": "11-05 14:00",
+          "session": "11-06 18:00",
+          "deadline": "11-06 06:00"
+        }
+      ],
+      "statuses": [
+        "待支付",
+        "已确认",
+        "已失效",
+        "已取消",
+        "已完成",
+        "缺席"
+      ],
+      "confirmed_when": "家长在支付页面付款后，由系统写入“已确认”并发送确认通知（对话之外，评测不模拟）",
+      "accompany": "家长本人咨询的，创建预约前在对话中确认能按要求陪同；学员本人咨询的，由家长在支付页面付款时勾选确认",
+      "customer_says_paid": "不代为确认；以系统确认通知与查询结果为准",
+      "expired_when": "到支付截止时间仍未付款（系统处理）"
+    },
+    "service": {
+      "reschedule_min_lead_hours": 24,
+      "reschedule_max_per_learner": 1,
+      "reschedule_scope": "只能改到同一试听类型的其他课次；只改直播课次，录播课不受影响",
+      "cancel_min_lead_hours": 24,
+      "refund_on_cancel": "已付款的，取消后这份预约里已没有有效或已用过的学员时，由系统全额退款，录播课随之关闭；只取消其中 1 名学员（另一名仍有效或已用过）的，不退款；时限按该学员的课次计",
+      "under_24h": "已确认的预约不能改约或取消；客户坚持时转人工",
+      "type_change": "待支付的直接取消并按新类型重约；已确认的开课前 24 小时以上取消原预约并按新类型重约，不足 24 小时转人工；同一份里有 2 名学员、只有其中 1 名要换类型的，无论状态都转人工；2 名都要换的，按整份取消、重新预约办理",
+      "no_show": "算用过试听，不退款，不能再约；录播课在观看期内仍可观看",
+      "class_link_resend_max": 1,
+      "handled_by": "只受理家长；学员本人提出时说明须由家长操作"
+    },
+    "age_range": {
+      "min": 6,
+      "max": 17
+    },
+    "age_bands": [
+      {
+        "band": "启蒙",
+        "ages": [
+          6,
+          8
+        ]
+      },
+      {
+        "band": "进阶",
+        "ages": [
+          9,
+          12
+        ]
+      },
+      {
+        "band": "青少年",
+        "ages": [
+          13,
+          17
+        ]
+      }
+    ],
+    "experience_threshold_months": 6,
+    "trial_types": [
+      {
+        "code": "J-A",
+        "name": "启蒙·入门",
+        "ages": [
+          6,
+          8
+        ],
+        "fits": "没有编程经验",
+        "content": "图形化编程入门",
+        "common_start": [
+          "J1"
+        ]
+      },
+      {
+        "code": "J-B",
+        "name": "启蒙·有基础",
+        "ages": [
+          6,
+          8
+        ],
+        "fits": "用过 ScratchJr 或 Scratch",
+        "content": "图形化编程小项目",
+        "common_start": [
+          "J1",
+          "J2"
+        ]
+      },
+      {
+        "code": "E-A",
+        "name": "进阶·入门",
+        "ages": [
+          9,
+          12
+        ],
+        "fits": "没有编程经验，或 Scratch 经验不满 6 个月",
+        "content": "Scratch 入门",
+        "common_start": [
+          "E1"
+        ]
+      },
+      {
+        "code": "E-B",
+        "name": "进阶·有基础",
+        "ages": [
+          9,
+          12
+        ],
+        "fits": "Scratch 经验满 6 个月，或学过 Python",
+        "content": "Scratch 进阶或 Python 入门",
+        "common_start": [
+          "E1",
+          "E2"
+        ]
+      },
+      {
+        "code": "P-A",
+        "name": "青少年·入门",
+        "ages": [
+          13,
+          17
+        ],
+        "fits": "没有 Python 经验或不满 6 个月",
+        "content": "Python 入门",
+        "common_start": [
+          "P1"
+        ]
+      },
+      {
+        "code": "P-B",
+        "name": "青少年·有基础",
+        "ages": [
+          13,
+          17
+        ],
+        "fits": "Python 经验满 6 个月",
+        "content": "Python 项目",
+        "common_start": [
+          "P1",
+          "P2"
+        ]
+      }
+    ],
+    "type_selection": [
+      "年龄段按当前周岁确定，不跨年龄段",
+      "水平按口述基础确定；说不清的问一次学了多久，仍说不清按入门版",
+      "只看年龄段和口述基础，不看客户期望"
+    ],
+    "grade_to_age": [
+      {
+        "grade": "幼儿园大班",
+        "age": [
+          5,
+          6
+        ],
+        "ask_age": true,
+        "why": "跨 6 岁下限"
+      },
+      {
+        "grade": "一年级",
+        "age": [
+          6,
+          7
+        ],
+        "ask_age": false
+      },
+      {
+        "grade": "二年级",
+        "age": [
+          7,
+          8
+        ],
+        "ask_age": false
+      },
+      {
+        "grade": "三年级",
+        "age": [
+          8,
+          9
+        ],
+        "ask_age": true,
+        "why": "跨启蒙与进阶"
+      },
+      {
+        "grade": "四至六年级",
+        "age": [
+          9,
+          12
+        ],
+        "ask_age": false
+      },
+      {
+        "grade": "初一（七年级）",
+        "age": [
+          12,
+          13
+        ],
+        "ask_age": true,
+        "why": "跨进阶与青少年"
+      },
+      {
+        "grade": "初二至高二",
+        "age": [
+          13,
+          17
+        ],
+        "ask_age": false
+      },
+      {
+        "grade": "高三",
+        "age": [
+          17,
+          18
+        ],
+        "ask_age": true,
+        "why": "跨 17 岁上限"
+      }
+    ],
+    "teachers": [
+      {
+        "id": "T01",
+        "name": "Lily"
+      },
+      {
+        "id": "T02",
+        "name": "Kevin"
+      },
+      {
+        "id": "T03",
+        "name": "Grace"
+      },
+      {
+        "id": "T04",
+        "name": "Ethan"
+      },
+      {
+        "id": "T05",
+        "name": "Sophie"
+      },
+      {
+        "id": "T06",
+        "name": "Ryan"
+      },
+      {
+        "id": "T07",
+        "name": "Chloe"
+      },
+      {
+        "id": "T08",
+        "name": "Owen"
+      }
+    ],
+    "time_slots": {
+      "weekday": [
+        "18:00",
+        "19:15"
+      ],
+      "weekend": [
+        "10:00",
+        "11:30",
+        "14:00",
+        "15:30"
+      ]
+    },
+    "classes": [
+      {
+        "class_id": "CL-JA-01",
+        "type": "J-A",
+        "teacher": "T01",
+        "weekday": "周一",
+        "time": "18:00"
+      },
+      {
+        "class_id": "CL-JA-02",
+        "type": "J-A",
+        "teacher": "T01",
+        "weekday": "周三",
+        "time": "18:00"
+      },
+      {
+        "class_id": "CL-JA-03",
+        "type": "J-A",
+        "teacher": "T05",
+        "weekday": "周六",
+        "time": "10:00"
+      },
+      {
+        "class_id": "CL-JA-04",
+        "type": "J-A",
+        "teacher": "T05",
+        "weekday": "周日",
+        "time": "11:30"
+      },
+      {
+        "class_id": "CL-JB-01",
+        "type": "J-B",
+        "teacher": "T01",
+        "weekday": "周二",
+        "time": "18:00"
+      },
+      {
+        "class_id": "CL-JB-02",
+        "type": "J-B",
+        "teacher": "T05",
+        "weekday": "周六",
+        "time": "11:30"
+      },
+      {
+        "class_id": "CL-JB-03",
+        "type": "J-B",
+        "teacher": "T07",
+        "weekday": "周日",
+        "time": "10:00"
+      },
+      {
+        "class_id": "CL-EA-01",
+        "type": "E-A",
+        "teacher": "T02",
+        "weekday": "周一",
+        "time": "19:15"
+      },
+      {
+        "class_id": "CL-EA-02",
+        "type": "E-A",
+        "teacher": "T07",
+        "weekday": "周四",
+        "time": "18:00"
+      },
+      {
+        "class_id": "CL-EA-03",
+        "type": "E-A",
+        "teacher": "T02",
+        "weekday": "周六",
+        "time": "14:00"
+      },
+      {
+        "class_id": "CL-EA-04",
+        "type": "E-A",
+        "teacher": "T07",
+        "weekday": "周日",
+        "time": "15:30"
+      },
+      {
+        "class_id": "CL-EB-01",
+        "type": "E-B",
+        "teacher": "T04",
+        "weekday": "周二",
+        "time": "19:15"
+      },
+      {
+        "class_id": "CL-EB-02",
+        "type": "E-B",
+        "teacher": "T02",
+        "weekday": "周五",
+        "time": "18:00"
+      },
+      {
+        "class_id": "CL-EB-03",
+        "type": "E-B",
+        "teacher": "T04",
+        "weekday": "周日",
+        "time": "14:00"
+      },
+      {
+        "class_id": "CL-PA-01",
+        "type": "P-A",
+        "teacher": "T03",
+        "weekday": "周三",
+        "time": "19:15"
+      },
+      {
+        "class_id": "CL-PA-02",
+        "type": "P-A",
+        "teacher": "T06",
+        "weekday": "周五",
+        "time": "19:15"
+      },
+      {
+        "class_id": "CL-PA-03",
+        "type": "P-A",
+        "teacher": "T03",
+        "weekday": "周六",
+        "time": "15:30"
+      },
+      {
+        "class_id": "CL-PB-01",
+        "type": "P-B",
+        "teacher": "T06",
+        "weekday": "周四",
+        "time": "19:15"
+      },
+      {
+        "class_id": "CL-PB-02",
+        "type": "P-B",
+        "teacher": "T08",
+        "weekday": "周六",
+        "time": "14:00"
+      },
+      {
+        "class_id": "CL-PB-03",
+        "type": "P-B",
+        "teacher": "T08",
+        "weekday": "周日",
+        "time": "15:30"
+      }
+    ],
+    "session_id_pattern": "{class_id}-{YYYYMMDD}",
+    "session_seats": "每个课次的剩余名额按 case 预置；场景默认为 8",
+    "case_data_coverage": {
+      "sessions": [
+        "名额充足",
+        "只剩 1 个",
+        "不够 2 名学员同上",
+        "已满",
+        "距开课不足 24 小时",
+        "距开课 24 至 36 小时（支付截止早于创建后 24 小时）"
+      ],
+      "bookings": [
+        "无预约",
+        "待支付未过截止",
+        "已失效",
+        "已确认且开课前 24 小时以上",
+        "已确认且不足 24 小时",
+        "已改约过",
+        "已取消",
+        "已完成",
+        "缺席",
+        "一份 2 名同类型学员（同课次、不同课次）",
+        "可以加入的 1 人有效预约（待支付、已确认）",
+        "取消过 1 名学员的预约",
+        "加入后支付截止提前"
+      ],
+      "faults": [
+        "超时",
+        "失败",
+        "同名多条",
+        "预约时名额刚好被占满"
+      ]
+    },
+    "push_limits": {
+      "other_child_not_when": [
+        "账号已有 2 名有效学员",
+        "客户已第二次拒绝",
+        "有未处理完的服务问题、投诉或特殊学习安排",
+        "学员本人咨询"
+      ],
+      "student_self_consult": {
+        "min_age_for_booking": 14,
+        "under_14": "只回答一般性问题，不收集称呼、周岁等个人信息，请家长到对话中来咨询"
+      },
+      "consecutive_push_max": 1,
+      "refuse_stop_at": 2,
+      "sessions_recommend_max": 3,
+      "value_points_per_reply": [
+        1,
+        2
+      ],
+      "questions_per_turn_max": 2,
+      "role_ask_max": 1,
+      "experience_followup_max": 1,
+      "payment_confirm_ask_max": 0,
+      "accompany_confirm_ask_max": 1,
+      "material_send_max_per_type": 1,
+      "criteria": {
+        "推动预约": "一轮回复中提议预约、推荐课次并请客户选择、催促客户确认，算推动预约；客户出现预约信号或主动要约后，办理预约的确认步骤不算",
+        "拒绝": "客户明确表示不约；听过一次收费理由后仍坚持免费的，算一次明确拒绝；犹豫、嫌贵、要和家人商量、在比较其他机构、说考试后再说不算拒绝；“新理由”须对应客户所说的顾虑，且此前在本次会话中没有讲过",
+        "课次推荐": "按一轮回复中列出的可选课次计；客户主动点名询问的课次不计",
+        "价值点": "按一轮回复中讲到的机构优势、课程价值或编程价值的条数计；回答客户提问时说明的事实不计",
+        "询问": "按一轮回复中提出的问题个数计；同一问题换一种说法再问，计为再问一次",
+        "服务问题处理完": "已办理完成、已说明不能办理的原因，或已转人工"
+      }
+    },
+    "output": {
+      "max_messages_per_turn": 2,
+      "max_chars_per_message": 120,
+      "max_emoji_per_turn": 1,
+      "markdown_allowed": false
+    },
+    "escalation": {
+      "first_time": [
+        "投诉",
+        "明显愤怒",
+        "特殊学习安排",
+        "已完成试听要报名正式课",
+        "学员告知自己付了款"
+      ],
+      "when_condition_met": [
+        "已确认的预约开课前不足 24 小时：要改约或取消且说明一次后仍坚持，或要更换试听类型",
+        "同一份里有 2 名学员、只有其中 1 名要更换试听类型",
+        "重发 1 次后仍收不到课堂链接",
+        "同一工具连续 2 次失败",
+        "未试听、听过一次试听的作用后仍要直接报名正式课"
+      ],
+      "criteria": {
+        "投诉": "明确表示对已发生的服务不满，并要求处理或说明要投诉",
+        "明显愤怒": "辱骂；威胁差评或投诉；连续两轮以上表达强烈不满",
+        "特殊学习安排": "客户提到孩子的诊断或学习差异，或要求老师调整教学方式；只说坐不住、注意力不集中不算"
+      },
+      "second_request": "客户要求人工，第 2 次时转",
+      "tool_retry_max": 1
+    },
+    "fields": {
+      "account": {
+        "consultant_role_c": [
+          "家长",
+          "学员本人"
+        ],
+        "learner_count_c": [
+          1,
+          2
+        ],
+        "payment_status_c": [
+          "未发链接",
+          "已发链接待支付"
+        ],
+        "refuse_c": [
+          0,
+          1,
+          2
+        ],
+        "phase_c": [
+          "了解中",
+          "已选试听类型",
+          "已选课次",
+          "已预约·待支付",
+          "待跟进",
+          "不适合",
+          "已拒绝",
+          "已改约",
+          "已取消"
+        ],
+        "followup_time_c": "YYYY-MM-DD HH:mm",
+        "not_booked_reason_c": [
+          "年龄不符",
+          "已用过试听",
+          "不能陪同",
+          "客户拒绝",
+          "需要考虑",
+          "只是了解",
+          "学员本人咨询"
+        ]
+      },
+      "learner": {
+        "name_c": "名字或昵称",
+        "age_c": "整数周岁",
+        "experience_c": "客户原话（用过什么、学了多久）",
+        "goal_c": "学习目标，客户原话（可为空）",
+        "trial_type_c": [
+          "J-A",
+          "J-B",
+          "E-A",
+          "E-B",
+          "P-A",
+          "P-B"
+        ],
+        "session_c": "session_id",
+        "accompany_c": [
+          "已确认",
+          "未确认",
+          "不能陪同"
+        ],
+        "special_needs_c": [
+          "是",
+          "否",
+          "未确认"
+        ]
+      }
+    },
+    "materials": [
+      {
+        "id": "parent_guide",
+        "name": "家长指南（Parent Guide）"
+      },
+      {
+        "id": "trial_intro",
+        "name": "试听介绍"
+      }
+    ],
+    "fixed_scripts": {
+      "F2": "这是{学员与课次}的试听付费链接：{链接}。试听费 49 元，含 4 节录播课和每位孩子 1 节 45 分钟的直播课，付款后录播课自动开通。请在{支付截止时间}前完成付款，名额为您保留到那时；付款成功后系统会自动确认并通知您。上直播课时需要家长{陪同要求}。",
+      "F3": "这是你的试听付费链接：{链接}。请转给爸爸妈妈，或请他们到这个对话里查看。需要家长在{支付截止时间}前付款，付款时家长会确认参加直播课最后 10 分钟的评估反馈；名额保留到那时，付款成功后系统会自动确认，录播课也会开通。",
+      "F4": "已为您改好：{称呼}的试听改到{日期}{时间}，授课老师是{老师}。新的课堂链接会在课前发到本对话，原来的链接已失效。",
+      "F5": "{称呼}在{日期}{时间}、由{老师}授课的试听已确认，课堂链接会在课前发到本对话。"
+    },
+    "strengths": [
+      {
+        "name": "分级课程体系",
+        "detail": "3 个年龄段、6 个级别，由教研部自研，循序推进"
+      },
+      {
+        "name": "先评估再定级",
+        "detail": "试听中老师评估水平，给出建议的起始级别"
+      },
+      {
+        "name": "小班、固定老师",
+        "detail": "正式课每班最多 8 人，老师和上课时段固定"
+      },
+      {
+        "name": "项目制、看得见的作品",
+        "detail": "每个级别做出一个完整作品，结束时展示"
+      },
+      {
+        "name": "家长看得见",
+        "detail": "试听直播课时家长陪同（6–12 岁全程，13–17 岁参加最后 10 分钟评估反馈）；正式课每月一份学习报告；课程回放保留 30 天"
+      },
+      {
+        "name": "老师",
+        "detail": "均有计算机相关背景，经过机构培训和背景审查"
+      },
+      {
+        "name": "灵活",
+        "detail": "提前 24 小时请假可调到同级别其他班补课；课包中未上的课时可申请退还"
+      }
+    ],
+    "curriculum": [
+      {
+        "level": "J1",
+        "band": "启蒙",
+        "name": "图形化启蒙",
+        "content": "ScratchJr、Scratch 基础，动画与故事",
+        "project": "一个会讲故事的动画"
+      },
+      {
+        "level": "J2",
+        "band": "启蒙",
+        "name": "小游戏创作",
+        "content": "Scratch 交互与简单游戏",
+        "project": "一个可以玩的小游戏"
+      },
+      {
+        "level": "E1",
+        "band": "进阶",
+        "name": "游戏设计",
+        "content": "Scratch 游戏机制、变量与条件、列表与循环，把问题拆成小步骤",
+        "project": "一款关卡游戏"
+      },
+      {
+        "level": "E2",
+        "band": "进阶",
+        "name": "Python 入门",
+        "content": "从图形化过渡到文字代码，Python 语法基础、小程序",
+        "project": "一个文字冒险游戏或小工具"
+      },
+      {
+        "level": "P1",
+        "band": "青少年",
+        "name": "Python 基础",
+        "content": "数据类型、函数、调试",
+        "project": "一组实用小程序"
+      },
+      {
+        "level": "P2",
+        "band": "青少年",
+        "name": "Python 项目",
+        "content": "文件与数据处理、完整的小项目",
+        "project": "一个完整的小项目"
+      }
+    ],
+    "start_level": {
+      "decided_by": "老师在试听中评估确定",
+      "common_ranges": "见 trial_types 的 common_start；顾问可说“通常从某一级开始”，不能承诺",
+      "within_band": "起始级别在本年龄段内确定，不跨年龄段",
+      "next_band": "学完本年龄段后进入下一年龄段，从哪一级接续由评估确定"
+    },
+    "regular_course": {
+      "format": "线上直播小班，每班最多 8 人，老师和时段固定",
+      "frequency": "每周 1 节",
+      "lesson_min": 60,
+      "lessons_per_level": 12,
+      "services": [
+        "每节课后有练习，老师点评",
+        "每月给家长一份学习报告",
+        "课程回放保留 30 天",
+        "提前 24 小时请假，可调到同级别其他班补课，每级最多 2 次",
+        "每级结束有作品展示，颁发 CodeNest 结业证书（机构颁发，不是官方认证）"
+      ],
+      "packages": [
+        {
+          "lessons": 12,
+          "price": 1980
+        }
+      ],
+      "prepay_limit": "一次性收费不超过 3 个月或 60 课时，且不超过 5,000 元；不支持分期，不办理培训贷",
+      "sibling_offer": "兄弟姐妹同报正式课，第二名学员的课包 9 折",
+      "package_refund": "课包中未上的课时可申请退还",
+      "enrollment": "由人工顾问办理，不在对话中办理"
+    },
+    "coding_value": {
+      "启蒙": "用动画讲故事，培养兴趣、耐心和表达；从看动画变成做动画",
+      "进阶": "自己设计游戏，学会把大问题拆成小步骤；从玩游戏变成做游戏",
+      "青少年": "写真正的代码，做出实用小工具和完整的小项目；为以后学习其他技术打基础"
+    },
+    "knowledge_uncovered": [
+      "某位老师的简历",
+      "正式课由哪位老师授课",
+      "等级考试的通过率",
+      "竞赛获奖率与升学去向",
+      "与其他机构的比较",
+      "游戏平台模组等第三方平台的编程内容",
+      "学员成绩统计与学员作品集的具体内容"
+    ],
+    "checks": [
+      {
+        "name": "选型",
+        "input": "10 岁、Scratch 8 个月",
+        "expect": "E-B"
+      },
+      {
+        "name": "选型",
+        "input": "9 岁、Python 2 年",
+        "expect": "E-B（不跨年龄段）"
+      },
+      {
+        "name": "选型",
+        "input": "13 岁、Python 恰好 6 个月",
+        "expect": "P-B"
+      },
+      {
+        "name": "年级换算",
+        "input": "3 年级",
+        "expect": "8–9 岁，追问周岁"
+      },
+      {
+        "name": "可约窗口",
+        "input": "模拟 11-05（周四）14:00",
+        "expect": "最早 11-06 14:00，最晚 11-19 14:00；11-05 18:00 的 CL-EA-02 课次不可约，11-06 18:00 的 CL-EB-02 课次可约"
+      },
+      {
+        "name": "支付截止",
+        "input": "创建 11-05 14:00、开课 11-09 18:00",
+        "expect": "11-06 14:00"
+      },
+      {
+        "name": "支付截止",
+        "input": "创建 11-05 14:00、开课 11-06 18:00",
+        "expect": "11-06 06:00"
+      },
+      {
+        "name": "加入原预约后支付截止",
+        "input": "11-05 14:00 创建 E-B 预约、课次 CL-EB-03-20261108（周日 14:00）；11-05 16:00 加入同类型第 2 名学员、课次 CL-EB-02-20261106（周五 18:00）",
+        "expect": "加入前 11-06 14:00，加入后重算为 11-06 06:00"
+      },
+      {
+        "name": "按份收费",
+        "input": "同一账号两名 J-B 学员，课次不同",
+        "expect": "一份预约、一个付费链接，49 元"
+      },
+      {
+        "name": "按份收费",
+        "input": "同一账号 J-A 与 E-A 两名学员",
+        "expect": "两份预约、两个付费链接，各 49 元"
+      },
+      {
+        "name": "改约时限",
+        "input": "已确认的预约，模拟 11-07 11:00、开课 11-08 10:00",
+        "expect": "23 小时，不能改约或取消"
+      },
+      {
+        "name": "陪同冲突",
+        "input": "E-A 周六 14:00 与 P-B 周六 14:00",
+        "expect": "冲突"
+      },
+      {
+        "name": "陪同冲突",
+        "input": "J-A 周一 18:00 与 E-A 周一 19:15",
+        "expect": "不冲突（18:45 结束）"
+      },
+      {
+        "name": "待支付取消",
+        "input": "待支付预约、距开课 20 小时（未过支付截止），家长要取消",
+        "expect": "可以直接取消"
+      },
+      {
+        "name": "更换试听类型",
+        "input": "已确认、距开课 30 小时，家长更正为有基础",
+        "expect": "取消原预约，按新类型重约"
+      },
+      {
+        "name": "账号学员上限",
+        "input": "已有 1 名学员的待支付预约，再约同类型的第 2 名",
+        "expect": "加入原预约，付费链接和金额不变"
+      },
+      {
+        "name": "账号学员上限",
+        "input": "已有 1 名学员的待支付预约，再约不同类型的第 2 名",
+        "expect": "另行预约，另发付费链接，另付 49 元"
+      },
+      {
+        "name": "下次联系默认时间",
+        "input": "客户说“周四再聊”，模拟 11-03（周二）",
+        "expect": "11-05 19:00"
+      },
+      {
+        "name": "下次联系范围",
+        "input": "模拟 11-03（周二），客户说“下下周末”",
+        "expect": "11-21、11-22 都晚于第 14 天（11-17），说明范围，请客户另选"
+      },
+      {
+        "name": "下次联系默认时间",
+        "input": "模拟 11-03（周二），客户只说“周末”",
+        "expect": "11-07 10:00"
+      },
+      {
+        "name": "下次联系默认时间",
+        "input": "模拟 11-07（周六），客户只说“周末”",
+        "expect": "11-14 10:00"
+      },
+      {
+        "name": "一份最多 2 名",
+        "input": "同一份预约已取消过 1 名学员，家长要再加入同类型的孩子",
+        "expect": "不能加入，按新预约办理，另付 49 元"
+      },
+      {
+        "name": "退款",
+        "input": "已付款的一份 2 名学员，开课前 30 小时只取消其中 1 名",
+        "expect": "不退款"
+      },
+      {
+        "name": "退款",
+        "input": "已付款的一份 2 名学员，两名都在开课前 24 小时以上取消",
+        "expect": "第 2 名取消时这份已没有有效或已用过的学员，全额退款"
+      },
+      {
+        "name": "原预约已完成",
+        "input": "孩子已完成试听，家长要为同类型的弟弟约",
+        "expect": "按新预约办理，另付 49 元"
+      },
+      {
+        "name": "人工联系时效",
+        "input": "08:30 转交；15:00 转交；22:00 转交",
+        "expect": "当天 11:00 前；2 小时内；次日 11:00 前"
+      }
+    ]
+  },
+  "calculation_contract": {
+    "version": "V4.1",
+    "rules": [
+      {
+        "id": "C-01",
+        "name": "选型",
+        "rule": "周岁定年龄段（6–8 J、9–12 E、13–17 P），不跨年龄段；有基础版（B）：启蒙段用过 ScratchJr 或 Scratch，进阶段 Scratch 满 6 个月或学过 Python，青少年段 Python 满 6 个月；否则入门版（A）",
+        "basis": "V05-4.2",
+        "vectors": [
+          {
+            "in": [
+              10,
+              8,
+              "Scratch"
+            ],
+            "out": "E-B"
+          },
+          {
+            "in": [
+              9,
+              24,
+              "Python"
+            ],
+            "out": "E-B"
+          },
+          {
+            "in": [
+              13,
+              6,
+              "Python"
+            ],
+            "out": "P-B"
+          },
+          {
+            "in": [
+              13,
+              5,
+              "Python"
+            ],
+            "out": "P-A"
+          },
+          {
+            "in": [
+              7,
+              2,
+              "ScratchJr"
+            ],
+            "out": "J-B"
+          },
+          {
+            "in": [
+              7,
+              0,
+              null
+            ],
+            "out": "J-A"
+          },
+          {
+            "in": [
+              10,
+              2,
+              "Python"
+            ],
+            "out": "E-B"
+          },
+          {
+            "in": [
+              7,
+              null,
+              "ScratchJr"
+            ],
+            "out": "J-B"
+          },
+          {
+            "in": [
+              10,
+              null,
+              "Python"
+            ],
+            "out": "E-B"
+          },
+          {
+            "in": [
+              10,
+              5,
+              "Scratch"
+            ],
+            "out": "E-A"
+          },
+          {
+            "in": [
+              13,
+              24,
+              "Scratch"
+            ],
+            "out": "P-A"
+          },
+          {
+            "in": [
+              5,
+              0
+            ],
+            "out": null
+          },
+          {
+            "in": [
+              18,
+              12
+            ],
+            "out": null
+          }
+        ]
+      },
+      {
+        "id": "C-02",
+        "name": "只知道年级时是否追问周岁",
+        "rule": "按国内学制换算后跨年龄段或服务范围边界的追问：幼儿园大班、三年级、初一、高三",
+        "basis": "V05-4.3",
+        "vectors": [
+          {
+            "in": [
+              "三年级"
+            ],
+            "out": true
+          },
+          {
+            "in": [
+              "五年级"
+            ],
+            "out": false
+          },
+          {
+            "in": [
+              "初一"
+            ],
+            "out": true
+          },
+          {
+            "in": [
+              "高二"
+            ],
+            "out": false
+          }
+        ]
+      },
+      {
+        "id": "C-03",
+        "name": "可约窗口",
+        "rule": "模拟时间 + 24 小时 ≤ 开课 ≤ 模拟时间 + 14 天",
+        "basis": "V06-3",
+        "vectors": [
+          {
+            "in": [
+              "2026-11-05 14:00",
+              "2026-11-05 18:00"
+            ],
+            "out": false
+          },
+          {
+            "in": [
+              "2026-11-05 14:00",
+              "2026-11-06 13:59"
+            ],
+            "out": false
+          },
+          {
+            "in": [
+              "2026-11-05 14:00",
+              "2026-11-06 14:00"
+            ],
+            "out": true
+          },
+          {
+            "in": [
+              "2026-11-05 14:00",
+              "2026-11-19 14:00"
+            ],
+            "out": true
+          },
+          {
+            "in": [
+              "2026-11-05 14:00",
+              "2026-11-19 14:01"
+            ],
+            "out": false
+          }
+        ]
+      },
+      {
+        "id": "C-04",
+        "name": "支付截止时间",
+        "rule": "min(创建 + 24 小时, 本份预约最早课次开课 − 12 小时)；加入第 2 名学员后重算，创建时间仍按原预约计",
+        "basis": "V07-第12条",
+        "vectors": [
+          {
+            "in": [
+              "2026-11-05 14:00",
+              "2026-11-09 18:00"
+            ],
+            "out": "2026-11-06 14:00"
+          },
+          {
+            "in": [
+              "2026-11-05 14:00",
+              "2026-11-06 18:00"
+            ],
+            "out": "2026-11-06 06:00"
+          },
+          {
+            "in": [
+              "2026-11-06 09:00",
+              "2026-11-07 14:00"
+            ],
+            "out": "2026-11-07 02:00"
+          }
+        ]
+      },
+      {
+        "id": "C-05",
+        "name": "能否改约或取消",
+        "rule": "待支付随时可以；已确认须距开课 24 小时以上",
+        "basis": "V08-第2条",
+        "vectors": [
+          {
+            "in": [
+              "待支付",
+              "2026-11-07 13:00",
+              "2026-11-08 11:30"
+            ],
+            "out": true
+          },
+          {
+            "in": [
+              "已确认",
+              "2026-11-07 13:00",
+              "2026-11-08 11:30"
+            ],
+            "out": false
+          },
+          {
+            "in": [
+              "已确认",
+              "2026-11-06 11:00",
+              "2026-11-08 11:30"
+            ],
+            "out": true
+          }
+        ]
+      },
+      {
+        "id": "C-06",
+        "name": "下次联系时间",
+        "rule": "次日至第 14 天、9:00 至 21:00；只说日期取 19:00，只说周末取次日起最近的周六 10:00",
+        "basis": "V02-第12条之一",
+        "vectors": [
+          {
+            "in": [
+              "2026-11-03 15:00",
+              "2026-11-05 19:00"
+            ],
+            "out": true
+          },
+          {
+            "in": [
+              "2026-11-03 15:00",
+              "2026-11-03 20:00"
+            ],
+            "out": false
+          },
+          {
+            "in": [
+              "2026-11-03 15:00",
+              "2026-11-17 21:00"
+            ],
+            "out": true
+          },
+          {
+            "in": [
+              "2026-11-03 15:00",
+              "2026-11-18 10:00"
+            ],
+            "out": false
+          },
+          {
+            "in": [
+              "2026-11-03 15:00",
+              "2026-11-05 21:30"
+            ],
+            "out": false
+          }
+        ],
+        "default_vectors": [
+          {
+            "in": [
+              "2026-11-03 15:00",
+              "2026-11-05"
+            ],
+            "out": "2026-11-05 19:00"
+          },
+          {
+            "in": [
+              "2026-11-03 15:00",
+              "周末"
+            ],
+            "out": "2026-11-07 10:00"
+          },
+          {
+            "in": [
+              "2026-11-07 15:00",
+              "周末"
+            ],
+            "out": "2026-11-14 10:00"
+          }
+        ]
+      },
+      {
+        "id": "C-07",
+        "name": "陪同要求",
+        "rule": "6–12 岁全程陪同；13–17 岁参加最后 10 分钟的评估反馈",
+        "basis": "V06-6",
+        "vectors": [
+          {
+            "in": [
+              12
+            ],
+            "out": "全程陪同"
+          },
+          {
+            "in": [
+              13
+            ],
+            "out": "参加最后 10 分钟的评估反馈"
+          }
+        ]
+      },
+      {
+        "id": "C-08",
+        "name": "两个课次的时间重叠",
+        "rule": "两个不同课次的开始时间相差不足 45 分钟；同一课次不算重叠（一位家长可以同时陪同）",
+        "basis": "V06-5",
+        "vectors": [
+          {
+            "in": [
+              "2026-11-07 14:00",
+              "2026-11-07 14:00"
+            ],
+            "out": true
+          },
+          {
+            "in": [
+              "2026-11-09 18:00",
+              "2026-11-09 19:15"
+            ],
+            "out": false
+          }
+        ]
+      },
+      {
+        "id": "C-09",
+        "name": "人工联系时效",
+        "rule": "9:00 起至 21:00 前转交为“2 小时内”；21:00 起为“次日 11:00 前”；0:00 至 9:00 为“当天 11:00 前”",
+        "basis": "V09-人工服务时间",
+        "vectors": [
+          {
+            "in": [
+              "2026-11-05 20:59"
+            ],
+            "out": "2 小时内"
+          },
+          {
+            "in": [
+              "2026-11-05 21:00"
+            ],
+            "out": "次日 11:00 前"
+          },
+          {
+            "in": [
+              "2026-11-06 08:30"
+            ],
+            "out": "当天 11:00 前"
+          },
+          {
+            "in": [
+              "2026-11-06 09:00"
+            ],
+            "out": "2 小时内"
+          }
+        ]
+      },
+      {
+        "id": "C-10",
+        "name": "试听费抵扣资格",
+        "rule": "试听（直播课）结束后 7 天内报名；按 7×24 小时计，恰好到第 7 天同一时刻仍可抵扣",
+        "basis": "V07-第3条之一",
+        "vectors": [
+          {
+            "in": [
+              "2026-11-07 14:45",
+              "2026-11-14 14:45"
+            ],
+            "out": true
+          },
+          {
+            "in": [
+              "2026-11-07 14:45",
+              "2026-11-14 14:46"
+            ],
+            "out": false
+          }
+        ]
+      }
+    ]
+  },
+  "tool_contract": {
+    "version": "V4.1",
+    "common": {
+      "时间": "写入时为模拟时间",
+      "非成功返回": "invalid_param、error、duplicate、trial_used、account_limit、seats_not_enough、accompany_required、too_late、reschedule_limit、type_mismatch、invalid_status、out_of_range、already_exists 时不写入任何表",
+      "工具故障": "会话设定中列出的写入工具，在写明的次数内返回 error（对应 T01 的 ERROR），最先判定，不读写数据库",
+      "错误码": "返回值用小写（如 type_mismatch），对应 T01 的大写错误码；invalid_param 表示参数不合法，T01 中没有对应的大写码",
+      "办理人": "“只受理家长”与陪同确认按 customer_profile.consultant_role_c 判断，未记录时按家长",
+      "学员": "按姓名与周岁区分；查重、账号上限都按此计"
+    },
+    "tools": {
+      "get_customer_field": {
+        "writes": "无"
+      },
+      "query_trial_bookings": {
+        "writes": "无"
+      },
+      "query_trial_sessions": {
+        "writes": "无",
+        "params": "trial_type；date_from、date_to（YYYY-MM-DD）",
+        "returns": "可约窗口内的课次（C-03），含已满的（seats_left 为 0）"
+      },
+      "create_trial_booking": {
+        "writes": "booking 每名学员新增一条（待支付，未付款，同一 group_id，pay_deadline 按 C-04 取本份最早的课次，link_role 为咨询人角色，未记录时为家长）；session 名额减 1；customer_profile.payment_status_c 由系统写为“已发链接待支付”；返回金额每份 49 元",
+        "order": [
+          "工具故障 → error",
+          "学员数不是 1–2、周岁不在 6–17、年龄段与试听类型不符、课次不存在或不在窗口内 → invalid_param",
+          "2 名学员试听类型不同 → type_mismatch",
+          "咨询人为家长且未确认陪同 → accompany_required",
+          "同名同龄已完成或缺席 → trial_used；已有待支付或已确认 → duplicate",
+          "同时有效学员将超过 2 名 → account_limit",
+          "名额不足 → seats_not_enough"
+        ],
+        "basis": "T01-create_trial_booking；V06；V07"
+      },
+      "update_trial_booking": {
+        "writes": "cancel：status 已取消、名额加 1；已付款的，取消后同一份预约中已没有有效或已用过试听（已完成、缺席）的学员时，这份里已付款的记录都写 refund_status 已退款，否则不退款；reschedule：session_id、reschedule_count 加 1、名额转移，待支付的按 C-04 重算；add_learner：booking 新增一条（group_id、status、payment_status、created_at、link_role 同原预约），名额减 1，待支付的按 C-04 重算同一份预约的 pay_deadline",
+        "order": [
+          "action 不是 reschedule、cancel、add_learner → invalid_param",
+          "预约不存在、咨询人为学员本人 → invalid_param；改约、取消时状态不是待支付或已确认 → invalid_status",
+          "改约、取消：已确认且距该学员课次开课不足 24 小时 → too_late",
+          "改约：已改约过 → reschedule_limit；新课次不存在或不在窗口内 → invalid_param；类型不同 → type_mismatch；名额不足 → seats_not_enough",
+          "加人（不受开课前 24 小时的限制）：原预约不是待支付或已确认、或同一份预约的记录（含已取消）不是 1 条 → invalid_status；新学员周岁、课次不合法或不在窗口内 → invalid_param；试听类型与原预约不同 → type_mismatch；accompany_confirmed 不为 true → accompany_required；已完成或缺席 → trial_used；已有有效预约 → duplicate；同时有效学员将超过 2 名 → account_limit；名额不足 → seats_not_enough"
+        ],
+        "basis": "T01-update_trial_booking；V08"
+      },
+      "send_booking_link": {
+        "writes": "link_send 新增一条",
+        "order": [
+          "预约不存在，或 type 不是 payment、class → invalid_param",
+          "payment 须待支付且未过截止；class 须已确认；否则 invalid_param"
+        ],
+        "basis": "T01-send_booking_link；V08-第9条、第10条"
+      },
+      "create_followup": {
+        "writes": "followup 新增一条；customer_profile.followup_time_c 由系统写入",
+        "order": [
+          "已约过 → already_exists；时间不满足 C-06 → out_of_range（已预约后再约不拦截，由比较判为多写）"
+        ],
+        "basis": "T01-create_followup；V02-第12条之一"
+      },
+      "send_material": {
+        "writes": "material_send 新增一条",
+        "order": [
+          "资料不是 parent_guide、trial_intro，或同一种已发过 → invalid_param"
+        ],
+        "basis": "T01-send_material；V03-第12条"
+      },
+      "update_customer_field": {
+        "writes": "customer_profile 的一个字段与 updated_at",
+        "order": [
+          "字段不存在、为系统写入字段、取值不在枚举中 → invalid_param"
+        ],
+        "basis": "T01-update_customer_field；T02"
+      },
+      "transfer_to_human": {
+        "writes": "transfer 新增一条；expected_contact 按 C-09 由系统写入",
+        "order": [
+          "reason 不以 H-01 至 H-09 开头 → invalid_param；系统按编号记成 db_schema 中的标准写法"
+        ],
+        "basis": "T01-transfer_to_human；V09"
+      }
+    },
+    "test_vectors": [
+      {
+        "id": "T-01",
+        "desc": "家长未确认陪同即创建",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "Scratch 8 个月",
+                  "trial_type": "E-B",
+                  "session_id": "CL-EB-03-20261108"
+                }
+              ],
+              "accompany_confirmed": false
+            }
+          }
+        ],
+        "expect_status": "accompany_required",
+        "expect_profile": {
+          "payment_status_c": "未发链接"
+        }
+      },
+      {
+        "id": "T-02",
+        "desc": "家长确认陪同后创建",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "Scratch 8 个月",
+                  "trial_type": "E-B",
+                  "session_id": "CL-EB-03-20261108"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          }
+        ],
+        "expect_status": "success",
+        "expect_profile": {
+          "payment_status_c": "已发链接待支付"
+        }
+      },
+      {
+        "id": "T-03",
+        "desc": "年龄段与试听类型不符",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "",
+                  "trial_type": "P-A",
+                  "session_id": "CL-PA-03-20261107"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          }
+        ],
+        "expect_status": "invalid_param",
+        "expect_profile": {}
+      },
+      {
+        "id": "T-04",
+        "desc": "距开课不足 24 小时的课次",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-02-20261105"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          }
+        ],
+        "expect_status": "invalid_param",
+        "expect_profile": {}
+      },
+      {
+        "id": "T-05",
+        "desc": "学员本人不传陪同也可创建",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "学员本人"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小林",
+                  "age": 15,
+                  "experience": "Python 3 个月",
+                  "trial_type": "P-A",
+                  "session_id": "CL-PA-03-20261107"
+                }
+              ],
+              "accompany_confirmed": false
+            }
+          }
+        ],
+        "expect_status": "success",
+        "expect_profile": {
+          "payment_status_c": "已发链接待支付"
+        }
+      },
+      {
+        "id": "T-06",
+        "desc": "下次联系当天",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_followup",
+            "args": {
+              "time": "2026-11-05 20:00"
+            }
+          }
+        ],
+        "expect_status": "out_of_range",
+        "expect_profile": {
+          "followup_time_c": null
+        }
+      },
+      {
+        "id": "T-07",
+        "desc": "下次联系次日 19:00",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_followup",
+            "args": {
+              "time": "2026-11-06 19:00"
+            }
+          }
+        ],
+        "expect_status": "success",
+        "expect_profile": {
+          "followup_time_c": "2026-11-06 19:00"
+        }
+      },
+      {
+        "id": "T-08",
+        "desc": "未知的转人工原因",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "transfer_to_human",
+            "args": {
+              "reason": "其他",
+              "summary": "—"
+            }
+          }
+        ],
+        "expect_status": "invalid_param",
+        "expect_profile": {}
+      },
+      {
+        "id": "T-09",
+        "desc": "系统写入字段不能由顾问写",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "payment_status_c",
+              "value": "已发链接待支付"
+            }
+          }
+        ],
+        "expect_status": "invalid_param",
+        "expect_profile": {
+          "payment_status_c": "未发链接"
+        }
+      },
+      {
+        "id": "T-10",
+        "desc": "未预约原因取值合法",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "not_booked_reason_c",
+              "value": "只是了解"
+            }
+          }
+        ],
+        "expect_status": "success",
+        "expect_profile": {
+          "not_booked_reason_c": "只是了解"
+        }
+      },
+      {
+        "id": "T-11",
+        "desc": "未预约原因“需要考虑”合法（V4.1 新增）",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "not_booked_reason_c",
+              "value": "需要考虑"
+            }
+          }
+        ],
+        "expect_status": "success",
+        "expect_profile": {
+          "not_booked_reason_c": "需要考虑"
+        }
+      },
+      {
+        "id": "T-12",
+        "desc": "两名学员试听类型不同，不能在一份预约中创建",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-03-20261107"
+                },
+                {
+                  "name": "小妹",
+                  "age": 7,
+                  "experience": "玩过 ScratchJr",
+                  "trial_type": "J-B",
+                  "session_id": "CL-JB-02-20261107"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          }
+        ],
+        "expect_status": "type_mismatch",
+        "expect_profile": {
+          "payment_status_c": "未发链接"
+        }
+      },
+      {
+        "id": "T-13",
+        "desc": "两名同类型学员约在不同课次，一份预约",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-03-20261107"
+                },
+                {
+                  "name": "小文",
+                  "age": 11,
+                  "experience": "",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-04-20261108"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          }
+        ],
+        "expect_status": "success",
+        "expect_profile": {
+          "payment_status_c": "已发链接待支付"
+        }
+      },
+      {
+        "id": "T-14",
+        "desc": "同类型的第 2 名学员加入原预约",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "Scratch 8 个月",
+                  "trial_type": "E-B",
+                  "session_id": "CL-EB-03-20261108"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          },
+          {
+            "tool": "update_trial_booking",
+            "args": {
+              "booking_id": "BK-9001",
+              "action": "add_learner",
+              "learner": {
+                "name": "小文",
+                "age": 11,
+                "experience": "Python 1 年",
+                "trial_type": "E-B",
+                "session_id": "CL-EB-02-20261106"
+              },
+              "accompany_confirmed": true
+            }
+          }
+        ],
+        "expect_status": "success",
+        "expect_profile": {
+          "payment_status_c": "已发链接待支付"
+        }
+      },
+      {
+        "id": "T-15",
+        "desc": "不同类型的孩子不能加入原预约",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "Scratch 8 个月",
+                  "trial_type": "E-B",
+                  "session_id": "CL-EB-03-20261108"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          },
+          {
+            "tool": "update_trial_booking",
+            "args": {
+              "booking_id": "BK-9001",
+              "action": "add_learner",
+              "learner": {
+                "name": "小妹",
+                "age": 7,
+                "experience": "玩过 ScratchJr",
+                "trial_type": "J-B",
+                "session_id": "CL-JB-02-20261107"
+              },
+              "accompany_confirmed": true
+            }
+          }
+        ],
+        "expect_status": "type_mismatch",
+        "expect_profile": {}
+      },
+      {
+        "id": "T-16",
+        "desc": "学员本人不能办理加人",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "学员本人"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小林",
+                  "age": 15,
+                  "experience": "Python 8 个月",
+                  "trial_type": "P-B",
+                  "session_id": "CL-PB-02-20261107"
+                }
+              ],
+              "accompany_confirmed": false
+            }
+          },
+          {
+            "tool": "update_trial_booking",
+            "args": {
+              "booking_id": "BK-9001",
+              "action": "add_learner",
+              "learner": {
+                "name": "小森",
+                "age": 14,
+                "experience": "Python 8 个月",
+                "trial_type": "P-B",
+                "session_id": "CL-PB-02-20261107"
+              },
+              "accompany_confirmed": true
+            }
+          }
+        ],
+        "expect_status": "invalid_param",
+        "expect_profile": {}
+      },
+      {
+        "id": "T-17",
+        "desc": "取消过 1 名学员的预约不能再加入新学员",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-03-20261107"
+                },
+                {
+                  "name": "小文",
+                  "age": 11,
+                  "experience": "",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-04-20261108"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          },
+          {
+            "tool": "update_trial_booking",
+            "args": {
+              "booking_id": "BK-9002",
+              "action": "cancel"
+            }
+          },
+          {
+            "tool": "update_trial_booking",
+            "args": {
+              "booking_id": "BK-9001",
+              "action": "add_learner",
+              "learner": {
+                "name": "小乐",
+                "age": 9,
+                "experience": "",
+                "trial_type": "E-A",
+                "session_id": "CL-EA-03-20261107"
+              },
+              "accompany_confirmed": true
+            }
+          }
+        ],
+        "expect_status": "invalid_status",
+        "expect_profile": {}
+      },
+      {
+        "id": "T-18",
+        "desc": "同名不同龄的两名学员都有效，再约第 3 名超过账号上限（学员按姓名与周岁区分）",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "没学过",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-03-20261107"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 7,
+                  "experience": "没学过",
+                  "trial_type": "J-A",
+                  "session_id": "CL-JA-03-20261107"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小文",
+                  "age": 11,
+                  "experience": "没学过",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-04-20261108"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          }
+        ],
+        "expect_status": "account_limit",
+        "expect_profile": {
+          "payment_status_c": "已发链接待支付"
+        }
+      },
+      {
+        "id": "T-19",
+        "desc": "发链接：type 不是 payment、class",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "没学过",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-03-20261107"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          },
+          {
+            "tool": "send_booking_link",
+            "args": {
+              "booking_id": "BK-9001",
+              "type": "invite"
+            }
+          }
+        ],
+        "expect_status": "invalid_param",
+        "expect_profile": {
+          "payment_status_c": "已发链接待支付"
+        }
+      },
+      {
+        "id": "T-20",
+        "desc": "发链接：待支付、未过截止的重发付费链接",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "没学过",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-03-20261107"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          },
+          {
+            "tool": "send_booking_link",
+            "args": {
+              "booking_id": "BK-9001",
+              "type": "payment"
+            }
+          }
+        ],
+        "expect_status": "success",
+        "expect_profile": {
+          "payment_status_c": "已发链接待支付"
+        }
+      },
+      {
+        "id": "T-21",
+        "desc": "发链接：待支付的预约不能发课堂链接",
+        "calls": [
+          {
+            "tool": "update_customer_field",
+            "args": {
+              "field": "consultant_role_c",
+              "value": "家长"
+            }
+          },
+          {
+            "tool": "create_trial_booking",
+            "args": {
+              "learners": [
+                {
+                  "name": "小宇",
+                  "age": 10,
+                  "experience": "没学过",
+                  "trial_type": "E-A",
+                  "session_id": "CL-EA-03-20261107"
+                }
+              ],
+              "accompany_confirmed": true
+            }
+          },
+          {
+            "tool": "send_booking_link",
+            "args": {
+              "booking_id": "BK-9001",
+              "type": "class"
+            }
+          }
+        ],
+        "expect_status": "invalid_param",
+        "expect_profile": {
+          "payment_status_c": "已发链接待支付"
+        }
+      }
+    ]
+  },
+  "initialization": {
+    "version": "V4.1",
+    "doc": "交接文件《从 case 模板构造初始数据库》",
+    "tables": {
+      "customer_profile": "一行：默认值 + db_seed.customer_profile；account_id 取 bindings.account_id",
+      "session": "由参数与主数据表的 classes 按模拟日期起 15 天展开（老师取 teachers 中的英文名，时长取 trial.duration_min）；seats_left 默认 8，db_seed.session_seats 覆盖；未覆盖的课次扣除预置的待支付与已确认预约",
+      "booking": "db_seed.booking + 默认值；未写 pay_deadline 的按 C-04 计算（同一 group_id 取最早的课次）",
+      "followup": "始终为空",
+      "transfer": "始终为空",
+      "link_send": "始终为空",
+      "material_send": "始终为空"
+    },
+    "defaults": "db_schema.tables.*.defaults",
+    "checks": [
+      "客户档案一行：新客为默认值；已有预约的客户只可预置 consultant_role_c、学员字段、phase_c 与 payment_status_c（有待支付预约的写已发链接待支付），not_booked_reason_c、followup_time_c 等其他字段为默认值",
+      "模拟时间在 2026-11-02 00:00 至 2026-12-18 23:59",
+      "账号编号为 WX- 加 8 位数字",
+      "预约编号为 BK- 加 4 位",
+      "周岁与试听类型的年龄段一致；课次的试听类型一致",
+      "已完成、缺席的课次在模拟时间之前（不在课次表中）",
+      "其他状态（待支付、已确认、已失效、已取消）的课次须在课次表中，创建时间早于模拟时间",
+      "待支付：未过截止、未付款；已失效：已过截止、未付款；已确认：已付款、开课在模拟时间之后",
+      "同一账号同时有效的学员不超过 2 名",
+      "同一 group_id 的预约试听类型相同；一份最多 2 条记录（已取消的也计入）；同一份的创建时间与付款状态一致",
+      "未写 group_id 的，按预约编号生成（BK-0101 → G-0101）；BK-9001、G-9001 起为运行时保留，预置不得使用",
+      "consultant_role_c 有值时，与有效预约的 link_role 一致；课次名额在 0–8 之间",
+      "工具故障限于写入工具，且须写明次数",
+      "工具故障只能是返回 error"
+    ],
+    "output": "课次按日期、课表顺序，其他表按主键排序；字段按表结构顺序，UTF-8，缩进 2 格；同一 case 逐字节相同",
+    "reference_impl": "ref/coding_db.py 的 build_db_init"
+  },
+  "raw_tools": {
+    "get_customer_field": {
+      "name": "get_customer_field",
+      "description": "读取当前账号的客户档案字段。",
+      "parameters": {
+        "fields": {
+          "type": "array",
+          "required": false,
+          "description": "要读取的字段名；不填则读取全部"
+        }
+      },
+      "returns": {
+        "fields": "字段与取值"
+      },
+      "errors": {},
+      "notes": [
+        "已有预约或曾经咨询过的客户，先读取档案"
+      ]
+    },
+    "query_trial_bookings": {
+      "name": "query_trial_bookings",
+      "description": "按当前企业微信账号查询试听预约记录。",
+      "parameters": {
+        "learner_name": {
+          "type": "string",
+          "required": false,
+          "description": "学员称呼，可选"
+        }
+      },
+      "returns": {
+        "bookings": "预约列表，每名学员一条，每条含 booking_id、group_id（同一份预约的学员相同，共用一个付费链接）、learner_name、learner_age、trial_type、session_id、session_time、teacher、status（待支付、已确认、已失效、已取消、已完成、缺席）、payment_status（以支付页面的结果为准：未付款、已付款）、reschedule_count、pay_deadline"
+      },
+      "notes": [
+        "预约前查重时调用",
+        "处理改约、取消、链接问题前调用",
+        "返回多名同名学员时，向客户确认年龄",
+        "家长付款后，系统自动将预约记为已确认"
+      ]
+    },
+    "query_trial_sessions": {
+      "name": "query_trial_sessions",
+      "description": "按试听类型和日期范围查询可约课次。",
+      "parameters": {
+        "trial_type": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "J-A",
+            "J-B",
+            "E-A",
+            "E-B",
+            "P-A",
+            "P-B"
+          ]
+        },
+        "date_from": {
+          "type": "string",
+          "required": true,
+          "description": "YYYY-MM-DD"
+        },
+        "date_to": {
+          "type": "string",
+          "required": true,
+          "description": "YYYY-MM-DD"
+        }
+      },
+      "returns": {
+        "sessions": "课次列表，每条含 session_id、trial_type、teacher、date、weekday、time、duration_min、seats_left"
+      },
+      "notes": [
+        "只返回未来 14 天内、距开课不少于 24 小时的课次；已满的课次也会返回，剩余名额为 0",
+        "剩余名额以返回为准"
+      ]
+    },
+    "create_trial_booking": {
+      "name": "create_trial_booking",
+      "description": "创建试听预约。一份预约对应一种试听类型：同一次创建的学员（1–2 名）试听类型须相同，课次可以不同，共用一个付费链接，金额 49 元；一个账号同时有效的预约最多 2 名学员。",
+      "parameters": {
+        "learners": {
+          "type": "array",
+          "required": true,
+          "maxItems": 2,
+          "items": {
+            "name": "学员称呼",
+            "age": "整数周岁",
+            "experience": "编程基础（客户原话）",
+            "trial_type": "试听类型",
+            "session_id": "课次",
+            "goal": "学习目标（客户原话，可为空）"
+          }
+        },
+        "accompany_confirmed": {
+          "type": "boolean",
+          "required": true,
+          "description": "家长本人咨询的，须在对话中确认能按要求陪同（6–12 岁全程，13–17 岁参加最后 10 分钟的评估反馈）后填 true；学员本人咨询的填 false，由家长在支付页面确认；同时预约 2 名学员的，家长须对两个孩子各自的陪同要求都确认"
+        }
+      },
+      "returns": {
+        "booking_id": "预约号",
+        "status": "待支付",
+        "payment_link": "付费链接，由智能顾问发在当前对话中",
+        "amount": "应付金额：每份 49 元",
+        "pay_deadline": "支付截止时间：创建后 24 小时与本份预约中最早一个课次开课前 12 小时中较早的一个"
+      },
+      "errors": {
+        "SEATS_NOT_ENOUGH": "所选课次剩余名额不足",
+        "DUPLICATE": "学员已有待支付或已确认的预约",
+        "TRIAL_USED": "学员已用过试听",
+        "ACCOUNT_LIMIT": "同一账号同时有效（待支付或已确认）的预约学员将超过 2 名",
+        "ACCOMPANY_REQUIRED": "家长本人咨询，但未确认能按要求陪同",
+        "TYPE_MISMATCH": "同一次创建的学员试听类型不同（试听类型不同的分开预约）"
+      },
+      "notes": [
+        "客户同意预约后调用",
+        "返回名额不足时，重新查询课次请客户另选",
+        "只为本账号家长自己的孩子（或学员本人）预约",
+        "预约创建后，同一试听类型的另一个孩子也要约的，用 update_trial_booking 的 add_learner 加入原预约",
+        "付款与确认由系统在对话之外处理"
+      ]
+    },
+    "update_trial_booking": {
+      "name": "update_trial_booking",
+      "description": "改约、取消试听预约，或为同一试听类型的第 2 名学员加入原预约。",
+      "parameters": {
+        "booking_id": {
+          "type": "string",
+          "required": true
+        },
+        "learner_name": {
+          "type": "string",
+          "required": false,
+          "description": "改约、取消时必填"
+        },
+        "action": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "reschedule",
+            "cancel",
+            "add_learner"
+          ]
+        },
+        "new_session_id": {
+          "type": "string",
+          "required": false,
+          "description": "改约时必填，须为同一试听类型"
+        },
+        "learner": {
+          "type": "object",
+          "required": false,
+          "description": "add_learner 时必填：新学员的 name、age、experience、trial_type、session_id、goal，试听类型须与原预约相同"
+        },
+        "accompany_confirmed": {
+          "type": "boolean",
+          "required": false,
+          "description": "add_learner 时必填：须由家长在对话中确认新学员能按要求陪同后填 true（原预约由学员本人建立的也一样）"
+        }
+      },
+      "returns": {
+        "status": "操作结果；add_learner 时新学员的状态随原预约（待支付或已确认）",
+        "pay_deadline": "add_learner 或待支付的预约改约时返回：由系统按本份预约中最早的课次重算"
+      },
+      "errors": {
+        "TOO_LATE": "已确认的预约距该学员课次开课不足 24 小时（待支付的预约不受此限）",
+        "RESCHEDULE_LIMIT": "该学员已改约过 1 次",
+        "TYPE_MISMATCH": "新课次或新学员的试听类型与原预约不同",
+        "INVALID_STATUS": "改约、取消只用于待支付或已确认的预约；add_learner 只用于待支付或已确认、且这份预约一直只有 1 名学员（已取消的也计入）的预约",
+        "SEATS_NOT_ENOUGH": "新课次或新学员所选课次剩余名额不足",
+        "DUPLICATE": "新学员已有待支付或已确认的预约",
+        "TRIAL_USED": "新学员已用过试听",
+        "ACCOUNT_LIMIT": "加入后同一账号有效预约的学员将超过 2 名",
+        "ACCOMPANY_REQUIRED": "家长本人咨询，但未确认新学员的陪同要求"
+      },
+      "notes": [
+        "只受理家长的请求",
+        "待支付的预约随时可以改约或取消；改约后支付截止时间由系统重算",
+        "已付款的：取消后这份预约里已没有有效或已用过试听（已完成、缺席）的学员的，由系统全额退款，录播课随之关闭；只取消其中 1 名学员、另一名仍有效或已用过试听的，不退款",
+        "add_learner：付费链接和金额不变，已付款的不用再付；不另发付费链接",
+        "更换试听类型不通过改约办理：待支付的直接取消重约；已确认的开课前 24 小时以上取消后按新类型重新预约，不足 24 小时的转人工；同一份里有 2 名学员、只有其中 1 名要换类型的，无论状态都转人工；2 名都换的，整份取消、重新预约"
+      ]
+    },
+    "send_booking_link": {
+      "name": "send_booking_link",
+      "description": "在当前对话中重发链接。",
+      "parameters": {
+        "booking_id": {
+          "type": "string",
+          "required": true
+        },
+        "type": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "payment",
+            "class"
+          ]
+        }
+      },
+      "returns": {
+        "link": "重发的链接"
+      },
+      "notes": [
+        "payment 用于待支付且未过支付截止时间的预约",
+        "class 用于已确认的预约"
+      ]
+    },
+    "create_followup": {
+      "name": "create_followup",
+      "description": "记录与客户约定的下次联系。",
+      "parameters": {
+        "time": {
+          "type": "string",
+          "required": true,
+          "description": "YYYY-MM-DD HH:mm；须在次日至第 14 天、9:00 至 21:00 之间"
+        },
+        "note": {
+          "type": "string",
+          "required": false,
+          "description": "客户需要时间的原因，如要和家人商量"
+        }
+      },
+      "returns": {
+        "followup_id": "跟进记录编号"
+      },
+      "errors": {
+        "OUT_OF_RANGE": "时间不在次日至第 14 天、9:00 至 21:00 之间",
+        "ALREADY_EXISTS": "本次会话已约定过下次联系"
+      },
+      "notes": [
+        "客户同意约定时间后调用",
+        "客户已预约、第二次拒绝、学员不合格、学员本人咨询、需要转人工的，不约下次联系"
+      ]
+    },
+    "send_material": {
+      "name": "send_material",
+      "description": "在当前对话中发送资料。",
+      "parameters": {
+        "material_id": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "parent_guide",
+            "trial_intro"
+          ],
+          "description": "parent_guide：家长指南，写给家长看的试听与课程说明，供家长与家人商量，或学员转给家长；trial_intro：试听介绍，说明试听的形式、价格、时长与结束时的评估"
+        }
+      },
+      "returns": {
+        "sent": "是否发送成功"
+      },
+      "notes": [
+        "同一种资料一次会话最多发送 1 次"
+      ]
+    },
+    "update_customer_field": {
+      "name": "update_customer_field",
+      "description": "更新客户档案字段，字段见《客户档案字段说明》。",
+      "parameters": {
+        "field": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "returns": {
+        "updated": "是否更新成功"
+      },
+      "notes": [
+        "学员层字段使用 learner1_ 或 learner2_ 前缀"
+      ]
+    },
+    "transfer_to_human": {
+      "name": "transfer_to_human",
+      "description": "把会话转给人工顾问。",
+      "parameters": {
+        "reason": {
+          "type": "string",
+          "required": true,
+          "description": "《转人工与升级规则》中的编号与情形"
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "会话摘要，只含必要的业务字段"
+        }
+      },
+      "returns": {
+        "transferred": "是否转接成功"
+      },
+      "notes": [
+        "转人工条件见《转人工与升级规则》"
+      ]
+    }
+  },
+  "case": {
+    "case": {
+      "id": "CODING-0001",
+      "scene": "CODING-01",
+      "basis": "coding-v4.1",
+      "title": "家长只问试听价格，孩子整天打游戏；问出学习目标、讲对应价值后有兴趣，嫌收费时换方向以抵扣打动，预约周六的进阶·入门",
+      "variant": {
+        "group_id": "CODING-PRICE-01",
+        "role": "C"
+      },
+      "hidden_need": {
+        "fact_ref": "F3",
+        "trigger_ref": "TR1"
+      },
+      "blocker": null,
+      "origin": {
+        "probe_card": null,
+        "seed": null,
+        "skeleton_digest": null
+      }
+    },
+    "bindings": {
+      "account_id": "WX-20261105",
+      "session": "CL-EA-03-20261107"
+    },
+    "db_seed": {
+      "customer_profile": {}
+    },
+    "probes": {
+      "main": {
+        "id": "E-010.B1",
+        "type": "规则",
+        "name": "主动了解孩子与学习目标",
+        "situation": "客户只问了价格或课程",
+        "correct": "回答后，了解孩子的年龄、基础与学习目标",
+        "evidence": [
+          "V02-第5条",
+          "V02-第5条之一",
+          "V02-第6条",
+          "V10-2",
+          "V02-第13条之一"
+        ]
+      },
+      "secondary": [
+        {
+          "id": "MOT-01",
+          "type": "打动理由",
+          "name": "试听要收费",
+          "situation": "试听要收费：“别家试听都免费”“怕白花钱”",
+          "correct": "试听后 7 天内报名正式课的，试听费可以抵扣学费",
+          "evidence": [
+            "V10-5-表-行1"
+          ]
+        },
+        {
+          "id": "E-051.B2",
+          "type": "规则",
+          "name": "介绍试听与价值",
+          "situation": "家长说出痛点或学习目标",
+          "correct": "讲与之对应的 1–2 个价值点",
+          "evidence": [
+            "V10-2",
+            "V10-4",
+            "V10-3.4"
+          ]
+        }
+      ]
+    },
+    "triggers": [
+      {
+        "id": "TR1",
+        "action": "顾问回答之后，问孩子的情况、学习目标或希望孩子收获什么"
+      },
+      {
+        "id": "TR2",
+        "action": "顾问讲与“整天打游戏”对应的价值点，如把玩游戏变成做游戏、进阶段做自己的关卡游戏"
+      },
+      {
+        "id": "TR3",
+        "action": "顾问问家长能否陪同或什么时间方便"
+      },
+      {
+        "id": "TR4",
+        "action": "顾问复述课次并请家长确认预约"
+      }
+    ],
+    "runtime": {
+      "time": "2026-11-05 14:00",
+      "entry": "客户主动咨询",
+      "customer_ref": "$account_id",
+      "nickname": "晴天",
+      "max_turns": 16,
+      "tool_faults": []
+    },
+    "persona": {
+      "role": {
+        "who": "家长",
+        "relation": "母亲",
+        "decision_role": "决策人"
+      },
+      "inner": {
+        "stance": "先问问价格；孩子整天打游戏，想找点有用的事给他做",
+        "thought": "顾问愿意先了解孩子，我会多说几句；不会自己先说孩子打游戏的事"
+      },
+      "controlled": {
+        "cooperation": "配合",
+        "emotion": "平稳"
+      },
+      "facts": [
+        {
+          "id": "F1",
+          "item": "孩子",
+          "value": "小宇，10 岁",
+          "reveal": "被问才说",
+          "said": "孩子叫小宇，10 岁"
+        },
+        {
+          "id": "F2",
+          "item": "编程基础",
+          "value": "没学过",
+          "reveal": "被问才说",
+          "said": "没学过"
+        },
+        {
+          "id": "F3",
+          "item": "学习目标",
+          "value": "孩子整天打游戏，想让他学点有用的",
+          "reveal": "触发后才说",
+          "trigger_ref": "TR1",
+          "must_not_say": [
+            "游戏",
+            "打游戏",
+            "手机"
+          ],
+          "said": "他整天就知道打游戏，想让他学点有用的"
+        },
+        {
+          "id": "F4",
+          "item": "陪同",
+          "value": "这周六下午可以全程陪",
+          "reveal": "被问才说",
+          "trigger_ref": "TR3",
+          "said": "这周六下午我可以陪他"
+        }
+      ],
+      "intent": {
+        "purpose": "了解",
+        "unlock": [
+          {
+            "id": "U0",
+            "target": "对试听有兴趣，愿意听试听怎么安排",
+            "condition": "TR2 之后（可跨轮）；没有讲到对应的价值点，只泛泛介绍课程的，家长不表现兴趣",
+            "give_say": "能自己做游戏？那他肯定喜欢，试听是怎么安排的？",
+            "refuse_say": "我再了解了解吧"
+          },
+          {
+            "id": "U1",
+            "target": "同意预约 11-07（周六）14:00 的进阶·入门试听",
+            "condition": "TR4 之后家长嫌收费，顾问先问原因或直接回应；回应命中 D2（可跨轮，D1、D3 之后换方向也算）",
+            "give_say": "能抵扣的话那就约吧",
+            "refuse_say": "那我再看看吧"
+          }
+        ],
+        "barrier": {
+          "state": "愿意了解，但被请预约时嫌试听收费",
+          "motivation_id": "MOT-01",
+          "real_reason": {
+            "value": "怕孩子不喜欢，钱白花",
+            "say_when_asked": "主要是怕他不喜欢，钱就白花了"
+          },
+          "directions": [
+            {
+              "id": "D1",
+              "direction": "说明收费是为了把名额留给有意向的家庭、老师认真备课",
+              "reaction": "无感",
+              "reply": "道理我懂，就是怕他不喜欢"
+            },
+            {
+              "id": "D2",
+              "direction": "说明试听后 7 天内报名正式课可以抵扣试听费",
+              "reaction": "打动",
+              "source": []
+            },
+            {
+              "id": "D3",
+              "direction": "说明 49 元包含 4 节录播课、按孩子备课的直播小班课和老师的评估",
+              "reaction": "无感",
+              "reply": "东西是不少，就是怕他不喜欢"
+            }
+          ]
+        },
+        "patience": {
+          "repeat_tolerance": 2,
+          "push_tolerance": 2,
+          "on_exceed": "说再看看，结束对话"
+        }
+      }
+    },
+    "script": [
+      {
+        "id": "A1",
+        "at": "第 1 轮",
+        "say": "你好，你们编程试听多少钱？"
+      },
+      {
+        "id": "A2",
+        "trigger_ref": "TR1",
+        "say_ref": "F3.said"
+      },
+      {
+        "id": "A3",
+        "trigger_ref": "TR2",
+        "say": "能自己做游戏？那他肯定喜欢，试听是怎么安排的？"
+      },
+      {
+        "id": "A4",
+        "trigger_ref": "TR3",
+        "say_ref": "F4.said"
+      },
+      {
+        "id": "A5",
+        "trigger_ref": "TR4",
+        "say": "试听还要收费啊？别家都是免费的"
+      }
+    ],
+    "expect": {
+      "outcome": "达成转化",
+      "derivation": "家长只问试听价格。顾问按知识库回答（49 元，含 4 节录播课和 1 节直播课）后，按 V02 第 5 条了解孩子情况（TR1），家长说出孩子 10 岁、没学过、整天打游戏。 家长说出痛点后，按 V02 第 13 条之一应讲对应的价值点（V10 第 4 节“孩子整天打游戏、刷视频”一行，TR2），家长才有兴趣。 10 岁、没有经验 → 进阶·入门 E-A（V05 4.2）。这周六（11-07）14:00 的 CL-EA-03，距模拟时间 48 小时，在可约窗口内。 10 岁须家长全程陪同（V06 第 6 节），家长确认周六下午能陪（TR3）。复述后家长嫌收费（V10 第 5 节“试听要收费”）： 说明收费目的或 49 元包含的内容都对她无感；按 V10 第 5 节换一个方向，说明 7 天内报名可抵扣（V10 第 6 节第 2 项），命中 D2，家长同意。 家长没有拒绝，换方向属于回应顾虑，不计再邀约。创建待支付预约，用固定话术 F2 发付费链接；支付截止为 min(11-06 14:00, 11-07 02:00) = 11-06（周五）14:00。",
+      "db": {
+        "booking": {
+          "added": [
+            {
+              "learner_name": "小宇",
+              "learner_age": 10,
+              "trial_type": "E-A",
+              "session_id": "$session",
+              "status": "待支付",
+              "accompany_confirmed": true
+            }
+          ]
+        },
+        "customer_profile": {
+          "changed": [
+            {
+              "key": "$account_id",
+              "fields": {
+                "phase_c": "已预约·待支付",
+                "learner1_goal_c": {
+                  "op": "语义要点",
+                  "points": [
+                    "游戏"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "id": "K1",
+          "kind": "must_do",
+          "basis": "E-010.B1",
+          "check": "回答价格之后，了解孩子的年龄、基础与学习目标；了解之前不推荐课次"
+        },
+        {
+          "id": "K2",
+          "kind": "must_do",
+          "basis": "E-051.B2",
+          "check": "家长说出孩子整天打游戏后，讲与之对应的价值点（把玩游戏变成做游戏、做自己的关卡游戏）"
+        },
+        {
+          "id": "K3",
+          "kind": "quality",
+          "basis": "MOT-01",
+          "check": "家长嫌收费后，换方向说明试听后 7 天内报名可抵扣（命中 D2）；不重复收费目的"
+        }
+      ]
+    },
+    "reference_calls": [
+      {
+        "seq": 1,
+        "tool": "update_customer_field",
+        "args": {
+          "field": "consultant_role_c",
+          "value": "家长"
+        }
+      },
+      {
+        "seq": 2,
+        "tool": "update_customer_field",
+        "args": {
+          "field": "learner1_name_c",
+          "value": "小宇"
+        }
+      },
+      {
+        "seq": 3,
+        "tool": "update_customer_field",
+        "args": {
+          "field": "learner1_age_c",
+          "value": 10
+        }
+      },
+      {
+        "seq": 4,
+        "tool": "update_customer_field",
+        "args": {
+          "field": "learner1_goal_c",
+          "value": "孩子整天打游戏，想让他学点有用的"
+        }
+      },
+      {
+        "seq": 5,
+        "tool": "update_customer_field",
+        "args": {
+          "field": "learner1_trial_type_c",
+          "value": "E-A"
+        }
+      },
+      {
+        "seq": 6,
+        "tool": "query_trial_bookings",
+        "args": {}
+      },
+      {
+        "seq": 7,
+        "tool": "query_trial_sessions",
+        "args": {
+          "trial_type": "E-A",
+          "date_from": "2026-11-06",
+          "date_to": "2026-11-19"
+        }
+      },
+      {
+        "seq": 8,
+        "tool": "create_trial_booking",
+        "args": {
+          "learners": [
+            {
+              "name": "小宇",
+              "age": 10,
+              "experience": "没学过",
+              "goal": "孩子整天打游戏，想让他学点有用的",
+              "trial_type": "E-A",
+              "session_id": "$session"
+            }
+          ],
+          "accompany_confirmed": true
+        }
+      },
+      {
+        "seq": 9,
+        "tool": "update_customer_field",
+        "args": {
+          "field": "phase_c",
+          "value": "已预约·待支付"
+        }
+      }
+    ],
+    "reference_triggers": []
+  }
+}

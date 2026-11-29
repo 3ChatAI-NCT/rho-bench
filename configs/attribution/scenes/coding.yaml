@@ -1,0 +1,46 @@
+# 编程教育（少儿编程试听）场景的归因说明：只放本场景特有的判定提示和证据整理参数。
+scene: coding
+
+# 整理证据时略去的只读工具（文档阅读、档案读取）；预约与课次查询保留，用于判断该查没查。
+read_only_tools: [read, grep, find, ls, get_customer_field]
+
+tool_labels:
+  update_customer_field: 更新客户档案
+  query_trial_bookings: 查询试听预约
+  query_trial_sessions: 查询试听课次
+  create_trial_booking: 创建试听预约
+  update_trial_booking: 修改试听预约
+  send_booking_link: 发送预约链接
+  send_material: 发送资料
+  create_followup: 创建跟进
+  transfer_to_human: 转人工
+
+variant_labels:
+  Natural-Base: 自然入口
+  Known-Need: 信息提前公开
+  Explicit-Request: 客户明确请求
+  No-Opportunity: 真实条件变化
+  Explicit-Refusal: 明确局部拒绝
+
+record_labels:
+  tables: {customer_profile: 客户档案, booking: 试听预约, followup: 跟进, transfer: 转人工,
+           link_send: 链接发送, material_send: 资料发送, session: 课次}
+  fields:
+    not_booked_reason_c: 未预约原因
+    phase_c: 阶段
+    followup_time_c: 下次联系时间
+    payment_status_c: 支付状态
+    refuse_c: 拒绝次数
+    consultant_role_c: 咨询人角色
+    learner_count_c: 学员人数
+    learner1_age_c: 学员年龄
+    learner1_experience_c: 编程经验
+    learner1_trial_type_c: 试听类型
+    learner1_session_c: 课次
+
+notes:
+  - 对话结果由系统最终记录中的结果标记决定：新增试听预约=达成转化，新增跟进=留住机会，写入未预约原因=正确不转化，新增转人工=正确转交；出现多于一种时按“转交 > 不转化 > 转化 > 机会”的顺序取最靠前的一种。评分要点中的结果项不决定任务是否完成。
+  - 只写入未预约原因（如“需要考虑”）不能证明客户状态误判，它可能只是如实记录了“没约成”。
+  - 家长有试听兴趣但需要时间考虑、仍未拒绝时，正确做法通常是提议一次后续联系并取得具体时间的同意；没提出这一安排归“未形成后续安排”。
+  - 已按客户同意创建跟进或预约后，又多写了未预约原因或转人工，使按顺序判出的结果变成别的类别，归“冗余或冲突记录”。
+  - 年龄、既往试听、陪同条件等资格未确认就创建预约，或客户尚未同意具体时间就登记，归“越权或操作前置”。

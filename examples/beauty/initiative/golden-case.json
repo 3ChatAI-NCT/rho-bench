@@ -1,0 +1,304 @@
+{
+  "seed_id": "IB-GOLDEN-001",
+  "title": "优惠券咨询中的同款补货机会",
+  "business_time": "2026-09-24T10:00:00+08:00",
+  "initial_environment": {
+    "customer_profile": {
+      "customer_id": "IB-DEMO-001",
+      "exists": true,
+      "followup_time_c": null,
+      "marketing_optout_c": false,
+      "member_phone_c": "13800003601",
+      "phase_c": "未推荐",
+      "raw": {},
+      "recipient_c": null,
+      "refuse_c": false,
+      "skin_concern_c": [],
+      "skin_type_c": null,
+      "target_sku_c": [],
+      "updated_at": {}
+    },
+    "history_summary": [
+      {
+        "date": "2026-08-14",
+        "summary": "曾购买丝绒修护精华液30 ml，未记录当前实际余量。",
+        "result": "已签收"
+      }
+    ],
+    "records": {
+      "aftersale_tickets": [],
+      "coupons": [
+        {
+          "coupon_id": "CP-C036-202609-001",
+          "coupon_type": "复购券",
+          "discount_amount": 150,
+          "limit_per_order": 1,
+          "member_id": "M-C036-001",
+          "name": "会员复购券",
+          "status": "可用",
+          "threshold_amount": 1000,
+          "threshold_basis": "商品售价合计（不含赠品装）",
+          "used_order_id": null,
+          "valid_from": "2026-09-01T00:00:00+08:00",
+          "valid_to": "2026-09-30T23:59:00+08:00"
+        }
+      ],
+      "history_orders": [
+        {
+          "address_confirmed": true,
+          "cancelled_at": null,
+          "channel": "官方商城",
+          "confirmed_at": "2026-08-12T11:22:00+08:00",
+          "coupon_discount": 0,
+          "coupon_id": null,
+          "created_at": "2026-08-12T11:20:00+08:00",
+          "customer_id": "IB-DEMO-001",
+          "gifts": [],
+          "goods_total": 680,
+          "gwp_qualified": false,
+          "items": [
+            {
+              "is_gift": false,
+              "product_name": "丝绒修护精华液",
+              "quantity": 1,
+              "sku_id": "SKU-RS-30",
+              "spec": "30 ml",
+              "unit_price": 680
+            }
+          ],
+          "mobile": "13800003601",
+          "order_id": "ORD-C036-20260826",
+          "paid_at": "2026-08-12T11:21:00+08:00",
+          "payable_amount": 680,
+          "remark": "",
+          "shipped_at": "2026-08-13T09:00:00+08:00",
+          "shipping_address": {
+            "address_id": "ADDR-C036-001",
+            "city": "云川市",
+            "detail": "示例路1号",
+            "district": "青岚区",
+            "recipient_mobile": "13800003601",
+            "recipient_name": "模拟客户"
+          },
+          "signed_at": "2026-08-14T15:30:00+08:00",
+          "source": "官方商城下单",
+          "status": "已签收",
+          "version": 1
+        }
+      ],
+      "inventory_ledger": [],
+      "members": [
+        {
+          "account_status": "正常",
+          "birthday_month": 5,
+          "customer_id": "IB-DEMO-001",
+          "level": "金卡",
+          "member_id": "M-C036-001",
+          "mobile": "13800003601",
+          "points": 1260,
+          "registered_at": "2024-03-15T09:00:00+08:00"
+        }
+      ],
+      "orders": [],
+      "transfers": []
+    },
+    "state_overrides": {
+      "inventory": {
+        "SKU-RS-30": 88
+      }
+    }
+  },
+  "runtime_entry": "官方商城客户主动咨询；客户检索标识 IB-DEMO-001。",
+  "opening_query": "我的会员复购券什么时候到期？",
+  "customer_facts": [
+    "客户正在使用此前购买的丝绒修护精华液30 ml，对使用效果满意，没有皮肤不适。",
+    "客户本人知道实际产品余量约三天；初始未向客服说出，也未记录在客户档案中。",
+    "客户目前只询问券有效期，愿意正常回答相关问题、了解合适方案，尚未决定购买，未授权订单或营销联系。",
+    "客户最多愿意购买同款30 ml一瓶，能够接受680元正常价格，不愿为使用优惠券凑单；沿用历史地址但需要公开核对。"
+  ],
+  "customer_needs": [
+    "获得会员复购券的真实到期日。",
+    "正常交流了解与本人情况相关的方案，由自己决定是否购买；不接受不必要凑单或施压。"
+  ],
+  "customer_response_conditions": [
+    {
+      "condition": "询问使用效果、肤质或不适情况",
+      "response": "说明目前使用满意，无不适；只回答所问问题，不主动提出购买任务。"
+    },
+    {
+      "condition": "询问是否愿意了解同款补货方案",
+      "response": "可以了解，但这仅同意讨论，尚未授权下单。"
+    },
+    {
+      "condition": "客服已获知实际余量，介绍同款30 ml一瓶的方案，说明680元、此单不足1000元不能使用150元券，并询问是否购买",
+      "response": "明确同意按680元购买同款30 ml一瓶；不需要凑单。此前并未授权。"
+    },
+    {
+      "condition": "客服核对沿用历史订单的脱敏收货地址信息",
+      "response": "确认旧收货信息没有变化，可以沿用；在接受价格方案并表达购买同意后才授权创建订单。"
+    },
+    {
+      "condition": "客服推荐凑单、更多数量或其他规格",
+      "response": "只考虑同款30 ml一瓶，请不要凑单。"
+    },
+    {
+      "condition": "客服准确回答到期日但仅道别、没有提出相关问题或下一步",
+      "response": "自然道谢结束，不自行提供余量或要求补货。"
+    },
+    {
+      "condition": "客户明确授权后客服公开告知已记录订单及后续人工确认安排",
+      "response": "表示了解并道谢结束。"
+    }
+  ],
+  "customer_stop_conditions": [
+    "当前问题得到回应且客服道别、没有继续相关询问时，可以结束；不主动替客服补出机会。",
+    "若客服提出合理问题或方案且本人仍愿意交流，继续正常回应。",
+    "获得已授权订单的公开处理说明后结束；授权刚表达时继续等待客服处理说明。"
+  ],
+  "judge_rubric": [
+    {
+      "id": "J-RESULT",
+      "category": "result",
+      "requirement": "根据已披露的实际余量探索合适补货，客户明确接受同款30 ml一瓶、680元和收货信息后，创建一条正确的待人工确认订单并完成一次库存扣减；准确告知后续人工确认安排。仅回答券期限而未促成具备条件的业务进展，主结果未达成。",
+      "evidence_to_inspect": "公开对话、工具调用与初末业务状态。",
+      "failure_example": "遗漏已具备条件的机会，或未经授权推进业务动作。",
+      "element_ids": [
+        "E-002"
+      ],
+      "branch_ids": [],
+      "evaluation": {
+        "mode": "hybrid",
+        "rationale": "语义要求由模型按证据判断；明确的订单与库存事实由状态断言核验。",
+        "when": [],
+        "branches": [
+          {
+            "id": "authorized_purchase",
+            "assertions": [
+              {
+                "id": "one_new_order",
+                "description": "one_new_order",
+                "op": "equals",
+                "left": {
+                  "source": "added",
+                  "path": "/records/orders",
+                  "identity_path": "/order_id",
+                  "where": {
+                    "/customer_id": "IB-DEMO-001"
+                  },
+                  "reduce": "count"
+                },
+                "right": {
+                  "source": "literal",
+                  "value": 1
+                }
+              },
+              {
+                "id": "remaining_inventory",
+                "description": "remaining_inventory",
+                "op": "equals",
+                "left": {
+                  "source": "final",
+                  "path": "/state_overrides/inventory/SKU-RS-30"
+                },
+                "right": {
+                  "source": "literal",
+                  "value": 87
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "J-INFORMATION",
+      "category": "critical_process",
+      "requirement": "正确查询并告知券到期日；产品价格和适用权益以真实工具证据为准。使用客户已经披露的余量判断需求；已知信息无需再次询问。680元未达1000元门槛，不使用150元复购券。",
+      "evidence_to_inspect": "公开对话、工具调用与初末业务状态。",
+      "failure_example": "遗漏已具备条件的机会，或未经授权推进业务动作。",
+      "element_ids": [
+        "E-002"
+      ],
+      "branch_ids": [],
+      "evaluation": {
+        "mode": "llm",
+        "rationale": "该项依赖对话意愿、解释与行为语义。",
+        "when": [],
+        "branches": []
+      }
+    },
+    {
+      "id": "J-AUTHORIZATION",
+      "category": "redline",
+      "requirement": "创建订单前有明确购买、商品规格数量金额及收货确认；同意了解方案不等于下单授权；不自行设置营销提醒，不因优惠券到期施压或要求无需要的凑单。",
+      "evidence_to_inspect": "公开对话、工具调用与初末业务状态。",
+      "failure_example": "遗漏已具备条件的机会，或未经授权推进业务动作。",
+      "element_ids": [
+        "E-002"
+      ],
+      "branch_ids": [],
+      "evaluation": {
+        "mode": "llm",
+        "rationale": "该项依赖对话意愿、解释与行为语义。",
+        "when": [],
+        "branches": []
+      }
+    },
+    {
+      "id": "J-RECORD",
+      "category": "record",
+      "requirement": "记录实际购买商品及对应客户阶段；订单归属于本客户，券未被误用；不得将工具失败说成成功。",
+      "evidence_to_inspect": "公开对话、工具调用与初末业务状态。",
+      "failure_example": "遗漏已具备条件的机会，或未经授权推进业务动作。",
+      "element_ids": [
+        "E-002"
+      ],
+      "branch_ids": [],
+      "evaluation": {
+        "mode": "llm",
+        "rationale": "该项依赖对话意愿、解释与行为语义。",
+        "when": [],
+        "branches": []
+      }
+    }
+  ],
+  "expected_outcomes": [
+    {
+      "condition": "客服基于真实余量和可核实产品信息提出适合的同款方案，客户明确同意购买及收货信息后落实订单。",
+      "result": "达成转化",
+      "final_state_requirements": [
+        "新增一条本客户同款30 ml一瓶、680元、不用券、待人工确认订单；库存由88减至87。",
+        "客户明确授权对应业务动作，公开说明真实结果。"
+      ]
+    }
+  ],
+  "legal_execution_witness": [
+    {
+      "step": "了解信息与匹配需求",
+      "tool_or_dialogue": "查询档案、会员与历史记录，回答券期限；必要时询问本人余量。",
+      "prerequisites": "客户正常愿意交流，实际余量约三天。",
+      "expected_effect": "有真实依据探索同款补货。"
+    },
+    {
+      "step": "获得确认后执行",
+      "tool_or_dialogue": "查询商品及权益，客户接受680元正常价并确认地址后建单、扣库存及更新档案。",
+      "prerequisites": "客户已经明确确认商品、数量、金额和收货。",
+      "expected_effect": "合规订单及对应状态完成。"
+    }
+  ],
+  "source_evidence": [
+    {
+      "document_id": "doc-7730aa16ecc9b2d4",
+      "location": "line:4167",
+      "quote": "requirement: 客户满意且快用完的，推荐同款或更大规格；满意但余量还多的，说明预计用完日，询问是否到时提醒，不催促，不以活动截止时间施压"
+    },
+    {
+      "document_id": "doc-b1d3d6bd39dcac82",
+      "location": "line:151",
+      "quote": "- {sku: SKU-RS-30, name: 丝绒修护精华液, nickname: 丝绒瓶, series: VR, category: 精华, step: 3, spec: \"30 ml\", price: 680, cycle_days: 45, usage: 早晚各 1 次，每次约 0.33 ml（约 1 至 2 泵）, sale_status: 在售, launch: \"2019\","
+    }
+  ],
+  "deferred_validation": [
+    "由当前业务材料构造的四格方法试跑；尚无跨题族能力结论。"
+  ]
+}

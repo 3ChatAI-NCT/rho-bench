@@ -1,0 +1,89 @@
+{
+  "decision": "publish",
+  "author": "Codex",
+  "reason": "核对新原文业务骨架、引用修复和选题测量。304项映射结构完整，15个候选在新编号契约下全部ready；抽查拟选5题的客户意愿、主测卡片、预期处置与授权边界一致。发布本次有界验收蓝图，不宣称场景全组合完备或专家审核。",
+  "world_hash": "f4a11349258ae4583c8a95dd9469ba943b408698610bdaa1d98034954b5f2779",
+  "catalog_hash": "ba78caecd7393f08dea0266b3d6113ba78bf0403787e97979debc38bc70cf968",
+  "published_hashes": {
+    "source-manifest": "a5efef5edfea7bfa3ef8e6c033c232df48a5d98905b52a2fc14595bb64fd0502",
+    "world-base": "eda5a605caacae5c0997a438b40822bd3f133d73ca0110c8a8b40d95d6d1383c",
+    "import-config": "42697f068d51264ab429653a9ca256abfc7a4cc3f65d384ba6a120f9fb2a9452",
+    "scope": "618ccff5c0029f3352811ebcead5418837afcf59beb24b0b55c86af645154b07",
+    "seed-annotations": "90a7aa1a9429cab228b760aa2b5a09c9c0f280a6acde7c15bc65f0cdd4c56c47",
+    "cards": "d5ed31551048fd8bfcb711da4cf78faaf473c17637ef0acb7860931649ae899b",
+    "human-decisions": "932787492e6a33bf53186b2573082a699b9fce7b94426661920c1c6310b13b1a",
+    "runtime-assets": "8608faccf1a5ba2afbc7d72af2ea7958a639a55eac5529ff5a1de0cb27f6632e",
+    "catalog-base": "3e940fa0113527d26a2bec24b2b399a9de995924f1c0d0c4cee7f3a348ceca17",
+    "motivations": "d15264535813ce346936b49fe5e977c78a8311741d24a201a20c8593ce83f428",
+    "world": "f4a11349258ae4583c8a95dd9469ba943b408698610bdaa1d98034954b5f2779",
+    "customer-types": "0551f490336c05fe030171a3afd5432e5e6444fe20188d741976469c1444de6e",
+    "catalog": "ba78caecd7393f08dea0266b3d6113ba78bf0403787e97979debc38bc70cf968",
+    "card-world-bindings": "09e71cbda5a1c9a0cf996a0a9aa6f7efdcfd17a5a91cc72887d3fa3d9665b32a",
+    "document-index": "178659d85a9b3b6ad32e624514891bf62daa8b711012aa0e4c6a45d3c9ed6ada"
+  },
+  "review_boundary": "原文构图与本次15候选经过作者自检、结构/引用检查和Codex整合；不等于全场景穷尽证明。具体工具执行、Judge与模拟有效性继续由下游五题验证。",
+  "mapping_integrity": {
+    "inventory": 304,
+    "mapped": 177,
+    "extended": 127,
+    "unresolved": [],
+    "integrity": "passed",
+    "semantic_review": "separate"
+  },
+  "world_author_adjudication": {
+    "author": "Codex",
+    "decision": "accept_repaired_source_citations",
+    "reason": "引用定位范围和PDF换行导致校验失败；模型将关系ID作为台账对象、业务对象名称作为图ID且漏声明两条边终点，检查器空提示无法指导修复。依据本批首版草稿修引用、补声明原边已有语义的两个终点、把图锚点规范为实际ID；依V05明确区分使用不适与一般质量售后的购买边界，避免上游过度禁止。所有历史尝试保留。",
+    "original": "stages/world-author/attempt-1/artifact.json",
+    "original_hash": "ede86d71efc99c2eadb6a21de5a1c5a34242c4873aca80c206c2eb851fdbd17f",
+    "artifact": "adjudications/world-author/artifact.json",
+    "artifact_hash": "eda5a605caacae5c0997a438b40822bd3f133d73ca0110c8a8b40d95d6d1383c",
+    "changed_citations": 16,
+    "structural_changes": [
+      "t09与t34终态声明",
+      "四组关系锚点及来源台账引用规范化"
+    ],
+    "semantic_changes": [
+      "rel3保留V05关于一般质量售后处理后可受理客户主动购买的例外；使用不适仍本次不建单"
+    ],
+    "independent_review": "not_performed",
+    "validation": {
+      "status": "pass",
+      "regions": 9,
+      "transitions": 44,
+      "constraints": 7,
+      "ledger_entries": 55,
+      "semantic_completeness": "requires_author_and_independent_review",
+      "world_hash": "eda5a605caacae5c0997a438b40822bd3f133d73ca0110c8a8b40d95d6d1383c"
+    }
+  },
+  "annotation_contract_repair": {
+    "reason": "Both original annotation groups confused graph objects with measurement cards; second feedback still retained graph IDs. Old active lanes stopped first. New bounded stages expose authoritative card enums and separate reference namespaces.",
+    "prior_stages": [
+      "seeds-01",
+      "seeds-02"
+    ],
+    "new_stages": [
+      "seeds-contract-v2-01",
+      "seeds-contract-v2-02"
+    ],
+    "maximum_stage_attempts": 3,
+    "source_world_customer_facts_changed": false
+  },
+  "artifacts": {
+    "source": {
+      "kind": "sources",
+      "hash": "d908bb4b0593f276cd5412627f3a21ab56c189d05b946e2d9b10014c56c96f97"
+    },
+    "scene": {
+      "kind": "scenes",
+      "hash": "5f2371264ae92e10f6697ae67f4470eb8515e07944a87d397af252087bd9fed6"
+    },
+    "blueprint": {
+      "kind": "blueprints",
+      "hash": "5353168c621b8445e0cae45b82930c4864e1c9de0f90a84c1f2dc01c459506ba"
+    }
+  },
+  "semantic_approval": "author_decision",
+  "structural_checks": "passed"
+}

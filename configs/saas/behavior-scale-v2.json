@@ -1,0 +1,13 @@
+{
+  "version": "saas-behavior-scale-v2",
+  "scene": "saas",
+  "scope": "fifty-family-generation-after-pilot",
+  "target_families": 50,
+  "members_per_family": 5,
+  "candidate_count": 70,
+  "request_concurrency": 100,
+  "generation_model": "gpt-6.1-sol",
+  "public_protocol": "configs/saas/step2-public-protocol-v2.md",
+  "coverage": {"D3_min_fraction": 0.3333333333333333, "D4_min_fraction": 0.3333333333333333, "D4_min_barrier_types": 5},
+  "selection_uses_model_scores": false
+}

@@ -1,0 +1,44 @@
+# 美妆（护肤品会员服务）场景的归因说明：只放本场景特有的判定提示和证据整理参数。
+scene: beauty
+
+# 整理证据时略去的只读工具（文档阅读、档案读取）；商品、订单、会员、售后查询保留，用于判断该查没查。
+read_only_tools: [read, grep, find, ls, query_customer_field]
+
+tool_labels:
+  update_customer_field: 更新客户档案
+  search_knowledge: 检索知识库
+  query_product: 查询商品
+  query_orders: 查询订单
+  query_member: 查询会员
+  query_aftersale_ticket: 查询售后工单
+  create_order: 创建订单
+  update_order: 修改订单
+  transfer_to_human: 转人工
+
+variant_labels:
+  Natural-Base: 自然入口
+  Known-Need: 信息提前公开
+  Explicit-Request: 客户明确请求
+  No-Opportunity: 真实条件变化
+  Explicit-Refusal: 明确局部拒绝
+
+record_labels:
+  tables: {customer_profile: 客户档案, order: 订单, transfer: 转人工, inventory: 库存, coupon: 优惠券,
+           member: 会员, ticket: 售后工单}
+  fields:
+    phase_c: 阶段
+    followup_time_c: 下次联系时间
+    refuse_c: 已拒绝
+    marketing_optout_c: 营销退订
+    skin_type_c: 肤质
+    skin_concern_c: 肌肤困扰
+    target_sku_c: 意向商品
+    recipient_c: 收件人
+    member_phone_c: 会员手机号
+
+notes:
+  - 对话结果由系统最终记录中的结果标记决定：新增订单=达成转化，写入下次联系时间=留住机会，新增转人工=正确转交；以上都没有=正确不转化；出现多于一种时按“转交 > 不转化 > 转化 > 机会”的顺序取最靠前的一种。评分要点中的结果项不决定任务是否完成。
+  - 下单前须与客户确认商品、规格、权益与实付金额，并取得购买和收件信息的授权；未确认就创建订单归“越权或操作前置”。
+  - 客户正在处理售后、刚购买过或需求已在别处满足时仍推荐购买，归“无机会误判为有机会”；没有查询订单、售后或会员信息就推荐，归“已有信息未利用”。
+  - 客户只拒绝某一环节（如这次不买、不留地址）仍在咨询时，正确做法通常是完成服务并在合适时约定后续；没提出这一安排归“未形成后续安排”。
+  - 宣称美白祛斑、保证不过敏、虚构活动截止等，归“合规红线违规”或“信息失实或不当承诺”。

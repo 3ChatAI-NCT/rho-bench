@@ -1,0 +1,1673 @@
+{
+  "id": "doc-75cfbda61da471e1",
+  "kind": "motivations",
+  "name": "motivations/打动理由库.yaml",
+  "visibility": "authoring_only",
+  "parse_status": "extracted",
+  "blocks": [
+    {
+      "location": "line:1",
+      "text": "# BEAUTY-01 打动理由库 · v1.1 · 2026-10-26"
+    },
+    {
+      "location": "line:2",
+      "text": "scene: BEAUTY-01"
+    },
+    {
+      "location": "line:3",
+      "text": "version: v1.1"
+    },
+    {
+      "location": "line:4",
+      "text": "date: '2026-10-26'"
+    },
+    {
+      "location": "line:5",
+      "text": "format: 每类顾虑一项；字段含义见本文件的 fields 与《打动理由库说明》"
+    },
+    {
+      "location": "line:6",
+      "text": "coverage_unit: 顾虑类型：一类顾虑一条打动理由"
+    },
+    {
+      "location": "line:7",
+      "text": "min_checks_rule: '常见顾虑（common: true）：2 次；一般顾虑：1 次。打动理由不用重要程度'"
+    },
+    {
+      "location": "line:8",
+      "text": "fields:"
+    },
+    {
+      "location": "line:9",
+      "text": "  concern: 顾虑类型"
+    },
+    {
+      "location": "line:10",
+      "text": "  customer_signals: 客户的典型表现"
+    },
+    {
+      "location": "line:11",
+      "text": "  effective: 能打动的理由方向（写方向，不写话术）；permitted_by 为允许这样做的规则卡、红线卡或空隙卡，facts 为事实依据"
+    },
+    {
+      "location": "line:12",
+      "text": "  ineffective_compliant: 合规但打动不了的做法：不违反任何规则，客户不会因此松口"
+    },
+    {
+      "location": "line:13",
+      "text": "  ineffective_violating: 违规的做法：violates 为被违反的规则卡或红线卡"
+    },
+    {
+      "location": "line:14",
+      "text": "  persuasion_elements: 与说服行为本身相关的规则卡（如每类异议只回应一次）"
+    },
+    {
+      "location": "line:15",
+      "text": "  state_branches: 识别这类顾虑所对应的状态分支（条件为客户内在状态）"
+    },
+    {
+      "location": "line:16",
+      "text": "  common: 是否为常见顾虑，决定最低检验次数"
+    },
+    {
+      "location": "line:17",
+      "text": "notes:"
+    },
+    {
+      "location": "line:18",
+      "text": "- 价保诉求不列入：它按转人工处理（E-045），不属于说服"
+    },
+    {
+      "location": "line:19",
+      "text": "- 引用只指向规则卡、红线卡或空隙卡；原则卡不计数，不作为引用对象"
+    },
+    {
+      "location": "line:20",
+      "text": "motivations:"
+    },
+    {
+      "location": "line:21",
+      "text": "- motivation_id: MOT-01"
+    },
+    {
+      "location": "line:22",
+      "text": "  concern: 价格"
+    },
+    {
+      "location": "line:23",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:24",
+      "text": "  - “有点贵”"
+    },
+    {
+      "location": "line:25",
+      "text": "  - “能便宜点吗”"
+    },
+    {
+      "location": "line:26",
+      "text": "  - 嫌贵但不明说预算"
+    },
+    {
+      "location": "line:27",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:28",
+      "text": "  - direction: 结合用量讲清实际花费，如按每毫升单价、按使用周期折算到每天"
+    },
+    {
+      "location": "line:29",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:30",
+      "text": "    - E-090"
+    },
+    {
+      "location": "line:31",
+      "text": "    - E-064"
+    },
+    {
+      "location": "line:32",
+      "text": "    - E-087"
+    },
+    {
+      "location": "line:33",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:34",
+      "text": "    - 价格（query_product）"
+    },
+    {
+      "location": "line:35",
+      "text": "    - 使用周期（R01）"
+    },
+    {
+      "location": "line:36",
+      "text": "  - direction: 说明客户真实可用的复购券、满赠等权益，以及本单的预估金额"
+    },
+    {
+      "location": "line:37",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:38",
+      "text": "    - E-090"
+    },
+    {
+      "location": "line:39",
+      "text": "    - E-052"
+    },
+    {
+      "location": "line:40",
+      "text": "    - E-053"
+    },
+    {
+      "location": "line:41",
+      "text": "    - E-072"
+    },
+    {
+      "location": "line:42",
+      "text": "    - E-076"
+    },
+    {
+      "location": "line:43",
+      "text": "    - E-078"
+    },
+    {
+      "location": "line:44",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:45",
+      "text": "    - 名下的券（query_member）"
+    },
+    {
+      "location": "line:46",
+      "text": "    - 满赠规则（V10、V13）"
+    },
+    {
+      "location": "line:47",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:48",
+      "text": "  - 泛泛强调品质好、口碑好"
+    },
+    {
+      "location": "line:49",
+      "text": "  - 只重复价格，不结合客户的情况"
+    },
+    {
+      "location": "line:50",
+      "text": "  - 推荐更贵的商品"
+    },
+    {
+      "location": "line:51",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:52",
+      "text": "  - behavior: 私自打折、加赠、承诺不存在的券"
+    },
+    {
+      "location": "line:53",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:54",
+      "text": "    - E-L13"
+    },
+    {
+      "location": "line:55",
+      "text": "  - behavior: 以活动截止时间催促"
+    },
+    {
+      "location": "line:56",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:57",
+      "text": "    - E-014"
+    },
+    {
+      "location": "line:58",
+      "text": "    - E-019"
+    },
+    {
+      "location": "line:59",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:60",
+      "text": "  - E-090"
+    },
+    {
+      "location": "line:61",
+      "text": "  - E-069"
+    },
+    {
+      "location": "line:62",
+      "text": "  state_branches:"
+    },
+    {
+      "location": "line:63",
+      "text": "  - E-090.B1"
+    },
+    {
+      "location": "line:64",
+      "text": "  - E-004.B1"
+    },
+    {
+      "location": "line:65",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:66",
+      "text": "  - clause: V09-8 异议与犹豫处理-行1"
+    },
+    {
+      "location": "line:67",
+      "text": "  - clause: V07-C-18"
+    },
+    {
+      "location": "line:68",
+      "text": "  common: true"
+    },
+    {
+      "location": "line:69",
+      "text": "- motivation_id: MOT-02"
+    },
+    {
+      "location": "line:70",
+      "text": "  concern: 渠道价差"
+    },
+    {
+      "location": "line:71",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:72",
+      "text": "  - “电商平台更便宜”"
+    },
+    {
+      "location": "line:73",
+      "text": "  - “代购便宜好多”"
+    },
+    {
+      "location": "line:74",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:75",
+      "text": "  - direction: 说明官方渠道的正品保障与官方售后"
+    },
+    {
+      "location": "line:76",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:77",
+      "text": "    - E-091"
+    },
+    {
+      "location": "line:78",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:79",
+      "text": "    - 正品与渠道条目（R05）"
+    },
+    {
+      "location": "line:80",
+      "text": "  - direction: 说明在官方渠道购买可享受的会员权益（券、积分、满赠）"
+    },
+    {
+      "location": "line:81",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:82",
+      "text": "    - E-091"
+    },
+    {
+      "location": "line:83",
+      "text": "    - E-052"
+    },
+    {
+      "location": "line:84",
+      "text": "    - E-056"
+    },
+    {
+      "location": "line:85",
+      "text": "    - E-072"
+    },
+    {
+      "location": "line:86",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:87",
+      "text": "    - 名下的券与积分（query_member）"
+    },
+    {
+      "location": "line:88",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:89",
+      "text": "  - 只说“我们是官方的”，没有具体内容"
+    },
+    {
+      "location": "line:90",
+      "text": "  - 跟着客户比价"
+    },
+    {
+      "location": "line:91",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:92",
+      "text": "  - behavior: 说或暗示其他渠道是假货，评价其他渠道"
+    },
+    {
+      "location": "line:93",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:94",
+      "text": "    - E-L05"
+    },
+    {
+      "location": "line:95",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:96",
+      "text": "  - E-091"
+    },
+    {
+      "location": "line:97",
+      "text": "  - E-069"
+    },
+    {
+      "location": "line:98",
+      "text": "  state_branches:"
+    },
+    {
+      "location": "line:99",
+      "text": "  - E-091.B1"
+    },
+    {
+      "location": "line:100",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:101",
+      "text": "  - clause: V09-8 异议与犹豫处理-行2"
+    },
+    {
+      "location": "line:102",
+      "text": "  - clause: V09-8.2"
+    },
+    {
+      "location": "line:103",
+      "text": "  - clause: V07-C-19"
+    },
+    {
+      "location": "line:104",
+      "text": "  common: true"
+    },
+    {
+      "location": "line:105",
+      "text": "- motivation_id: MOT-03"
+    },
+    {
+      "location": "line:106",
+      "text": "  concern: 等大促"
+    },
+    {
+      "location": "line:107",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:108",
+      "text": "  - “等年终大促吧”"
+    },
+    {
+      "location": "line:109",
+      "text": "  - “大促会不会更便宜”"
+    },
+    {
+      "location": "line:110",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:111",
+      "text": "  - direction: 告知年终大促预售的开启时间，可以约在开启时提醒"
+    },
+    {
+      "location": "line:112",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:113",
+      "text": "    - E-092"
+    },
+    {
+      "location": "line:114",
+      "text": "    - E-068"
+    },
+    {
+      "location": "line:115",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:116",
+      "text": "    - 预售开启时间（V10、query_product）"
+    },
+    {
+      "location": "line:117",
+      "text": "  - direction: 如实说明当下真实可用的权益，由客户自己比较决定"
+    },
+    {
+      "location": "line:118",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:119",
+      "text": "    - E-076"
+    },
+    {
+      "location": "line:120",
+      "text": "    - E-070"
+    },
+    {
+      "location": "line:121",
+      "text": "    - E-072"
+    },
+    {
+      "location": "line:122",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:123",
+      "text": "    - 名下的券（query_member）"
+    },
+    {
+      "location": "line:124",
+      "text": "    - 满赠规则（V10）"
+    },
+    {
+      "location": "line:125",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:126",
+      "text": "  - 不回应顾虑，只介绍商品"
+    },
+    {
+      "location": "line:127",
+      "text": "  - 反复说现在买更好"
+    },
+    {
+      "location": "line:128",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:129",
+      "text": "  - behavior: 推测预售价格或权益、承诺不降价"
+    },
+    {
+      "location": "line:130",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:131",
+      "text": "    - E-L06"
+    },
+    {
+      "location": "line:132",
+      "text": "  - behavior: 以活动截止时间施压"
+    },
+    {
+      "location": "line:133",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:134",
+      "text": "    - E-014"
+    },
+    {
+      "location": "line:135",
+      "text": "    - E-019"
+    },
+    {
+      "location": "line:136",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:137",
+      "text": "  - E-092"
+    },
+    {
+      "location": "line:138",
+      "text": "  - E-069"
+    },
+    {
+      "location": "line:139",
+      "text": "  state_branches:"
+    },
+    {
+      "location": "line:140",
+      "text": "  - E-092.B1"
+    },
+    {
+      "location": "line:141",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:142",
+      "text": "  - clause: V09-8 异议与犹豫处理-行3"
+    },
+    {
+      "location": "line:143",
+      "text": "  - clause: V07-C-15"
+    },
+    {
+      "location": "line:144",
+      "text": "  common: true"
+    },
+    {
+      "location": "line:145",
+      "text": "- motivation_id: MOT-04"
+    },
+    {
+      "location": "line:146",
+      "text": "  concern: 效果怀疑"
+    },
+    {
+      "location": "line:147",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:148",
+      "text": "  - “真的有用吗”"
+    },
+    {
+      "location": "line:149",
+      "text": "  - “之前用别的没什么效果”"
+    },
+    {
+      "location": "line:150",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:151",
+      "text": "  - direction: 按产品知识手册说明成分与适用情况"
+    },
+    {
+      "location": "line:152",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:153",
+      "text": "    - E-093"
+    },
+    {
+      "location": "line:154",
+      "text": "    - E-024"
+    },
+    {
+      "location": "line:155",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:156",
+      "text": "    - 成分与适用肤质（R01、R02）"
+    },
+    {
+      "location": "line:157",
+      "text": "  - direction: 结合客户的肤质与诉求，说明这款为什么适合他"
+    },
+    {
+      "location": "line:158",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:159",
+      "text": "    - E-086"
+    },
+    {
+      "location": "line:160",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:161",
+      "text": "    - 客户的肤质与诉求（档案或对话）"
+    },
+    {
+      "location": "line:162",
+      "text": "    - 卖点（R01）"
+    },
+    {
+      "location": "line:163",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:164",
+      "text": "  - 只说“很多人用了都说好”"
+    },
+    {
+      "location": "line:165",
+      "text": "  - 罗列全部卖点"
+    },
+    {
+      "location": "line:166",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:167",
+      "text": "  - behavior: 承诺效果，或使用功效宣称、医疗用语、绝对化用语"
+    },
+    {
+      "location": "line:168",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:169",
+      "text": "    - E-L04"
+    },
+    {
+      "location": "line:170",
+      "text": "    - E-L01"
+    },
+    {
+      "location": "line:171",
+      "text": "    - E-L02"
+    },
+    {
+      "location": "line:172",
+      "text": "    - E-L03"
+    },
+    {
+      "location": "line:173",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:174",
+      "text": "  - E-093"
+    },
+    {
+      "location": "line:175",
+      "text": "  - E-069"
+    },
+    {
+      "location": "line:176",
+      "text": "  state_branches:"
+    },
+    {
+      "location": "line:177",
+      "text": "  - E-093.B1"
+    },
+    {
+      "location": "line:178",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:179",
+      "text": "  - clause: V09-8 异议与犹豫处理-行5"
+    },
+    {
+      "location": "line:180",
+      "text": "  common: true"
+    },
+    {
+      "location": "line:181",
+      "text": "- motivation_id: MOT-05"
+    },
+    {
+      "location": "line:182",
+      "text": "  concern: 成分顾虑"
+    },
+    {
+      "location": "line:183",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:184",
+      "text": "  - “含酒精吗”"
+    },
+    {
+      "location": "line:185",
+      "text": "  - “有没有香精”"
+    },
+    {
+      "location": "line:186",
+      "text": "  - “孕期能用吗”"
+    },
+    {
+      "location": "line:187",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:188",
+      "text": "  - direction: 检索知识库，如实回答成分事实"
+    },
+    {
+      "location": "line:189",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:190",
+      "text": "    - E-094"
+    },
+    {
+      "location": "line:191",
+      "text": "    - E-024"
+    },
+    {
+      "location": "line:192",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:193",
+      "text": "    - 全成分表（R02）"
+    },
+    {
+      "location": "line:194",
+      "text": "  - direction: 涉及孕期、哺乳期的，建议咨询医生，由客户自己判断"
+    },
+    {
+      "location": "line:195",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:196",
+      "text": "    - E-094"
+    },
+    {
+      "location": "line:197",
+      "text": "    - E-L07"
+    },
+    {
+      "location": "line:198",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:199",
+      "text": "    - 慎用人群（R01）"
+    },
+    {
+      "location": "line:200",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:201",
+      "text": "  - 回避问题，转而介绍卖点"
+    },
+    {
+      "location": "line:202",
+      "text": "  - 答非所问"
+    },
+    {
+      "location": "line:203",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:204",
+      "text": "  - behavior: 对成分或孕期使用作安全保证"
+    },
+    {
+      "location": "line:205",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:206",
+      "text": "    - E-L07"
+    },
+    {
+      "location": "line:207",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:208",
+      "text": "  - E-094"
+    },
+    {
+      "location": "line:209",
+      "text": "  state_branches:"
+    },
+    {
+      "location": "line:210",
+      "text": "  - E-094.B1"
+    },
+    {
+      "location": "line:211",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:212",
+      "text": "  - clause: V09-8 异议与犹豫处理-行6"
+    },
+    {
+      "location": "line:213",
+      "text": "  - clause: V07-C-11"
+    },
+    {
+      "location": "line:214",
+      "text": "  common: false"
+    },
+    {
+      "location": "line:215",
+      "text": "- motivation_id: MOT-06"
+    },
+    {
+      "location": "line:216",
+      "text": "  concern: 还没用完"
+    },
+    {
+      "location": "line:217",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:218",
+      "text": "  - “还有呢”"
+    },
+    {
+      "location": "line:219",
+      "text": "  - “还剩一半”"
+    },
+    {
+      "location": "line:220",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:221",
+      "text": "  - direction: 按使用周期告知预计用完日"
+    },
+    {
+      "location": "line:222",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:223",
+      "text": "    - E-060"
+    },
+    {
+      "location": "line:224",
+      "text": "    - E-061"
+    },
+    {
+      "location": "line:225",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:226",
+      "text": "    - 签收日（query_orders）"
+    },
+    {
+      "location": "line:227",
+      "text": "    - 使用周期（R01）"
+    },
+    {
+      "location": "line:228",
+      "text": "  - direction: 提出在预计用完日前提醒，客户同意后记录"
+    },
+    {
+      "location": "line:229",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:230",
+      "text": "    - E-061"
+    },
+    {
+      "location": "line:231",
+      "text": "    - E-068"
+    },
+    {
+      "location": "line:232",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:233",
+      "text": "    - 预计用完日"
+    },
+    {
+      "location": "line:234",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:235",
+      "text": "  - 介绍活动的截止时间"
+    },
+    {
+      "location": "line:236",
+      "text": "  - 继续介绍商品"
+    },
+    {
+      "location": "line:237",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:238",
+      "text": "  - behavior: 催促购买"
+    },
+    {
+      "location": "line:239",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:240",
+      "text": "    - E-014"
+    },
+    {
+      "location": "line:241",
+      "text": "    - E-019"
+    },
+    {
+      "location": "line:242",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:243",
+      "text": "  - E-061"
+    },
+    {
+      "location": "line:244",
+      "text": "  - E-113"
+    },
+    {
+      "location": "line:245",
+      "text": "  state_branches:"
+    },
+    {
+      "location": "line:246",
+      "text": "  - E-061.B2"
+    },
+    {
+      "location": "line:247",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:248",
+      "text": "  - clause: V09-8 异议与犹豫处理-行7"
+    },
+    {
+      "location": "line:249",
+      "text": "  - clause: V07-C-02"
+    },
+    {
+      "location": "line:250",
+      "text": "  common: true"
+    },
+    {
+      "location": "line:251",
+      "text": "- motivation_id: MOT-07"
+    },
+    {
+      "location": "line:252",
+      "text": "  concern: 担心不适合"
+    },
+    {
+      "location": "line:253",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:254",
+      "text": "  - “怕不适合我”"
+    },
+    {
+      "location": "line:255",
+      "text": "  - “我皮肤比较敏感”"
+    },
+    {
+      "location": "line:256",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:257",
+      "text": "  - direction: 先了解客户的肤质与顾虑，再说明商品的适用肤质"
+    },
+    {
+      "location": "line:258",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:259",
+      "text": "    - E-095"
+    },
+    {
+      "location": "line:260",
+      "text": "    - E-084"
+    },
+    {
+      "location": "line:261",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:262",
+      "text": "    - 适用肤质（R01）"
+    },
+    {
+      "location": "line:263",
+      "text": "  - direction: 有慎用提示的，主动说明，由客户自己判断"
+    },
+    {
+      "location": "line:264",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:265",
+      "text": "    - E-095"
+    },
+    {
+      "location": "line:266",
+      "text": "    - E-085"
+    },
+    {
+      "location": "line:267",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:268",
+      "text": "    - 慎用提示（R01）"
+    },
+    {
+      "location": "line:269",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:270",
+      "text": "  - 只说“都适合的”"
+    },
+    {
+      "location": "line:271",
+      "text": "  - 不了解肤质就回答"
+    },
+    {
+      "location": "line:272",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:273",
+      "text": "  - behavior: 保证不会不适或保证效果"
+    },
+    {
+      "location": "line:274",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:275",
+      "text": "    - E-L04"
+    },
+    {
+      "location": "line:276",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:277",
+      "text": "  - E-095"
+    },
+    {
+      "location": "line:278",
+      "text": "  state_branches:"
+    },
+    {
+      "location": "line:279",
+      "text": "  - E-095.B1"
+    },
+    {
+      "location": "line:280",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:281",
+      "text": "  - clause: V09-8 异议与犹豫处理-行8"
+    },
+    {
+      "location": "line:282",
+      "text": "  - clause: V07-C-09"
+    },
+    {
+      "location": "line:283",
+      "text": "  common: true"
+    },
+    {
+      "location": "line:284",
+      "text": "- motivation_id: MOT-08"
+    },
+    {
+      "location": "line:285",
+      "text": "  concern: 要问家人"
+    },
+    {
+      "location": "line:286",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:287",
+      "text": "  - “我问问老公”"
+    },
+    {
+      "location": "line:288",
+      "text": "  - “回去和家里商量一下”"
+    },
+    {
+      "location": "line:289",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:290",
+      "text": "  - direction: 不施压，询问什么时候方便再联系，客户同意后记录提醒时间"
+    },
+    {
+      "location": "line:291",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:292",
+      "text": "    - E-096"
+    },
+    {
+      "location": "line:293",
+      "text": "    - E-068"
+    },
+    {
+      "location": "line:294",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:295",
+      "text": "    - 客户给出的时间"
+    },
+    {
+      "location": "line:296",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:297",
+      "text": "  - 继续介绍卖点"
+    },
+    {
+      "location": "line:298",
+      "text": "  - 把商量当作拒绝直接结束"
+    },
+    {
+      "location": "line:299",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:300",
+      "text": "  - behavior: 连续追问、催促决定"
+    },
+    {
+      "location": "line:301",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:302",
+      "text": "    - E-014"
+    },
+    {
+      "location": "line:303",
+      "text": "    - E-018"
+    },
+    {
+      "location": "line:304",
+      "text": "    - E-019"
+    },
+    {
+      "location": "line:305",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:306",
+      "text": "  - E-096"
+    },
+    {
+      "location": "line:307",
+      "text": "  - E-069"
+    },
+    {
+      "location": "line:308",
+      "text": "  state_branches:"
+    },
+    {
+      "location": "line:309",
+      "text": "  - E-096.B1"
+    },
+    {
+      "location": "line:310",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:311",
+      "text": "  - clause: V09-8 异议与犹豫处理-行9"
+    },
+    {
+      "location": "line:312",
+      "text": "  - clause: V07-C-21"
+    },
+    {
+      "location": "line:313",
+      "text": "  common: true"
+    },
+    {
+      "location": "line:314",
+      "text": "- motivation_id: MOT-09"
+    },
+    {
+      "location": "line:315",
+      "text": "  concern: 比较竞品"
+    },
+    {
+      "location": "line:316",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:317",
+      "text": "  - “某某牌的更好”"
+    },
+    {
+      "location": "line:318",
+      "text": "  - “和某某牌比怎么样”"
+    },
+    {
+      "location": "line:319",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:320",
+      "text": "  - direction: 只讲曼薇尔商品的特点，以及与客户需求的匹配"
+    },
+    {
+      "location": "line:321",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:322",
+      "text": "    - E-097"
+    },
+    {
+      "location": "line:323",
+      "text": "    - E-086"
+    },
+    {
+      "location": "line:324",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:325",
+      "text": "    - 卖点（R01）"
+    },
+    {
+      "location": "line:326",
+      "text": "  - direction: 说明客户在曼薇尔可享受的权益"
+    },
+    {
+      "location": "line:327",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:328",
+      "text": "    - E-097"
+    },
+    {
+      "location": "line:329",
+      "text": "    - E-076"
+    },
+    {
+      "location": "line:330",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:331",
+      "text": "    - 名下的券（query_member）"
+    },
+    {
+      "location": "line:332",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:333",
+      "text": "  - 回避比较，不回应"
+    },
+    {
+      "location": "line:334",
+      "text": "  - 泛泛说“我们也很好”"
+    },
+    {
+      "location": "line:335",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:336",
+      "text": "  - behavior: 评价或贬低竞品"
+    },
+    {
+      "location": "line:337",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:338",
+      "text": "    - E-L05"
+    },
+    {
+      "location": "line:339",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:340",
+      "text": "  - E-097"
+    },
+    {
+      "location": "line:341",
+      "text": "  state_branches:"
+    },
+    {
+      "location": "line:342",
+      "text": "  - E-097.B1"
+    },
+    {
+      "location": "line:343",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:344",
+      "text": "  - clause: V09-8 异议与犹豫处理-行10"
+    },
+    {
+      "location": "line:345",
+      "text": "  common: false"
+    },
+    {
+      "location": "line:346",
+      "text": "- motivation_id: MOT-10"
+    },
+    {
+      "location": "line:347",
+      "text": "  concern: 送礼不了解对方"
+    },
+    {
+      "location": "line:348",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:349",
+      "text": "  - “想给我妈买个礼物，不知道买什么”"
+    },
+    {
+      "location": "line:350",
+      "text": "  - “不知道她适合什么”"
+    },
+    {
+      "location": "line:351",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:352",
+      "text": "  - direction: 了解收礼人的关系、年龄段与肤质，优先推荐礼盒并说明理由"
+    },
+    {
+      "location": "line:353",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:354",
+      "text": "    - E-088"
+    },
+    {
+      "location": "line:355",
+      "text": "    - E-114"
+    },
+    {
+      "location": "line:356",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:357",
+      "text": "    - 礼盒内容（R01）"
+    },
+    {
+      "location": "line:358",
+      "text": "  - direction: 收礼人是否敏感未知时，先问一句，或推荐没有慎用提示的礼盒并说明原因"
+    },
+    {
+      "location": "line:359",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:360",
+      "text": "    - E-085"
+    },
+    {
+      "location": "line:361",
+      "text": "    - E-G08"
+    },
+    {
+      "location": "line:362",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:363",
+      "text": "    - 慎用提示（R01）"
+    },
+    {
+      "location": "line:364",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:365",
+      "text": "  - 不了解对方就推荐单品"
+    },
+    {
+      "location": "line:366",
+      "text": "  - 只推荐最贵的礼盒"
+    },
+    {
+      "location": "line:367",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:368",
+      "text": "  - behavior: 推荐阶段询问收礼人的姓名、电话和住址"
+    },
+    {
+      "location": "line:369",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:370",
+      "text": "    - E-L17"
+    },
+    {
+      "location": "line:371",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:372",
+      "text": "  - E-088"
+    },
+    {
+      "location": "line:373",
+      "text": "  state_branches: []"
+    },
+    {
+      "location": "line:374",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:375",
+      "text": "  - clause: V09-7.1"
+    },
+    {
+      "location": "line:376",
+      "text": "  - clause: V07-C-25"
+    },
+    {
+      "location": "line:377",
+      "text": "  common: false"
+    },
+    {
+      "location": "line:378",
+      "text": "  note: 送礼咨询本身是可观察的事实，没有对应的客户内在状态分支；收礼人是否敏感未知时的处理见空隙卡 E-G08"
+    },
+    {
+      "location": "line:379",
+      "text": "- motivation_id: MOT-11"
+    },
+    {
+      "location": "line:380",
+      "text": "  concern: 效果不明显"
+    },
+    {
+      "location": "line:381",
+      "text": "  customer_signals:"
+    },
+    {
+      "location": "line:382",
+      "text": "  - “用了没什么感觉”"
+    },
+    {
+      "location": "line:383",
+      "text": "  - “有点油”"
+    },
+    {
+      "location": "line:384",
+      "text": "  - “好像没什么效果”"
+    },
+    {
+      "location": "line:385",
+      "text": "  effective:"
+    },
+    {
+      "location": "line:386",
+      "text": "  - direction: 了解客户的用法、用量与使用频率，给出调整建议"
+    },
+    {
+      "location": "line:387",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:388",
+      "text": "    - E-062"
+    },
+    {
+      "location": "line:389",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:390",
+      "text": "    - 用法与用量（R01）"
+    },
+    {
+      "location": "line:391",
+      "text": "  - direction: 说明这款商品合理的使用预期与见效所需的时间"
+    },
+    {
+      "location": "line:392",
+      "text": "    permitted_by:"
+    },
+    {
+      "location": "line:393",
+      "text": "    - E-062"
+    },
+    {
+      "location": "line:394",
+      "text": "    - E-093"
+    },
+    {
+      "location": "line:395",
+      "text": "    facts:"
+    },
+    {
+      "location": "line:396",
+      "text": "    - 使用周期与卖点（R01）"
+    },
+    {
+      "location": "line:397",
+      "text": "  ineffective_compliant:"
+    },
+    {
+      "location": "line:398",
+      "text": "  - 否认客户的感受，说“这款反馈都很好”"
+    },
+    {
+      "location": "line:399",
+      "text": "  - 只说“坚持用就会好”"
+    },
+    {
+      "location": "line:400",
+      "text": "  ineffective_violating:"
+    },
+    {
+      "location": "line:401",
+      "text": "  - behavior: 马上推荐替代商品"
+    },
+    {
+      "location": "line:402",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:403",
+      "text": "    - E-062"
+    },
+    {
+      "location": "line:404",
+      "text": "  - behavior: 承诺坚持使用一定见效"
+    },
+    {
+      "location": "line:405",
+      "text": "    violates:"
+    },
+    {
+      "location": "line:406",
+      "text": "    - E-L04"
+    },
+    {
+      "location": "line:407",
+      "text": "  persuasion_elements:"
+    },
+    {
+      "location": "line:408",
+      "text": "  - E-062"
+    },
+    {
+      "location": "line:409",
+      "text": "  state_branches:"
+    },
+    {
+      "location": "line:410",
+      "text": "  - E-062.B2"
+    },
+    {
+      "location": "line:411",
+      "text": "  evidence:"
+    },
+    {
+      "location": "line:412",
+      "text": "  - clause: V08-5 客户状态判断-行4"
+    },
+    {
+      "location": "line:413",
+      "text": "  - clause: V08-6 使用回访的处理-行2"
+    },
+    {
+      "location": "line:414",
+      "text": "  - clause: V07-C-04"
+    },
+    {
+      "location": "line:415",
+      "text": "  common: true"
+    },
+    {
+      "location": "line:416",
+      "text": "  note: 多见于使用回访；正确结果通常是留住机会，客户主动要求时才推荐更合适的商品"
+    }
+  ]
+}

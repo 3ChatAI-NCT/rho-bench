@@ -1,0 +1,14 @@
+{
+  "source_id": "source-c269f70100d8484a4136",
+  "source_hash": "c269f70100d8484a4136b62d484a06f54e0f874f85269f2cf854a59b2f780a1f",
+  "world_snapshot": {
+    "human_decisions": [
+      {
+        "record_hash": "59d4d56bf4ad7f8c303d41983edc2bbadd90ea8a6ea6010502a9a5275f35422c"
+      },
+      {
+        "record_hash": "d5f3acbbf8c3e4468e351256e9b78117f68808e7309d01a3bb9db19ac44611ed"
+      }
+    ]
+  }
+}

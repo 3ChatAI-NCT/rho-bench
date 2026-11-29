@@ -1,0 +1,12 @@
+{
+  "scene_kind": "beauty",
+  "scene_version": "v25",
+  "world_hash": "eda5a605caacae5c0997a438b40822bd3f133d73ca0110c8a8b40d95d6d1383c",
+  "catalog_hash": "30a629ab5e7d7a38f3b86e1d80d907a71c4e01eb617ec97fdc038dd9bd55aa1b",
+  "scope": {
+    "purpose": "five_case_end_to_end_acceptance",
+    "catalog": "fresh_bounded_sample_not_exhaustive_enumeration",
+    "target_count": 5
+  },
+  "review_status": "authored_not_expert_approved"
+}

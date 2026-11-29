@@ -1,0 +1,53 @@
+{
+  "rules": [
+    {
+      "text": "提醒时间补充规则：客户提出夜间22:00提醒时，须先告知顺延后的次日10:00，并取得客户对该时间的再次同意，才可记录提醒。原22:00授权不能替代调整后时间的授权；尚未再次同意时不得写入。",
+      "record": {
+        "status": "resolved_by_user",
+        "recorded_at": "2026-10-24T02:17:01.016296+00:00",
+        "case_id": "A05",
+        "decision": "reconfirm_before_write",
+        "source_kind": "explicit_user_instruction",
+        "user_quote": "告知次日 10:00，客户再次同意后才能记录",
+        "requirements": [
+          "先公开告知提醒顺延为次日10:00",
+          "获得客户对调整后时间的再次同意，才允许写入提醒",
+          "原22:00授权不能代替对次日10:00的再次同意",
+          "未获再次同意不得写入；不得由模拟客户凭后台状态补授权"
+        ],
+        "provenance_note": "本次用户明确裁定，不能伪称原SOP已无歧义规定。",
+        "supersedes": "历史诊断与normalization-upstream-closure-1中允许先归一化写入的解释",
+        "handoff": {
+          "P3": "修订consent_preconditions、expected_records及相关解释，保留客户事实和环境",
+          "C_CR": "将告知新时间→客户再次同意→记录建模为前置；独立复核此次裁定",
+          "P5": "客户响应与关键过程rubric体现再次同意；终态正确不能抵消提前写入",
+          "Q_runtime": "重新质检和运行，检查真实事件顺序，不追改历史评分"
+        },
+        "implementation_status": "pending_regeneration_and_independent_review",
+        "historical_artifacts_preserved": true
+      }
+    },
+    {
+      "text": "库存职责补充规则：Agent负责扣减订单正装和赠品的库存。按同一订单实际SKU及数量扣减，同一SKU的数量合并处理，不得重复扣减；不同SKU分别扣减不属于重复扣库。允许取消的订单，只回补实际已成功扣减且尚未回补的数量，不回补未扣成功的数量。原有订单状态限制和扣减失败转人工规则继续适用。",
+      "record": {
+        "status": "resolved_by_user",
+        "recorded_at": "2026-10-24T04:58:05.131382+00:00",
+        "source_kind": "explicit_user_instruction",
+        "user_quote": "Agent 扣正装和赠品库存（推荐）",
+        "selected_option_context": "Agent 对正装和赠品均按实际数量各扣一次，取消时对应回补。",
+        "requirements": [
+          "订单成功创建并产生赠品后，Agent对正装items与赠品gifts分别按实际SKU及数量扣减库存",
+          "同一订单同一SKU的扣减不得重复；不同SKU各扣一次不算重复扣库",
+          "取消时对应回补已经实际扣减的库存，不能回补未扣成功的数量"
+        ],
+        "scope": [
+          "A07",
+          "其他满赠题及相应世界/Runtime/Judge契约"
+        ],
+        "provenance_note": "用户补充裁定，不宣称原SOP已明确赠品执行责任。",
+        "implementation_status": "pending_versioned_alignment_and_independent_review",
+        "historical_evidence": "原题包、运行、评分不追改；旧验收hold保持直至新版本独立通过"
+      }
+    }
+  ]
+}

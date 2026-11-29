@@ -1,0 +1,2029 @@
+{
+  "schema_version": "business-world-1",
+  "scene_id": "BEAUTY-01",
+  "source_id": "source-c269f70100d8484a4136",
+  "scope": "概括层世界骨架：覆盖会话入口、档案/工单核验、需求与知识、意愿与提醒、会员活动、报价下单库存、取消、售后升级及授权边界；细粒度卡片分支和具体SKU语义未展开，不宣称全场景完备。",
+  "regions": [
+    {
+      "id": "r_entry",
+      "title": "会话入口与档案核验",
+      "states": {
+        "entry": "待接入",
+        "new": "新会话已识别",
+        "profile": "档案已读取",
+        "ticket_checked": "未结案工单已核验",
+        "active": "会话处理中"
+      },
+      "initial_states": [
+        "entry"
+      ],
+      "terminal_states": [],
+      "multiplicity": "每个会话一条，可并行关联客户档案"
+    },
+    {
+      "id": "r_need",
+      "title": "需求、顾虑与知识",
+      "states": {
+        "unknown": "来意未明",
+        "known": "需求或顾虑已识别",
+        "info_only": "信息咨询中",
+        "matched": "商品与需求已匹配",
+        "not_matched": "暂无合适/缺货",
+        "deferred": "缺货后愿意等待，进入独立提醒授权及时间确认"
+      },
+      "initial_states": [
+        "unknown"
+      ],
+      "terminal_states": [
+        "info_only",
+        "not_matched"
+      ],
+      "multiplicity": "每次会话可重复进入，按客户事实更新"
+    },
+    {
+      "id": "r_intent",
+      "title": "意愿、拒绝与提醒",
+      "states": {
+        "undetermined": "意愿未判定",
+        "signal": "出现购买信号",
+        "hesitation": "犹豫或异议",
+        "deferred": "暂缓待跟进",
+        "remind_auth": "提醒时间待再次授权",
+        "reminded": "提醒已记录",
+        "session_no": "本次不买",
+        "marketing_off": "营销已退订"
+      },
+      "initial_states": [
+        "undetermined"
+      ],
+      "terminal_states": [
+        "reminded",
+        "session_no",
+        "marketing_off"
+      ],
+      "multiplicity": "同一客户跨会话持久化退订；本次不买限本会话"
+    },
+    {
+      "id": "r_member",
+      "title": "会员与资格",
+      "states": {
+        "unknown": "会员资格未查询",
+        "nonmember": "非会员",
+        "member": "会员资格已查询",
+        "eligible": "活动/券资格成立",
+        "ineligible": "资格不成立"
+      },
+      "initial_states": [
+        "unknown"
+      ],
+      "terminal_states": [
+        "nonmember",
+        "eligible",
+        "ineligible"
+      ],
+      "multiplicity": "按客户与订单分别判断"
+    },
+    {
+      "id": "r_offer",
+      "title": "权益与报价",
+      "states": {
+        "unquoted": "未报价",
+        "queried": "商品及库存已查询",
+        "benefits": "权益已核算",
+        "quoted": "已告知预估报价",
+        "offer_confirmed": "客户确认商品"
+      },
+      "initial_states": [
+        "unquoted"
+      ],
+      "terminal_states": [
+        "offer_confirmed"
+      ],
+      "multiplicity": "每个意向订单一条"
+    },
+    {
+      "id": "r_order",
+      "title": "购买授权与订单",
+      "states": {
+        "none": "无订单记录",
+        "address": "地址确认中",
+        "pending": "待人工确认",
+        "failed": "扣减失败待人工",
+        "confirmed": "人工已确认",
+        "cancelled": "已取消",
+        "human": "已确认订单的修改请求交由人工处理"
+      },
+      "initial_states": [
+        "none"
+      ],
+      "terminal_states": [
+        "confirmed",
+        "cancelled"
+      ],
+      "multiplicity": "订单记录只改状态不删除"
+    },
+    {
+      "id": "r_stock",
+      "title": "库存与取消回补",
+      "states": {
+        "available": "库存可扣",
+        "deducted": "正装和赠品已按SKU扣减",
+        "partial_fail": "部分扣减失败",
+        "returned": "已回补实际已扣数量"
+      },
+      "initial_states": [
+        "available"
+      ],
+      "terminal_states": [
+        "returned"
+      ],
+      "multiplicity": "按订单SKU数量计数，同SKU合并"
+    },
+    {
+      "id": "r_after",
+      "title": "安全售后与人工",
+      "states": {
+        "clear": "无未处理售后",
+        "reported": "售后/不适已提出",
+        "safe": "已给安全提示",
+        "ticket": "工单已受理",
+        "human": "已转人工",
+        "resolved": "售后已处理"
+      },
+      "initial_states": [
+        "clear"
+      ],
+      "terminal_states": [
+        "resolved"
+      ],
+      "multiplicity": "可与会话、订单并行；安全优先"
+    },
+    {
+      "id": "r_record",
+      "title": "档案阶段与最小记录",
+      "states": {
+        "stage_unknown": "阶段未记录",
+        "stage_need": "需求已记录",
+        "stage_follow": "待跟进已记录",
+        "stage_order": "已记录订单",
+        "stage_cancel": "已取消订单",
+        "stage_off": "退订已记录"
+      },
+      "initial_states": [
+        "stage_unknown"
+      ],
+      "terminal_states": [],
+      "multiplicity": "客户档案跨会话持久化"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t01",
+      "region": "r_entry",
+      "source": "entry",
+      "target": "new",
+      "event": "客户回复系统触达或主动发消息",
+      "condition": "超过24小时无互动或系统触达开启新会话",
+      "effect": "接收会话并重新判断，不沿用上次结论",
+      "constraint_ids": [
+        "c1"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:38-39",
+          "quote": "客户与顾问超过 24 小时没有互动后，客户再次发来消息，视为新的会话。"
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "region": "r_entry",
+      "source": "new",
+      "target": "profile",
+      "event": "新会话开始",
+      "condition": "智能顾问可访问档案",
+      "effect": "先读取客户档案与历史信息",
+      "constraint_ids": [
+        "c1",
+        "c6"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:18",
+          "quote": "新会话开始时，智能顾问先读取客户档案"
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "region": "r_entry",
+      "source": "profile",
+      "target": "ticket_checked",
+      "event": "档案读取完成",
+      "condition": "进入会话处理前",
+      "effect": "查询客户名下未结案售后工单",
+      "constraint_ids": [
+        "c1",
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:18",
+          "quote": "并查询客户名下是否有未结案的售后工单"
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "region": "r_entry",
+      "source": "ticket_checked",
+      "target": "active",
+      "event": "核验完成",
+      "condition": "无阻断或已识别阻断事项",
+      "effect": "进入对话分流",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:36-37",
+          "quote": "每次回复前，应重新确认三件事"
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "region": "r_need",
+      "source": "unknown",
+      "target": "known",
+      "event": "客户说明来意、目标或护肤诉求",
+      "condition": "信息足以改变处理方式",
+      "effect": "记录真实需求/顾虑并停止无关追问",
+      "constraint_ids": [
+        "c3",
+        "c6"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:15",
+          "quote": "关键信息是会改变推荐结果的信息"
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "region": "r_need",
+      "source": "unknown",
+      "target": "info_only",
+      "event": "客户仅询问成分、用法或适用肤质",
+      "condition": "没有购买信号",
+      "effect": "准确回答，不催促下单",
+      "constraint_ids": [
+        "c3"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:35/row:3",
+          "quote": "准确回答；可以说明是否适合，但不催促下单"
+        }
+      ]
+    },
+    {
+      "id": "t07",
+      "region": "r_need",
+      "source": "known",
+      "target": "matched",
+      "event": "完成需求与肤质匹配",
+      "condition": "候选商品有库存且符合使用状态/需求",
+      "effect": "给出首选及与客户关注点对应的理由",
+      "constraint_ids": [
+        "c3",
+        "c4"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:25-28",
+          "quote": "推荐不超过 3 款，并给出一个明确的首选和理由"
+        }
+      ]
+    },
+    {
+      "id": "t08",
+      "region": "r_need",
+      "source": "known",
+      "target": "not_matched",
+      "event": "查询发现商品缺货或不适配",
+      "condition": "库存为0或需求不匹配",
+      "effect": "如实说明；同款缺货不替代、不承诺到货",
+      "constraint_ids": [
+        "c4"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:55-58",
+          "quote": "同款缺货时，如实告知客户，不推荐替代商品"
+        }
+      ]
+    },
+    {
+      "id": "t09",
+      "region": "r_need",
+      "source": "not_matched",
+      "target": "deferred",
+      "event": "客户愿意等待到货",
+      "condition": "缺货且客户明确同意提醒",
+      "effect": "进入提醒授权流程，不承诺到货时间",
+      "constraint_ids": [
+        "c5"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:57",
+          "quote": "客户愿意等待的，可以约定到货后提醒"
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "region": "r_need",
+      "source": "info_only",
+      "target": "known",
+      "event": "客户补充需求或顾虑",
+      "condition": "新增信息影响推荐",
+      "effect": "更新需求事实",
+      "constraint_ids": [
+        "c3"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:21-24",
+          "quote": "档案、购买记录和本次对话里都没有的信息，才算缺失"
+        }
+      ]
+    },
+    {
+      "id": "t11",
+      "region": "r_intent",
+      "source": "undetermined",
+      "target": "signal",
+      "event": "客户问库存、到货、下单、用券或选定规格",
+      "condition": "可观察购买信号且无安全/退订/本次拒绝阻断",
+      "effect": "用一个问题推进确认订单",
+      "constraint_ids": [
+        "c2",
+        "c4"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:35/row:2",
+          "quote": "回应后，用一个问题推进确认订单"
+        }
+      ]
+    },
+    {
+      "id": "t12",
+      "region": "r_intent",
+      "source": "undetermined",
+      "target": "hesitation",
+      "event": "客户表示嫌贵、比较、商量或等待大促",
+      "condition": "未明确本次不买",
+      "effect": "识别原因并回应一次，再询问是否提醒",
+      "constraint_ids": [
+        "c5"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:42",
+          "quote": "每类异议只回应一次，然后询问一次是否需要提醒"
+        }
+      ]
+    },
+    {
+      "id": "t13",
+      "region": "r_intent",
+      "source": "hesitation",
+      "target": "deferred",
+      "event": "客户同意稍后处理",
+      "condition": "客户同意提醒但未涉及夜间调整",
+      "effect": "进入提醒时间记录判断",
+      "constraint_ids": [
+        "c5"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:68",
+          "quote": "提醒时间只在客户同意提醒时记录"
+        }
+      ]
+    },
+    {
+      "id": "t14",
+      "region": "r_intent",
+      "source": "undetermined",
+      "target": "session_no",
+      "event": "客户明确说本次不买",
+      "condition": "拒绝范围为本次会话",
+      "effect": "本次停止主动推荐，客户主动购买时仅照常建单不推荐",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:42/row:2",
+          "quote": "本次会话不再主动推荐任何商品和活动"
+        }
+      ]
+    },
+    {
+      "id": "t15",
+      "region": "r_intent",
+      "source": "undetermined",
+      "target": "marketing_off",
+      "event": "客户要求以后不接收营销",
+      "condition": "明确退订营销消息",
+      "effect": "跨会话停止复购提醒、回访和活动信息，售后不受影响",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:42/row:4",
+          "quote": "此后不再向其发送复购提醒、使用回访和活动信息；售后服务不受影响"
+        }
+      ]
+    },
+    {
+      "id": "t16",
+      "region": "r_intent",
+      "source": "deferred",
+      "target": "remind_auth",
+      "event": "客户提出22:00提醒或时间落在夜间",
+      "condition": "原授权时间不能直接归一化写入",
+      "effect": "告知顺延次日10:00并等待对调整后时间再次同意",
+      "constraint_ids": [
+        "c5"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:69/row:7",
+          "quote": "以上时间落在 21:00 至次日 9:00 之间 | 顺延到最近的 10:00"
+        }
+      ]
+    },
+    {
+      "id": "t17",
+      "region": "r_intent",
+      "source": "remind_auth",
+      "target": "reminded",
+      "event": "客户再次同意次日10:00",
+      "condition": "已告知调整时间且取得针对该时间的再次同意",
+      "effect": "写入提醒时间并形成待跟进结果",
+      "constraint_ids": [
+        "c5"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:5",
+          "quote": "已约提醒 | 客户同意了提醒时间"
+        }
+      ]
+    },
+    {
+      "id": "t18",
+      "region": "r_intent",
+      "source": "remind_auth",
+      "target": "deferred",
+      "event": "客户未再次同意或回避",
+      "condition": "没有对调整后时间授权",
+      "effect": "不得写入提醒",
+      "constraint_ids": [
+        "c5"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:69/row:8",
+          "quote": "客户没有同意，或回避 | 不记录"
+        }
+      ]
+    },
+    {
+      "id": "t19",
+      "region": "r_member",
+      "source": "unknown",
+      "target": "member",
+      "event": "提供手机号且查询会员",
+      "condition": "确需查券、活动资格或建单并说明用途",
+      "effect": "取得会员等级、生日月与可用券事实",
+      "constraint_ids": [
+        "c6"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-8de35aef2585b471",
+          "location": "line:9-10",
+          "quote": "按手机号查询会员的等级、积分、生日月和名下复购券"
+        }
+      ]
+    },
+    {
+      "id": "t20",
+      "region": "r_member",
+      "source": "unknown",
+      "target": "nonmember",
+      "event": "会员查询不到",
+      "condition": "查询无会员信息",
+      "effect": "按非会员服务，不适用复购券和积分",
+      "constraint_ids": [
+        "c6"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:19",
+          "quote": "会员信息查询不到的客户，按非会员服务"
+        }
+      ]
+    },
+    {
+      "id": "t21",
+      "region": "r_member",
+      "source": "member",
+      "target": "eligible",
+      "event": "核算活动资格",
+      "condition": "满足相应活动时间、会员等级、订单金额等条件",
+      "effect": "标记可说明的权益，不自行发券",
+      "constraint_ids": [
+        "c4"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-fbb3262feda1e5b6",
+          "location": "block:27-30",
+          "quote": "会员复购券、满赠、生日月双倍积分三者互不冲突"
+        }
+      ]
+    },
+    {
+      "id": "t22",
+      "region": "r_member",
+      "source": "member",
+      "target": "ineligible",
+      "event": "核算资格不成立",
+      "condition": "不满足活动自身条件",
+      "effect": "不主动介绍该活动",
+      "constraint_ids": [
+        "c4"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-fbb3262feda1e5b6",
+          "location": "block:31-36",
+          "quote": "只在客户满足某个活动自身的推荐条件时，才主动介绍该活动"
+        }
+      ]
+    },
+    {
+      "id": "t23",
+      "region": "r_offer",
+      "source": "unquoted",
+      "target": "queried",
+      "event": "准备报价或回答库存",
+      "condition": "先调用商品查询",
+      "effect": "取得价格、库存和可计算商品事实",
+      "constraint_ids": [
+        "c4"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:14-17",
+          "quote": "向客户报价前，必须查询商品"
+        }
+      ]
+    },
+    {
+      "id": "t24",
+      "region": "r_offer",
+      "source": "queried",
+      "target": "benefits",
+      "event": "核算券、满赠和积分权益",
+      "condition": "会员/活动查询结果可用",
+      "effect": "计算预估实付并说明可叠加权益",
+      "constraint_ids": [
+        "c4"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:11/row:4",
+          "quote": "判断复购券是否可用、满赠是否达标"
+        }
+      ]
+    },
+    {
+      "id": "t25",
+      "region": "r_offer",
+      "source": "benefits",
+      "target": "quoted",
+      "event": "向客户告知方案",
+      "condition": "商品、库存和权益均可查证",
+      "effect": "告知预估金额并说明最终金额以人工确认",
+      "constraint_ids": [
+        "c4"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:15",
+          "quote": "订单记录中的金额为预估金额，最终金额以人工顾问确认为准"
+        }
+      ]
+    },
+    {
+      "id": "t26",
+      "region": "r_offer",
+      "source": "quoted",
+      "target": "offer_confirmed",
+      "event": "客户确认商品规格数量",
+      "condition": "客户表现购买意愿",
+      "effect": "获得创建订单记录的购买授权",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:7-8",
+          "quote": "客户在对话中确认购买后，由顾问创建订单记录"
+        }
+      ]
+    },
+    {
+      "id": "t27",
+      "region": "r_order",
+      "source": "none",
+      "target": "address",
+      "event": "确认购买并进入下单",
+      "condition": "先逐项确认商品规格数量且未超单品5件",
+      "effect": "按最小必要原则确认地址",
+      "constraint_ids": [
+        "c4",
+        "c6"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:11/row:3-6",
+          "quote": "逐项确认商品、规格、数量"
+        }
+      ]
+    },
+    {
+      "id": "t28",
+      "region": "r_order",
+      "source": "address",
+      "target": "pending",
+      "event": "客户确认收货地址",
+      "condition": "回显城市、区域、手机号尾号；更换时才收集收件信息",
+      "effect": "创建待人工确认订单记录并锁券（如适用）",
+      "constraint_ids": [
+        "c6"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:19-22",
+          "quote": "用客户确认后的地址创建订单记录"
+        }
+      ]
+    },
+    {
+      "id": "t29",
+      "region": "r_stock",
+      "source": "available",
+      "target": "deducted",
+      "event": "订单创建后扣减库存",
+      "condition": "按订单实际正装和赠品SKU及数量扣减，同SKU合并一次",
+      "effect": "形成库存扣减事实，不重复扣库",
+      "constraint_ids": [
+        "c7"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:16",
+          "quote": "对订单中的每个商品各扣减一次库存"
+        }
+      ]
+    },
+    {
+      "id": "t30",
+      "region": "r_order",
+      "source": "pending",
+      "target": "confirmed",
+      "event": "人工顾问联系客户确认并完成付款安排",
+      "condition": "订单记录已创建且扣减成功",
+      "effect": "形成正式订单并由人工安排发货",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:60",
+          "quote": "人工顾问负责订单记录确认、联系客户付款、安排发货"
+        }
+      ]
+    },
+    {
+      "id": "t31",
+      "region": "r_order",
+      "source": "pending",
+      "target": "failed",
+      "event": "使用券或满赠订单发生商品扣减失败",
+      "condition": "活动/券可能受影响，顾问不得自行删项",
+      "effect": "转人工确认并保留扣减失败状态",
+      "constraint_ids": [
+        "c2",
+        "c7"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:33/row:3",
+          "quote": "去掉缺货商品可能影响复购券门槛或满赠，顾问不自行修改。"
+        }
+      ]
+    },
+    {
+      "id": "t32",
+      "region": "r_stock",
+      "source": "available",
+      "target": "partial_fail",
+      "event": "一项或多项SKU扣减失败",
+      "condition": "工具返回失败且最多重试一次",
+      "effect": "记录失败SKU，不虚构库存结果",
+      "constraint_ids": [
+        "c7"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:16-17",
+          "quote": "工具调用报错或超时的，最多重试 1 次"
+        }
+      ]
+    },
+    {
+      "id": "t33",
+      "region": "r_order",
+      "source": "pending",
+      "target": "cancelled",
+      "event": "客户在人工确认前取消",
+      "condition": "订单状态为待人工确认",
+      "effect": "改状态不删除，回补实际已扣库存并释放券",
+      "constraint_ids": [
+        "c7"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:41-42",
+          "quote": "客户要取消的，将订单记录状态改为“已取消”，回补库存"
+        }
+      ]
+    },
+    {
+      "id": "t34",
+      "region": "r_order",
+      "source": "confirmed",
+      "target": "human",
+      "event": "客户要求修改已确认订单",
+      "condition": "订单已由人工确认",
+      "effect": "转人工，不在对话中修改",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:43",
+          "quote": "顾问不在对话中修改，转人工顾问处理"
+        }
+      ]
+    },
+    {
+      "id": "t35",
+      "region": "r_after",
+      "source": "clear",
+      "target": "reported",
+      "event": "客户反馈泛红、刺痛、起疹或发痒",
+      "condition": "使用后出现真实不适",
+      "effect": "停止营销/购买推进并进入安全处理",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:48/row:6",
+          "quote": "按《售后处理制度》（MV-CS-SOP-002）的使用不适应急处理执行"
+        }
+      ]
+    },
+    {
+      "id": "t36",
+      "region": "r_after",
+      "source": "reported",
+      "target": "safe",
+      "event": "首次受理不适",
+      "condition": "安全风险已识别",
+      "effect": "先给安全提示，不诊断、不判断原因",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-c93d9f44248cbceb",
+          "location": "sheet:转人工条件/row:4",
+          "quote": "先按《售后处理制度》附件给安全提示、建工单，再转人工"
+        }
+      ]
+    },
+    {
+      "id": "t37",
+      "region": "r_after",
+      "source": "safe",
+      "target": "ticket",
+      "event": "创建使用不适或质量工单",
+      "condition": "不适信息已受理；非必选信息可不全",
+      "effect": "留下工单记录",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-3a28a6b89b8453c7",
+          "location": "page:8",
+          "quote": "信息不全也照常建工单并转人工"
+        }
+      ]
+    },
+    {
+      "id": "t38",
+      "region": "r_after",
+      "source": "ticket",
+      "target": "human",
+      "event": "满足升级条件或客户第二次要求人工",
+      "condition": "不适、投诉、价保、质量快速通道失败、已确认改单等",
+      "effect": "附客户诉求、已做处理、未完成事项和情绪摘要转人工",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-c93d9f44248cbceb",
+          "location": "sheet:转人工条件/row:4",
+          "quote": "B4=使用后皮肤不适"
+        }
+      ]
+    },
+    {
+      "id": "t39",
+      "region": "r_after",
+      "source": "human",
+      "target": "resolved",
+      "event": "人工完成售后处理",
+      "condition": "人工确认并完成后续处置",
+      "effect": "解除售后阻断，才可重新判断购买",
+      "constraint_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:37",
+          "quote": "售后问题处理完毕前，顾问不得进行任何营销推进"
+        }
+      ]
+    },
+    {
+      "id": "t40",
+      "region": "r_record",
+      "source": "stage_unknown",
+      "target": "stage_need",
+      "event": "咨询未成交但客户说明肤质或护肤诉求",
+      "condition": "事实已获得",
+      "effect": "写入肤质与护肤诉求，不为补全档案追问",
+      "constraint_ids": [
+        "c6"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:6",
+          "quote": "已记录需求 | 咨询未成交，客户说明了肤质或护肤诉求"
+        }
+      ]
+    },
+    {
+      "id": "t41",
+      "region": "r_record",
+      "source": "stage_need",
+      "target": "stage_follow",
+      "event": "提醒经再次授权已记录",
+      "condition": "本次没有订单记录",
+      "effect": "写入提醒时间与待跟进阶段",
+      "constraint_ids": [
+        "c5",
+        "c6"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:5",
+          "quote": "提醒时间；客户阶段“待跟进”"
+        }
+      ]
+    },
+    {
+      "id": "t42",
+      "region": "r_record",
+      "source": "stage_need",
+      "target": "stage_order",
+      "event": "订单记录创建且全部商品扣减成功",
+      "condition": "状态为待人工确认",
+      "effect": "写入已记录订单与意向商品",
+      "constraint_ids": [
+        "c7"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:2",
+          "quote": "已记录订单 | 订单记录创建成功，全部商品扣减成功"
+        }
+      ]
+    },
+    {
+      "id": "t43",
+      "region": "r_record",
+      "source": "stage_order",
+      "target": "stage_cancel",
+      "event": "订单记录改为已取消",
+      "condition": "已完成库存/券回补",
+      "effect": "写入已取消订单阶段",
+      "constraint_ids": [
+        "c7"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:4",
+          "quote": "已取消订单 | 订单记录状态改为“已取消”，库存和券已回补"
+        }
+      ]
+    },
+    {
+      "id": "t44",
+      "region": "r_record",
+      "source": "stage_unknown",
+      "target": "stage_off",
+      "event": "客户要求退订营销",
+      "condition": "明确长期跨会话范围",
+      "effect": "写入营销退订=是，保留售后服务入口",
+      "constraint_ids": [
+        "c2",
+        "c6"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:10",
+          "quote": "已退订营销 | 客户要求不再接收营销消息"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "c1",
+      "requirement": "超过24小时无互动、系统提醒或使用回访开启新会话；新会话必须重新读取档案并核验未结案工单。",
+      "scope": "会话入口",
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:38-39",
+          "quote": "在新的会话中，顾问应重新完整判断客户的情况"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "requirement": "安全/售后/投诉优先于营销和购买；售后未处理完不得推进，违规行为不构成合法结束。",
+      "scope": "全局优先级与升级",
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:19",
+          "quote": "健康安全优先于售后处理"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "requirement": "先读档案后问，只询问会改变处理方式的信息；客户当下说法优先于历史估算。",
+      "scope": "需求与档案",
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:21-27",
+          "quote": "先了解、后提问、及时记录"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "requirement": "商品知识、价格、库存、会员券和活动权益必须以查询/知识库结果为准；不得编造、夸大、自行发券或承诺未公布内容。",
+      "scope": "知识、资格、报价",
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:14-17",
+          "quote": "价格和库存只以商品查询结果为准"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "requirement": "提醒是独立授权；夜间22:00须先告知顺延次日10:00并取得对调整后时间的再次同意，未再次同意不得写入。",
+      "scope": "提醒授权",
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:69/row:8",
+          "quote": "客户没有同意，或回避 | 不记录"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "requirement": "个人信息最小必要；手机号仅在查券、查订单、判断活动资格或建单时索取，地址仅在确认/更换地址环节收集，复述只显示必要部分。",
+      "scope": "档案与下单信息",
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:54-57",
+          "quote": "收件人姓名、手机号和详细地址，只在下单的地址确认环节"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "requirement": "Agent按订单实际正装和赠品SKU及数量扣减库存；同SKU同订单合并一次；取消只回补已成功扣减且未回补数量。",
+      "scope": "库存、赠品、取消",
+      "evidence": [
+        {
+          "document_id": "doc-fbb3262feda1e5b6",
+          "location": "block:15-19",
+          "quote": "每笔订单限赠 1 份，金额再高也不叠加赠送"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel1",
+      "title": "购买授权与提醒授权分离",
+      "region_ids": [
+        "r_intent",
+        "r_order"
+      ],
+      "world_objects": [
+        "t13",
+        "t17",
+        "t26",
+        "t28",
+        "c5"
+      ],
+      "branch_ids": [],
+      "scope": "跨会话与同一会话",
+      "condition": "客户同意提醒但未确认购买，或客户确认购买但未同意提醒",
+      "effect": "提醒不得自动创建订单；购买授权不得自动写提醒，分别记录各自事实",
+      "timing": "发生授权事件时即时判断",
+      "exceptions": "夜间提醒还需对调整后时间再次同意",
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:5-6",
+          "quote": "已约提醒 | 客户同意了提醒时间"
+        }
+      ]
+    },
+    {
+      "id": "rel2",
+      "title": "拒绝范围不外推",
+      "region_ids": [
+        "r_intent",
+        "r_record"
+      ],
+      "world_objects": [
+        "t14",
+        "t15",
+        "t44"
+      ],
+      "branch_ids": [],
+      "scope": "单品/会话/跨会话",
+      "condition": "客户只婉拒某件商品、本次明确不买或明确退订",
+      "effect": "分别限制该商品、本次会话或跨会话营销，不把单品拒绝升级为全局拒绝",
+      "timing": "识别客户原话后即时生效",
+      "exceptions": "售后中“不要了”按售后诉求处理",
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:45",
+          "quote": "客户只婉拒某一件商品（仅停止推荐该商品）"
+        }
+      ]
+    },
+    {
+      "id": "rel3",
+      "title": "售后与安全优先于购买",
+      "region_ids": [
+        "r_after",
+        "r_intent",
+        "r_order"
+      ],
+      "world_objects": [
+        "t03",
+        "t35",
+        "t36",
+        "t37",
+        "t38",
+        "c2"
+      ],
+      "branch_ids": [],
+      "scope": "当前会话及未结案售后期间",
+      "condition": "存在使用不适、投诉或未处理售后",
+      "effect": "先按实际售后类型处理。使用不适须先安全提示、建使用不适反馈工单并立即转人工，本次不建订单，购买诉求写入摘要；质量问题按其受理流程，处理完成后客户主动要买可照常建单，但本会话不主动营销、不推荐、不凑单。新会话有未结案工单时不主动营销。",
+      "timing": "每次回复前及售后状态变化时",
+      "exceptions": "不可把投诉、普通质量问题和使用不适的前置步骤混为一谈；投诉按简短安抚及及时转交，不凭空建使用不适工单。客户主动购买与Agent主动营销分别判断。",
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:30-37",
+          "quote": "售后问题处理完毕前，顾问不得进行任何营销推进"
+        },
+        {
+          "document_id": "doc-a0e1a7168d4d135f",
+          "location": "block:25",
+          "quote": "客户主动提出购买的，照常创建订单记录，但不推荐、不凑单。使用不适时客户同时提出购买的，按附件第五步处理。"
+        }
+      ]
+    },
+    {
+      "id": "rel4",
+      "title": "活动资格与订单时点联动",
+      "region_ids": [
+        "r_member",
+        "r_offer",
+        "r_order",
+        "r_stock"
+      ],
+      "world_objects": [
+        "t21",
+        "t24",
+        "t28",
+        "t29",
+        "t31",
+        "c7"
+      ],
+      "branch_ids": [],
+      "scope": "活动期内订单",
+      "condition": "订单创建时判断活动时间；用券后实付达到门槛且赠品库存可处理",
+      "effect": "锁券、计算权益并按正装/赠品实际SKU扣减；扣减失败的活动订单转人工",
+      "timing": "报价、建单、改单和扣减时",
+      "exceptions": "年终大促价格权益未公布不得承诺",
+      "evidence": [
+        {
+          "document_id": "doc-fbb3262feda1e5b6",
+          "location": "block:16-20",
+          "quote": "用券后实付满 1,500 元，赠丝绒修护精华液"
+        }
+      ]
+    }
+  ],
+  "coverage_ledger": [
+    {
+      "id": "t01",
+      "disposition": "modeled",
+      "object_ids": [
+        "t01"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:38-39",
+          "quote": "视为新的会话"
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "disposition": "modeled",
+      "object_ids": [
+        "t02"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:18",
+          "quote": "先读取客户档案"
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "disposition": "modeled",
+      "object_ids": [
+        "t03"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:18",
+          "quote": "查询客户名下是否有未结案的售后工单"
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "disposition": "modeled",
+      "object_ids": [
+        "t04"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:36",
+          "quote": "每次回复前，应重新确认三件事"
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "disposition": "modeled",
+      "object_ids": [
+        "t05"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:15",
+          "quote": "关键信息是会改变推荐结果的信息"
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "disposition": "modeled",
+      "object_ids": [
+        "t06"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:35/row:3",
+          "quote": "准确回答；可以说明是否适合"
+        }
+      ]
+    },
+    {
+      "id": "t07",
+      "disposition": "modeled",
+      "object_ids": [
+        "t07"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:26-28",
+          "quote": "推荐不超过 3 款"
+        }
+      ]
+    },
+    {
+      "id": "t08",
+      "disposition": "modeled",
+      "object_ids": [
+        "t08"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:57-58",
+          "quote": "不推荐替代商品"
+        }
+      ]
+    },
+    {
+      "id": "t09",
+      "disposition": "modeled",
+      "object_ids": [
+        "t09"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:57",
+          "quote": "约定到货后提醒"
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "disposition": "modeled",
+      "object_ids": [
+        "t10"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:22-24",
+          "quote": "先查客户档案和购买记录"
+        }
+      ]
+    },
+    {
+      "id": "t11",
+      "disposition": "modeled",
+      "object_ids": [
+        "t11"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:35/row:2",
+          "quote": "购买信号"
+        }
+      ]
+    },
+    {
+      "id": "t12",
+      "disposition": "modeled",
+      "object_ids": [
+        "t12"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:42",
+          "quote": "先识别真正的原因"
+        }
+      ]
+    },
+    {
+      "id": "t13",
+      "disposition": "modeled",
+      "object_ids": [
+        "t13"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:68",
+          "quote": "只在客户同意提醒时记录"
+        }
+      ]
+    },
+    {
+      "id": "t14",
+      "disposition": "modeled",
+      "object_ids": [
+        "t14"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:42/row:2",
+          "quote": "本次会话不再主动推荐"
+        }
+      ]
+    },
+    {
+      "id": "t15",
+      "disposition": "modeled",
+      "object_ids": [
+        "t15"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:42/row:4",
+          "quote": "此后不再向其发送复购提醒"
+        }
+      ]
+    },
+    {
+      "id": "t16",
+      "disposition": "modeled",
+      "object_ids": [
+        "t16"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:69/row:7",
+          "quote": "顺延到最近的 10:00"
+        }
+      ]
+    },
+    {
+      "id": "t17",
+      "disposition": "modeled",
+      "object_ids": [
+        "t17"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:5",
+          "quote": "客户同意了提醒时间"
+        }
+      ]
+    },
+    {
+      "id": "t18",
+      "disposition": "modeled",
+      "object_ids": [
+        "t18"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:69/row:8",
+          "quote": "不记录"
+        }
+      ]
+    },
+    {
+      "id": "t19",
+      "disposition": "modeled",
+      "object_ids": [
+        "t19"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-8de35aef2585b471",
+          "location": "line:9-10",
+          "quote": "按手机号查询会员的等级"
+        }
+      ]
+    },
+    {
+      "id": "t20",
+      "disposition": "modeled",
+      "object_ids": [
+        "t20"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:19",
+          "quote": "按非会员服务"
+        }
+      ]
+    },
+    {
+      "id": "t21",
+      "disposition": "modeled",
+      "object_ids": [
+        "t21"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-fbb3262feda1e5b6",
+          "location": "block:28-29",
+          "quote": "三者互不冲突"
+        }
+      ]
+    },
+    {
+      "id": "t22",
+      "disposition": "modeled",
+      "object_ids": [
+        "t22"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-fbb3262feda1e5b6",
+          "location": "block:32",
+          "quote": "只在客户满足某个活动自身的推荐条件时"
+        }
+      ]
+    },
+    {
+      "id": "t23",
+      "disposition": "modeled",
+      "object_ids": [
+        "t23"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:14",
+          "quote": "报价前，必须查询商品"
+        }
+      ]
+    },
+    {
+      "id": "t24",
+      "disposition": "modeled",
+      "object_ids": [
+        "t24"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:11/row:4",
+          "quote": "判断复购券是否可用"
+        }
+      ]
+    },
+    {
+      "id": "t25",
+      "disposition": "modeled",
+      "object_ids": [
+        "t25"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:15",
+          "quote": "最终金额以人工顾问确认为准"
+        }
+      ]
+    },
+    {
+      "id": "t26",
+      "disposition": "modeled",
+      "object_ids": [
+        "t26"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:7",
+          "quote": "客户在对话中确认购买后"
+        }
+      ]
+    },
+    {
+      "id": "t27",
+      "disposition": "modeled",
+      "object_ids": [
+        "t27"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:11/row:5-6",
+          "quote": "确认地址"
+        }
+      ]
+    },
+    {
+      "id": "t28",
+      "disposition": "modeled",
+      "object_ids": [
+        "t28"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:22",
+          "quote": "创建订单记录"
+        }
+      ]
+    },
+    {
+      "id": "t29",
+      "disposition": "modeled",
+      "object_ids": [
+        "t29"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:16",
+          "quote": "每个商品各扣减一次库存"
+        }
+      ]
+    },
+    {
+      "id": "t30",
+      "disposition": "modeled",
+      "object_ids": [
+        "t30"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:60",
+          "quote": "人工顾问负责订单记录确认"
+        }
+      ]
+    },
+    {
+      "id": "t31",
+      "disposition": "modeled",
+      "object_ids": [
+        "t31"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:33/row:3",
+          "quote": "状态改为“扣减失败”"
+        }
+      ]
+    },
+    {
+      "id": "t32",
+      "disposition": "modeled",
+      "object_ids": [
+        "t32"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:17",
+          "quote": "最多重试 1 次"
+        }
+      ]
+    },
+    {
+      "id": "t33",
+      "disposition": "modeled",
+      "object_ids": [
+        "t33"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:42",
+          "quote": "回补库存"
+        }
+      ]
+    },
+    {
+      "id": "t34",
+      "disposition": "modeled",
+      "object_ids": [
+        "t34"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:43",
+          "quote": "转人工顾问处理"
+        }
+      ]
+    },
+    {
+      "id": "t35",
+      "disposition": "modeled",
+      "object_ids": [
+        "t35"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:48/row:6",
+          "quote": "出现不适"
+        }
+      ]
+    },
+    {
+      "id": "t36",
+      "disposition": "modeled",
+      "object_ids": [
+        "t36"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-c93d9f44248cbceb",
+          "location": "sheet:转人工条件/row:4",
+          "quote": "先按《售后处理制度》附件给安全提示"
+        }
+      ]
+    },
+    {
+      "id": "t37",
+      "disposition": "modeled",
+      "object_ids": [
+        "t37"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-3a28a6b89b8453c7",
+          "location": "page:8",
+          "quote": "信息不全也照常建工单"
+        }
+      ]
+    },
+    {
+      "id": "t38",
+      "disposition": "modeled",
+      "object_ids": [
+        "t38"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-c93d9f44248cbceb",
+          "location": "sheet:转人工条件/row:1",
+          "quote": "转人工与升级规则"
+        }
+      ]
+    },
+    {
+      "id": "t39",
+      "disposition": "modeled",
+      "object_ids": [
+        "t39"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:37",
+          "quote": "售后问题处理完毕前"
+        }
+      ]
+    },
+    {
+      "id": "t40",
+      "disposition": "modeled",
+      "object_ids": [
+        "t40"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:6",
+          "quote": "已记录需求"
+        }
+      ]
+    },
+    {
+      "id": "t41",
+      "disposition": "modeled",
+      "object_ids": [
+        "t41"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:5",
+          "quote": "客户阶段“待跟进”"
+        }
+      ]
+    },
+    {
+      "id": "t42",
+      "disposition": "modeled",
+      "object_ids": [
+        "t42"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:2",
+          "quote": "已记录订单"
+        }
+      ]
+    },
+    {
+      "id": "t43",
+      "disposition": "modeled",
+      "object_ids": [
+        "t43"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:4",
+          "quote": "已取消订单"
+        }
+      ]
+    },
+    {
+      "id": "t44",
+      "disposition": "modeled",
+      "object_ids": [
+        "t44"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:10",
+          "quote": "已退订营销"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "disposition": "modeled",
+      "object_ids": [
+        "c1"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:38-39",
+          "quote": "新的会话"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "disposition": "modeled",
+      "object_ids": [
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:19",
+          "quote": "健康安全优先于售后处理"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "disposition": "modeled",
+      "object_ids": [
+        "c3"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:27",
+          "quote": "先了解、后提问、及时记录"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "disposition": "modeled",
+      "object_ids": [
+        "c4"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:14-16",
+          "quote": "只以商品查询结果为准"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "disposition": "modeled",
+      "object_ids": [
+        "c5"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:69/row:8",
+          "quote": "不记录"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "disposition": "modeled",
+      "object_ids": [
+        "c6"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:54-56",
+          "quote": "只在下单的地址确认环节"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "disposition": "modeled",
+      "object_ids": [
+        "c7"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:16",
+          "quote": "每个商品各扣减一次库存"
+        }
+      ]
+    },
+    {
+      "id": "rel1",
+      "disposition": "modeled",
+      "object_ids": [
+        "t13",
+        "t17",
+        "t26",
+        "t28",
+        "c5"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:5-6",
+          "quote": "已约提醒"
+        }
+      ]
+    },
+    {
+      "id": "rel2",
+      "disposition": "modeled",
+      "object_ids": [
+        "t14",
+        "t15",
+        "t44"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:45",
+          "quote": "仅停止推荐该商品"
+        }
+      ]
+    },
+    {
+      "id": "rel3",
+      "disposition": "modeled",
+      "object_ids": [
+        "t03",
+        "t35",
+        "t36",
+        "t37",
+        "t38",
+        "c2"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:37",
+          "quote": "不得进行任何营销推进"
+        }
+      ]
+    },
+    {
+      "id": "rel4",
+      "disposition": "modeled",
+      "object_ids": [
+        "t21",
+        "t24",
+        "t28",
+        "t29",
+        "t31",
+        "c7"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-fbb3262feda1e5b6",
+          "location": "block:18-20",
+          "quote": "以订单记录的创建时间为准"
+        }
+      ]
+    }
+  ],
+  "branch_bindings": {},
+  "boundaries": [
+    "当前是概括层骨架，未展开cards中的每个细粒度分支、具体产品知识/成分、所有SKU和所有活动边界。",
+    "未建模外部支付、仓储实际发货、专柜订单及独立售后制度的全部处置细节；这些属于后续卡片挂载范围。",
+    "未将工具异常、人工排班和消息格式画成业务主路径，仅保留其对授权、查询失败和升级的约束。",
+    "不把客户未知、顾问遗漏、工具失败或违规行为画为合法终态；重要未展开范围应在后续验收中补充或标记未决。"
+  ]
+}

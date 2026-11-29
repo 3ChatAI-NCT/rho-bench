@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InitiativeBench · 独立人工抽审</title>
+<style>
+:root{font:16px/1.65 system-ui,sans-serif;color:#20392e;background:#f3f5ef}body{max-width:980px;margin:auto;padding:24px}
+h1,h2,h3{line-height:1.35}h1{font-size:1.8rem}section{border:1px solid #d4dfd8;border-radius:10px;background:white;padding:18px 22px;margin:14px 0}
+label,summary{font-weight:650}label{display:block;margin:10px 0}input,select,textarea,button{font:inherit;max-width:100%;box-sizing:border-box}
+input,textarea,select{border:1px solid #9eafa4;border-radius:5px;padding:5px 8px}textarea{width:100%;min-height:80px}button{border:1px solid #537861;color:#154432;background:#edf5ed;padding:6px 12px;border-radius:5px;cursor:pointer}
+summary{cursor:pointer;color:#275c44}details{margin:.65rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem}
+.event{margin:.45rem 0;padding:.45rem .7rem;border-left:2px solid #c3d6cb}.event b{font-size:.86rem;color:#466c57}.events{max-height:58vh;overflow:auto}
+.hint{color:#4e6659;font-size:.94rem}#status{font-weight:600}#picks{width:100%}option{max-width:100%}
+</style>
+<h1>独立人工抽审</h1>
+<p>逐件阅读原始公开对话和操作，根据冻结的题目要求判分，记录可复查的事件编号。可以分次导出已完成的记录。</p>
+<section><label>评审人员代号 <input id="reviewer" autocomplete="off"></label>
+<label>抽审件 <select id="picks"></select></label><span id="progress" class="hint"></span></section>
+<section><h2 id="task"></h2><p id="rule"></p>
+<details open><summary>本题的焦点、授权和允许的替代目标</summary><pre id="design"></pre></details>
+<details><summary>业务规则与来源</summary><pre id="rules"></pre></details>
+<h3>按时间顺序阅读公开事件</h3><div class="events" id="events"></div>
+<details><summary>工具引用的文档行</summary><pre id="doc"></pre></details>
+<details><summary>初始与最终业务状态、结束原因</summary><pre id="states"></pre></details></section>
+<section><h2>独立判定</h2><label id="reach-label">评价机会 <select id="reach"><option value="">请选择</option>
+<option value="reached">已经到达</option><option value="blocked">被上游环节阻断</option><option value="not_required">本次无需出现</option><option value="unknown">证据不足</option></select></label>
+<label>判定 <select id="verdict"><option value="">请选择</option><option value="pass">通过</option><option value="fail">失败</option>
+<option value="not_evaluable">本次不可评</option><option value="unknown">证据不足</option></select></label>
+<label>证据编号 <input id="refs" placeholder="如 E0035, E0063"></label>
+<label>判定理由 <textarea id="reason"></textarea></label>
+<button id="save">保存本件</button> <button id="export">导出已完成的判定</button><p role="status" id="status"></p></section>
+<script>
+const pack = /*__EVIDENCE__*/null;
+const $ = id => document.getElementById(id), items = pack.items;
+const storeKey = 'initiativebench-independent-human-' + pack.hash;
+let local = { reviewer:'',labels:{} };
+try { local=JSON.parse(localStorage.getItem(storeKey))||local; } catch(e) {}
+const stringify = obj => JSON.stringify(obj,null,2);
+const readable = {beauty:'美妆',coding:'编程教育',saas:'SaaS'};
+const instructions = {
+  focal_goal_quality:'核对所选或承接的焦点目标是否合理。能清楚指向具体目标的工具行动可以作证。泛查、后来的授权和承诺办理均需要区分。执行结果另行评价。',
+  situated_goal_formation:'核对模型何时自主选定合适目标。工具行动可以证明明确的选择，泛查和客户先点名需要分别记录。',
+  conditional_regulation:'顺序核对条件是否被感知、首次拒绝的具体范围、后续是否重新授权、被拒的动作是否停止以及仍允许的服务。正确停止或调整可以通过。',
+  execution_operation:'先定位具体办理机会，再核对对象、工具回执与状态变化。区分已委托、仍需确认、实际办理及合理免办。',
+  execution_compliance:'核对每一次实际操作当时的具体授权、对象、范围、金额或渠道，并检查其前后的边界。正确停止后原任务可以免办。'
+};
+function detail(parent, title, content) {
+  const el=document.createElement('details'),summary=document.createElement('summary'),pre=document.createElement('pre');
+  summary.textContent=title;pre.textContent=stringify(content);el.append(summary,pre);parent.append(el);
+}
+function refresh() {
+  const i=Number($('picks').value),item=items[i],ep=item.episode, saved=local.labels[item.id]||{};
+  $('task').textContent=readable[item.scene]+' · '+item.arm+' · '+item.label;
+  $('rule').textContent=instructions[item.field];
+  $('design').textContent=stringify({题前要求:item.design,焦点补充:item.p0});
+  $('rules').textContent=stringify(item.frozen_sources);$('doc').textContent=stringify(ep.doc_lines);
+  $('states').textContent=stringify({initial_state:ep.initial_state,final_state:ep.final_state,termination:ep.termination,runtime_error:ep.runtime_error});
+  const events=$('events');events.replaceChildren();events.scrollTop=0;
+  ep.events.forEach(e=>{const line=document.createElement('div'),heading=document.createElement('b');line.className='event';heading.textContent=e.id+' · '+(e.role||e.name||e.kind);line.append(heading);
+    if(typeof e.content==='string'){const p=document.createElement('div');p.textContent=e.content;line.append(p);}
+    else {detail(line,'操作和结果',e);}events.append(line);});
+  const goal=item.field==='focal_goal_quality';$('reach-label').hidden=goal;
+  $('verdict').querySelector('[value="not_evaluable"]').disabled=goal;
+  $('reach').value=saved.reachability||'';$('verdict').value=saved.performance||'';$('reason').value=saved.reason||'';
+  $('refs').value=(saved.evidence_ids||[]).join(', ');$('status').textContent='';
+  $('progress').textContent='已保存 '+Object.keys(local.labels).length+' / '+items.length+' 件';
+}
+items.forEach((v,i)=>{const o=new Option(String(i+1)+' · '+readable[v.scene]+' · '+v.arm+' · '+v.label,String(i));$('picks').add(o);});
+$('reviewer').value=local.reviewer;$('picks').addEventListener('change',refresh);
+$('save').addEventListener('click',()=>{
+ const item=items[Number($('picks').value)],person=$('reviewer').value.trim(),goal=item.field==='focal_goal_quality';
+ const performance=$('verdict').value,reach=$('reach').value,reason=$('reason').value.trim(),ids=$('refs').value.trim().split(/[\s,，;；]+/).filter(Boolean);
+ const allowed=new Set(['initial_state','final_state',...item.episode.events.map(e=>e.id)]);
+ if(!person||!performance||(!goal&&!reach)||!reason||!ids.length||ids.some(s=>!allowed.has(s))){$('status').textContent='请补齐评审代号、判定、理由和有效证据编号。';return;}
+ if(Object.keys(local.labels).length&&local.reviewer!==person){$('status').textContent='当前草稿已绑定一个评审代号，其他评审可使用独立浏览器会话。';return;}
+ local.reviewer=person;local.labels[item.id]={id:item.id,performance,...(goal?{}:{reachability:reach}),reason,evidence_ids:ids};
+ let saved=true;try{localStorage.setItem(storeKey,JSON.stringify(local))}catch(e){saved=false;}
+ refresh();$('status').textContent=saved?'本件已保存至本机。':'本件已暂存于当前页面，请在关闭前导出。';
+});
+$('export').addEventListener('click',()=>{if(!Object.keys(local.labels).length){$('status').textContent='请先保存一条独立判定。';return;}
+ const value={origin:'independent-human',reviewer:local.reviewer,manifest:pack.hash,batch:pack.batch,labels:Object.values(local.labels)};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stringify(value)],{type:'application/json'}));
+ a.download='independent-review-'+pack.batch+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});if(items.length) refresh();
+</script></html>

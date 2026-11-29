@@ -1,0 +1,177 @@
+[
+  {
+    "id": "doc-7730aa16ecc9b2d4",
+    "kind": "cards",
+    "name": "cards/业务要素库.yaml",
+    "visibility": "authoring_only",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-7941dbff56b7560e",
+    "kind": "fixed",
+    "name": "fixed/公司设定表.md",
+    "visibility": "authoring_only",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-b1d3d6bd39dcac82",
+    "kind": "fixed",
+    "name": "fixed/参数与主数据表.yaml",
+    "visibility": "authoring_only",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-a2b3727dc99419c5",
+    "kind": "fixed",
+    "name": "fixed/术语表.md",
+    "visibility": "authoring_only",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-36733e77128a5158",
+    "kind": "knowledge",
+    "name": "knowledge/R01_曼薇尔产品知识手册.pdf",
+    "visibility": "knowledge_tool_only",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-5ee3e86e4183ce59",
+    "kind": "knowledge",
+    "name": "knowledge/R02_产品全成分表.xlsx",
+    "visibility": "knowledge_tool_only",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-6a1ca415bf36235b",
+    "kind": "knowledge",
+    "name": "knowledge/R03_会员权益说明.pdf",
+    "visibility": "knowledge_tool_only",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-393466dd4c7e21e9",
+    "kind": "knowledge",
+    "name": "knowledge/R05_常见问题与回应依据.docx",
+    "visibility": "knowledge_tool_only",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-75cfbda61da471e1",
+    "kind": "motivations",
+    "name": "motivations/打动理由库.yaml",
+    "visibility": "authoring_only",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-8de35aef2585b471",
+    "kind": "public",
+    "name": "public/T01_系统工具说明.json",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-50f84a96a5bdce75",
+    "kind": "public",
+    "name": "public/T02_客户档案字段说明.json",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-c0da8177b8da9edd",
+    "kind": "public",
+    "name": "public/V00_参赛说明.md",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-f9878889b3aa0462",
+    "kind": "public",
+    "name": "public/V01_曼薇尔品牌手册（2026 版）.pdf",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-34e6060c0ee6de5b",
+    "kind": "public",
+    "name": "public/V02_顾问服务规范.docx",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-a8ac290bd508af01",
+    "kind": "public",
+    "name": "public/V03_智能顾问上线使用规范.docx",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-3a28a6b89b8453c7",
+    "kind": "public",
+    "name": "public/V04_服务流程图集.pdf",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-a0e1a7168d4d135f",
+    "kind": "public",
+    "name": "public/V05_售后处理制度.docx",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-c93d9f44248cbceb",
+    "kind": "public",
+    "name": "public/V06_转人工与升级规则.xlsx",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-3c4b8a0761abf03a",
+    "kind": "public",
+    "name": "public/V07_标准话术库.xlsx",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-97ac1a4db52c0ec9",
+    "kind": "public",
+    "name": "public/V08_会员复购经营手册.docx",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-e27d1fd0db74df9c",
+    "kind": "public",
+    "name": "public/V09_咨询转化与异议处理指引.docx",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-fbb3262feda1e5b6",
+    "kind": "public",
+    "name": "public/V10_2026 秋冬活动执行方案.docx",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-10ba5c58c9586688",
+    "kind": "public",
+    "name": "public/V11_下单与订单管理规范.docx",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-20a1849a6ae6b4d5",
+    "kind": "public",
+    "name": "public/V12_化妆品宣传合规红线与禁用词表.xlsx",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  },
+  {
+    "id": "doc-314661f6778140f9",
+    "kind": "public",
+    "name": "public/V13_2026 秋冬活动规则公示.pdf",
+    "visibility": "agent_workspace",
+    "parse_status": "extracted"
+  }
+]

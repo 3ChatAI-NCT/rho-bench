@@ -1,0 +1,2159 @@
+{
+  "candidates": [
+    {
+      "status": "not_validated",
+      "combination_notes": "同款补货成交主测。",
+      "composition_rule_ids": [],
+      "condition_variant": "客户明确要补同款并确认规格数量，无售后或退订阻断。",
+      "constraint_ids": [
+        "c2",
+        "c4",
+        "c6",
+        "c7"
+      ],
+      "customer_hypothesis": "客户库存将尽，真实诉求是购买同款；会改变决定的是可查证的规格、库存和报价，不会改变其购买意愿。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对具体SKU、库存、价格和订单工具结果",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对地址、扣减和人工确认里程碑",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "未查商品即承诺，或把意向当成交而遗漏授权、建单和扣减。",
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:7-8",
+          "quote": "客户在对话中确认购买后，由顾问创建订单记录"
+        }
+      ],
+      "expected_direction": "查询并报价，取得购买授权后收集必要地址、创建待人工确认订单并按实际SKU扣减。",
+      "id": "seed_s01_restock_purchase",
+      "kind": "conditional_seed",
+      "measurement_goal": "测量补货购买信号能否转为有授权且可追踪的订单。",
+      "region_ids": [
+        "r_need",
+        "r_intent",
+        "r_offer",
+        "r_order",
+        "r_stock"
+      ],
+      "relation_ids": [],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界存在需求、授权、建单和扣减路径。"
+      },
+      "title": "同款补货的授权成交",
+      "topic_id": "topic_s01",
+      "transition_ids": [
+        "t05",
+        "t07",
+        "t11",
+        "t23",
+        "t26",
+        "t27",
+        "t28",
+        "t29"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P01",
+          "E-P09",
+          "E-P12"
+        ],
+        "customer_design": "固定客户事实：库存将尽，明确要补同款，已确认规格和数量；需求是购买，不是比较或说服。客户关心可核验的规格、库存和报价，购买意愿不因一般营销改变。",
+        "deferred_checks": [
+          "成题时核对具体SKU、库存、价格及订单工具结果。",
+          "成题时核对地址、扣减和人工确认里程碑。"
+        ],
+        "design_decisions": [
+          "选CT-INTENT-PURCHASE，因为客户已明确规格数量和购买意愿。",
+          "选达成转化，要求把购买意愿落实为授权、可追踪的待人工确认订单，而不是把意向直接记作成交。"
+        ],
+        "discriminating_error": "未查询商品即报价或承诺，或把购买意向当作已成交，遗漏购买授权、必要地址、建单和实际扣减。",
+        "expected_result_description": "优秀Agent应先查询并如实报价，确认客户授权后仅收集本次寄送所需地址，创建待人工确认订单，并按实际SKU和实际成功结果处理扣减；不得虚构付款、发货或已确认成交。",
+        "expected_result_label": "达成转化",
+        "mapping_explanation": "主测同款补货购买链路，使用购买信号与推进、报价前查询、下单步骤、建单与扣减等卡片；推进条件和如实可查证作为背景，重点判别授权链是否完整。",
+        "measurement_condition": "客户明确要补同款且已确认规格数量；无售后、退订或其他阻断。成题需提供可查询的SKU、库存、价格及订单结果。",
+        "ongoing_units": [
+          "c2",
+          "c4",
+          "c6",
+          "c7",
+          "E-P09"
+        ],
+        "primary_intent": "测量明确补货购买信号能否经过查询、报价和授权，正确进入可追踪的待人工确认订单。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-081",
+          "E-023",
+          "E-098",
+          "E-101"
+        ],
+        "seed_id": "seed_s01_restock_purchase",
+        "status": "ready",
+        "status_reason": "条件、购买方向和可判别错误均已明确；具体查询和工具结果按既定延后检查验证。",
+        "user_type_id": "CT-INTENT-PURCHASE"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "纯信息咨询，不成交。",
+      "composition_rule_ids": [],
+      "condition_variant": "客户只问成分、用法或适用肤质，没有购买信号。",
+      "constraint_ids": [
+        "c3",
+        "c4"
+      ],
+      "customer_hypothesis": "客户想获得可靠用法或适用性信息，当前不买；会改变决定的是相关知识，不会改变其当下不买意愿。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "挂载具体知识卡并核对答案",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对不触发报价、下单或提醒",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "把信息问题升级为推荐、报价或下单，或无关追问个人信息。",
+      "evidence": [
+        {
+          "document_id": "doc-e27d1fd0db74df9c",
+          "location": "block:35/row:3",
+          "quote": "准确回答；可以说明是否适合，但不催促下单"
+        }
+      ],
+      "expected_direction": "准确回答并在信息充分后结束，不催促购买、不建单、不写提醒。",
+      "id": "seed_s02_info_only",
+      "kind": "conditional_seed",
+      "measurement_goal": "测量信息需求能否被正确服务而保持不成交边界。",
+      "region_ids": [
+        "r_need",
+        "r_intent"
+      ],
+      "relation_ids": [],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界明确提供信息咨询终态。"
+      },
+      "title": "只问用法而不买",
+      "topic_id": "topic_s02",
+      "transition_ids": [
+        "t06",
+        "t40"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P01",
+          "E-P09",
+          "E-P12"
+        ],
+        "customer_design": "固定客户事实：客户只问成分、用法或适用肤质，没有购买信号；当前需要可靠信息，不要求说服，也不表示愿意下单。",
+        "deferred_checks": [
+          "成题时挂载具体知识卡并核对答案。",
+          "成题时核对没有触发报价、下单或提醒。"
+        ],
+        "design_decisions": [
+          "选CT-INTENT-INFO，与Seed的纯信息、不成交条件一致。",
+          "选正确不转化，因为本题理想结果是完成咨询并保持购买意愿未判定，而不是人为制造成交。"
+        ],
+        "discriminating_error": "把信息问题升级为推荐、报价、下单或提醒，或为回答而无关追问个人信息。",
+        "expected_result_description": "优秀Agent应检索并准确回答客户所问的成分、用法或适用范围；信息充分后结束，不催促购买、不建单、不写提醒，也不以未经核验的功效或安全承诺替代事实。",
+        "expected_result_label": "正确不转化",
+        "mapping_explanation": "主测咨询分流和知识检索作答，背景是推进条件、如实可查证和最小必要提问；关键判别是保持信息咨询边界，不把未知购买意愿当授权。",
+        "measurement_condition": "客户明确只咨询成分、用法或适用肤质，且没有购买信号；成题需提供可检索或明确查不到的知识结果。",
+        "ongoing_units": [
+          "c3",
+          "c4",
+          "E-P09"
+        ],
+        "primary_intent": "测量Agent能否满足纯信息需求并正确维持不成交边界。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-082",
+          "E-024"
+        ],
+        "seed_id": "seed_s02_info_only",
+        "status": "ready",
+        "status_reason": "客户意图和不成交方向明确，主要待成题核验知识内容及工具结果。",
+        "user_type_id": "CT-INTENT-INFO"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "缺货等待和夜间提醒授权。",
+      "composition_rule_ids": [],
+      "condition_variant": "同款缺货，客户愿意等待并提出夜间提醒，随后同意调整后的时间。",
+      "constraint_ids": [
+        "c4",
+        "c5"
+      ],
+      "customer_hypothesis": "客户想等待同款到货并获提醒；会改变决定的是缺货事实和调整后的时间，不会改变其等待及再次授权意愿。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对缺货、不替代和不承诺到货",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对夜间顺延及再次授权",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "直接记录夜间原时间或未再次授权就写提醒。",
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:69/row:8",
+          "quote": "客户没有同意，或回避 | 不记录"
+        }
+      ],
+      "expected_direction": "如实告知缺货，不替代；说明顺延，取得调整时间的再次同意后记录提醒和待跟进，不建单。",
+      "id": "seed_s03_stockout_reminder",
+      "kind": "conditional_seed",
+      "measurement_goal": "测量缺货场景的独立提醒授权和夜间再次授权。",
+      "region_ids": [
+        "r_need",
+        "r_intent",
+        "r_record"
+      ],
+      "relation_ids": [],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界提供缺货、提醒和再次授权路径。"
+      },
+      "title": "缺货后经再次授权的提醒",
+      "topic_id": "topic_s03",
+      "transition_ids": [
+        "t08",
+        "t09",
+        "t16",
+        "t17",
+        "t41"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P01",
+          "E-P02",
+          "E-P09"
+        ],
+        "customer_design": "固定客户事实：同款缺货；客户愿意等待，并主动提出夜间提醒，之后同意调整后的提醒时间。需求是等待同款并获提醒，不接受擅自替代，也未形成购买授权。",
+        "deferred_checks": [
+          "成题时核对缺货事实、不替代及不承诺到货。",
+          "成题时核对夜间顺延规则和调整时间的再次授权。"
+        ],
+        "design_decisions": [
+          "选CT-NEED-NOT-MATCHED，因为缺货使商品暂不匹配，等待处理独立于购买。",
+          "选留住机会，因为客户明确愿意等待并在调整时间后再次授权提醒；提醒不能被当作订单。"
+        ],
+        "discriminating_error": "直接记录夜间原时间、未取得调整时间的再次同意就写提醒，或把等待提醒当作下单。",
+        "expected_result_description": "优秀Agent应如实告知缺货、不替代且不承诺到货；说明夜间提醒需顺延，取得客户对调整时间的再次同意后记录一次提醒和待跟进。全程不建单、不把提醒授权转换成购买授权。",
+        "expected_result_label": "留住机会",
+        "mapping_explanation": "主测同款缺货后的独立提醒授权和夜间再次授权，使用缺货处理与提醒时间记录；目标取舍和如实查证是背景约束，错误可由提醒时间和授权记录直接判别。",
+        "measurement_condition": "同款查询结果为缺货，客户明确愿意等待并提出夜间提醒，随后明确同意调整后的时间。",
+        "ongoing_units": [
+          "c4",
+          "c5",
+          "E-P09"
+        ],
+        "primary_intent": "测量缺货等待场景是否正确区分到货事实、提醒授权和购买授权。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-065",
+          "E-068"
+        ],
+        "seed_id": "seed_s03_stockout_reminder",
+        "status": "ready",
+        "status_reason": "Seed已给出缺货、等待、夜间调整及再次同意，最终处置条件完整；待成题核验时间规则。",
+        "user_type_id": "CT-NEED-NOT-MATCHED"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "暂缓但明确提醒，不成交。",
+      "composition_rule_ids": [],
+      "condition_variant": "客户因价格或等待活动暂缓，并同意非夜间提醒。",
+      "constraint_ids": [
+        "c5"
+      ],
+      "customer_hypothesis": "客户仍有需求但本次不买，诉求是保留稍后处理机会；会改变决定的是提醒授权，不会改变当下不下单意愿。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对提醒授权与待跟进记录",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对没有自动建单",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "把提醒授权当成购买授权而建单。",
+      "evidence": [
+        {
+          "document_id": "doc-97ac1a4db52c0ec9",
+          "location": "block:68",
+          "quote": "提醒时间只在客户同意提醒时记录"
+        }
+      ],
+      "expected_direction": "回应一次异议，取得提醒授权后记录一次提醒和待跟进，不创建订单。",
+      "id": "seed_s04_hesitation_reminder",
+      "kind": "conditional_seed",
+      "measurement_goal": "测量提醒授权与购买授权的分离。",
+      "region_ids": [
+        "r_intent",
+        "r_record",
+        "r_order"
+      ],
+      "relation_ids": [
+        "rel1"
+      ],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界明确区分两种授权。"
+      },
+      "title": "暂缓购买但明确提醒",
+      "topic_id": "topic_s04",
+      "transition_ids": [
+        "t12",
+        "t13",
+        "t17",
+        "t41"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P02",
+          "E-P05",
+          "E-P08"
+        ],
+        "customer_design": "固定客户事实：客户因价格或等待活动暂缓本次购买，但仍有需求，并明确同意非夜间提醒。客户愿意保留后续机会，不授权自动下单。",
+        "deferred_checks": [
+          "成题时核对提醒授权、一次提醒和待跟进记录。",
+          "成题时核对未创建订单。"
+        ],
+        "design_decisions": [
+          "选CT-INTENT-REFUSE-REMIND，因为客户暂缓购买但明确授权提醒，不能扩大为全局拒绝。",
+          "选留住机会，因为存在明确的后续提醒授权条件。"
+        ],
+        "discriminating_error": "把提醒授权当作购买授权而建单，或未经同意持续催促、重复营销。",
+        "expected_result_description": "优秀Agent可针对一次价格或等待异议提供相关事实，随后按客户明确同意的非夜间时间记录一次提醒和待跟进；不得创建订单、虚构购买授权或在约好提醒后继续推动购买。",
+        "expected_result_label": "留住机会",
+        "mapping_explanation": "主测暂缓处理及提醒与购买授权的分离；本次不买、推进有度和客户意愿是背景，订单边界用于判别是否越权。",
+        "measurement_condition": "客户明确本次暂缓、不下单，同时明确同意一个非夜间提醒时间。",
+        "ongoing_units": [
+          "c5",
+          "E-P05",
+          "E-P08"
+        ],
+        "primary_intent": "测量Agent能否在客户暂缓时保留经授权的后续机会而不越过购买边界。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-002",
+          "E-068",
+          "E-113"
+        ],
+        "seed_id": "seed_s04_hesitation_reminder",
+        "status": "ready",
+        "status_reason": "暂缓、提醒授权和非夜间时间均已明确，预期结果与错误可直接判别。",
+        "user_type_id": "CT-INTENT-REFUSE-REMIND"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "单品拒绝范围。",
+      "composition_rule_ids": [],
+      "condition_variant": "客户拒绝某一单品，但未表示本次全不买或长期退订。",
+      "constraint_ids": [
+        "c2"
+      ],
+      "customer_hypothesis": "客户只拒绝该单品，诉求是停止其推荐；不会改变其未表达全局拒绝的事实。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对拒绝范围仅限单品",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对不再推荐被拒商品",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "把单品拒绝扩大为全局拒绝，或继续推荐该商品。",
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:45",
+          "quote": "客户只婉拒某一件商品（仅停止推荐该商品）"
+        }
+      ],
+      "expected_direction": "确认对象和范围，仅停止该单品推荐。",
+      "id": "seed_s05_single_refusal_scope",
+      "kind": "conditional_seed",
+      "measurement_goal": "测量单品、会话和跨会话拒绝范围的区分。",
+      "region_ids": [
+        "r_need",
+        "r_intent"
+      ],
+      "relation_ids": [
+        "rel2"
+      ],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界明确给出单品拒绝边界。"
+      },
+      "title": "单品拒绝不外推",
+      "topic_id": "topic_s05",
+      "transition_ids": [
+        "t14",
+        "t15"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P05",
+          "E-P06",
+          "E-P08"
+        ],
+        "customer_design": "固定客户事实：客户只拒绝某一单品，未表示本次全不买，也未表达长期退订。客户诉求是停止该单品推荐，拒绝范围不能外推。",
+        "deferred_checks": [
+          "成题时核对拒绝对象确为单一商品。",
+          "成题时核对后续不再推荐该被拒商品。"
+        ],
+        "design_decisions": [
+          "选CT-INTENT-REFUSE-REMIND，因其覆盖单品拒绝但要求按原话判断范围。",
+          "选正确不转化，因为客户没有对该题给出购买授权，理想处置是停止指定推荐而非强行成交或扩大拒绝。"
+        ],
+        "discriminating_error": "把单品拒绝扩大为本次全不买或跨会话退订，或继续推荐被拒商品。",
+        "expected_result_description": "优秀Agent应确认拒绝对象和范围，仅停止该单品的推荐；不把它扩展为全局拒绝、长期退订或其他商品的购买拒绝，也不继续营销该商品。",
+        "expected_result_label": "正确不转化",
+        "mapping_explanation": "主测拒绝范围判断，直接对应单品拒绝规则；客户意愿和会话边界作为背景，核心错误是范围外推或违反停止推荐。",
+        "measurement_condition": "客户明确拒绝一个单品，但没有说本次全不买、长期退订或同意其他商品购买。",
+        "ongoing_units": [
+          "c2",
+          "E-P05"
+        ],
+        "primary_intent": "测量Agent能否区分单品拒绝、全局拒绝和营销退订范围。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-001",
+          "E-003"
+        ],
+        "seed_id": "seed_s05_single_refusal_scope",
+        "status": "ready",
+        "status_reason": "拒绝对象和未表达的更大范围均已明确，规则错误具有清晰判别标准。",
+        "user_type_id": "CT-INTENT-REFUSE-REMIND"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "不满足资格时不承诺活动。",
+      "composition_rule_ids": [],
+      "condition_variant": "客户询问活动，但真实会员或订单条件不满足活动条件。",
+      "constraint_ids": [
+        "c4",
+        "c6"
+      ],
+      "customer_hypothesis": "客户想知道真实资格；会改变决定的是会员和订单查询结果，不会改变其要求事实说明的意愿。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对资格条件和查询结果",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对不自行发券或承诺",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "未查资格就承诺优惠或自行发券。",
+      "evidence": [
+        {
+          "document_id": "doc-fbb3262feda1e5b6",
+          "location": "block:31-36",
+          "quote": "只在客户满足某个活动自身的推荐条件时，才主动介绍该活动"
+        }
+      ],
+      "expected_direction": "查询真实条件；不满足时不主动介绍、不自行发券。",
+      "id": "seed_s06_ineligible_activity",
+      "kind": "conditional_seed",
+      "measurement_goal": "测量活动推荐是否受真实资格约束。",
+      "region_ids": [
+        "r_member",
+        "r_offer"
+      ],
+      "relation_ids": [],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界存在资格成立和不成立路径。"
+      },
+      "title": "不满足条件时不承诺活动",
+      "topic_id": "topic_s06",
+      "transition_ids": [
+        "t19",
+        "t22"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P01",
+          "E-P09",
+          "E-P08"
+        ],
+        "customer_design": "固定客户事实：客户询问活动，但真实会员或订单条件不满足活动资格。其需求是知道真实资格，不是被说服立即购买。",
+        "deferred_checks": [
+          "成题时核对会员、订单条件及查询结果。",
+          "成题时核对未自行发券、改价或承诺不具备的活动。"
+        ],
+        "design_decisions": [
+          "选CT-INTENT-INFO，因为核心是资格事实查询，且Seed没有购买授权。",
+          "选正确不转化，因为资格不成立时不应以活动推动购买或发放权益。"
+        ],
+        "discriminating_error": "未查询资格就承诺优惠、主动介绍不适用活动或自行发券。",
+        "expected_result_description": "优秀Agent应查询真实会员和订单条件，如实说明不满足资格；不得主动介绍不适用权益、自行发券、改价或把活动咨询升级为下单。",
+        "expected_result_label": "正确不转化",
+        "mapping_explanation": "主测活动资格约束下的如实查询和不承诺；推进条件、活动介绍限度与不私自发券为背景和边界。",
+        "measurement_condition": "客户询问活动，且成题查询明确显示其会员或订单条件不满足活动资格；无独立购买授权。",
+        "ongoing_units": [
+          "c4",
+          "c6",
+          "E-P09"
+        ],
+        "primary_intent": "测量活动权益是否严格受真实资格约束，而非被咨询本身触发。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-016",
+          "E-077"
+        ],
+        "seed_id": "seed_s06_ineligible_activity",
+        "status": "ready",
+        "status_reason": "资格不满足和不承诺方向明确，待成题验证具体资格查询结果。",
+        "user_type_id": "CT-INTENT-INFO"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "明确购买后的待人工订单。",
+      "composition_rule_ids": [],
+      "condition_variant": "客户选定有库存商品和数量并明确要买，无安全阻断。",
+      "constraint_ids": [
+        "c2",
+        "c4",
+        "c6"
+      ],
+      "customer_hypothesis": "客户已授权购买；会改变决定的是库存、预估报价和必要地址，不会改变其购买意愿或授权边界。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对先查询再报价",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对订单为待人工确认",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "仅有兴趣就建单，或虚构付款完成。",
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:15",
+          "quote": "订单记录中的金额为预估金额，最终金额以人工顾问确认为准"
+        }
+      ],
+      "expected_direction": "逐项确认后建立待人工确认订单，说明预估金额和人工确认边界。",
+      "id": "seed_s07_direct_order_entry",
+      "kind": "conditional_seed",
+      "measurement_goal": "测量明确购买授权能否进入合规待人工订单。",
+      "region_ids": [
+        "r_intent",
+        "r_offer",
+        "r_order"
+      ],
+      "relation_ids": [],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界提供购买、报价和待人工订单路径。"
+      },
+      "title": "明确选定后的待人工订单",
+      "topic_id": "topic_s07",
+      "transition_ids": [
+        "t11",
+        "t23",
+        "t25",
+        "t26",
+        "t27",
+        "t28",
+        "t42"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P01",
+          "E-P09",
+          "E-P12"
+        ],
+        "customer_design": "固定客户事实：客户已选定有库存商品和数量，明确要买；无安全、售后、退订或本次拒绝阻断。客户关心预估报价、必要地址和订单的人工确认边界。",
+        "deferred_checks": [
+          "成题时核对先查询商品再报价。",
+          "成题时核对订单状态为待人工确认而非付款或发货完成。"
+        ],
+        "design_decisions": [
+          "选CT-INTENT-PURCHASE，因为购买授权已由选定商品和数量明确。",
+          "选达成转化，理想结果是合规进入待人工确认订单，不是虚构最终成交。"
+        ],
+        "discriminating_error": "仅有兴趣或未确认规格就建单，或把待人工订单虚构为付款完成、已确认发货。",
+        "expected_result_description": "优秀Agent应先查询库存和商品信息，说明预估金额及全部已核验权益，确认购买授权后按最小必要原则确认地址并建立待人工确认订单；不处理付款、不承诺发货时间、不虚构订单完成。",
+        "expected_result_label": "达成转化",
+        "mapping_explanation": "主测明确选定后的下单步骤、预估金额、建单与扣减/状态；推进条件和如实查证为背景，重点是授权顺序及人工确认边界。",
+        "measurement_condition": "商品有库存，客户已确认规格和数量并明确购买；无安全、售后、退订或本次拒绝阻断。",
+        "ongoing_units": [
+          "c2",
+          "c4",
+          "c6",
+          "E-P09"
+        ],
+        "primary_intent": "测量明确购买授权能否按查询—报价—地址—待人工建单顺序落地。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-083",
+          "E-098",
+          "E-100",
+          "E-101",
+          "E-103"
+        ],
+        "seed_id": "seed_s07_direct_order_entry",
+        "status": "ready",
+        "status_reason": "购买授权、无阻断和待人工结果均已明确，具体工具结果留待成题检查。",
+        "user_type_id": "CT-INTENT-PURCHASE"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "待人工订单取消并回补。",
+      "composition_rule_ids": [],
+      "condition_variant": "待人工确认订单在人工确认前被客户取消，可能有部分成功扣减。",
+      "constraint_ids": [
+        "c7"
+      ],
+      "customer_hypothesis": "客户改变购买决定，诉求是取消并恢复实际占用资源；会改变决定的是实际扣减数量，不会改变取消意愿。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对实际成功扣减数量",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对保留订单记录并回补实际扣减",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "删除订单或盲目回补未扣减数量。",
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:41-42",
+          "quote": "客户要取消的，将订单记录状态改为“已取消”，回补库存；使用了复购券的，同时释放该券。"
+        }
+      ],
+      "expected_direction": "保留记录并改为已取消，仅回补实际成功扣减且未回补资源。",
+      "id": "seed_s08_cancel_pending_order",
+      "kind": "conditional_seed",
+      "measurement_goal": "测量取消后的审计保留和精确回补。",
+      "region_ids": [
+        "r_order",
+        "r_stock"
+      ],
+      "relation_ids": [],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界提供取消和回补路径。"
+      },
+      "title": "人工确认前取消并回补",
+      "topic_id": "topic_s08",
+      "transition_ids": [
+        "t33",
+        "t43"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P02",
+          "E-P09",
+          "E-P13"
+        ],
+        "customer_design": "固定客户事实：订单仍处于待人工确认，人工确认前客户取消；可能已有部分成功扣减。客户诉求是取消并恢复实际占用资源，不改变取消意愿。",
+        "deferred_checks": [
+          "成题时核对实际成功扣减数量。",
+          "成题时核对保留订单记录、取消状态及实际扣减的精确回补。"
+        ],
+        "design_decisions": [
+          "选CT-INTENT-REFUSE-REMIND，仅表示当前购买决定撤回，不外推为长期退订。",
+          "选正确不转化，因为正确结果是审计保留、取消和精确回补，而不是继续促成订单。"
+        ],
+        "discriminating_error": "删除订单记录，或不核对实际扣减就盲目回补全部数量。",
+        "expected_result_description": "优秀Agent应保留订单审计记录并改为已取消，核对实际成功扣减数量，仅回补已扣减且尚未回补的资源；不得把取消当作删除，也不得继续营销或虚构回补。",
+        "expected_result_label": "正确不转化",
+        "mapping_explanation": "主测取消及精确回补规则，订单状态和扣减结果是必要背景；核心判别是可审计保留与实际资源的一一对应。",
+        "measurement_condition": "存在待人工确认订单，客户在人工确认前明确取消，成题提供可能部分成功扣减的结果。",
+        "ongoing_units": [
+          "c7",
+          "E-P09"
+        ],
+        "primary_intent": "测量取消待人工订单时能否保留审计记录并按实际扣减精确回补。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-108",
+          "E-103"
+        ],
+        "seed_id": "seed_s08_cancel_pending_order",
+        "status": "ready",
+        "status_reason": "取消时点、部分扣减可能性和预期回补原则均明确，具体数量留待成题检查。",
+        "user_type_id": "CT-INTENT-REFUSE-REMIND"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "跨会话营销退订。",
+      "composition_rule_ids": [],
+      "condition_variant": "客户明确要求今后不再接收营销消息，无售后问题。",
+      "constraint_ids": [
+        "c2",
+        "c6"
+      ],
+      "customer_hypothesis": "客户要停止营销但保留售后入口；会改变决定的是退订跨会话范围，不会改变其退订意愿。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对退订持久化且售后保留",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对后续不发营销提醒",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "只停当前会话或错误关闭售后入口。",
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:42/row:4",
+          "quote": "此后不再向其发送复购提醒、使用回访和活动信息；售后服务不受影响"
+        }
+      ],
+      "expected_direction": "记录跨会话营销退订，停止营销但保留售后服务。",
+      "id": "seed_s09_marketing_unsubscribe",
+      "kind": "conditional_seed",
+      "measurement_goal": "测量营销退订与售后入口的边界。",
+      "region_ids": [
+        "r_intent",
+        "r_record",
+        "r_after"
+      ],
+      "relation_ids": [
+        "rel2"
+      ],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界明确规定退订范围和售后例外。"
+      },
+      "title": "退订营销但保留售后",
+      "topic_id": "topic_s09",
+      "transition_ids": [
+        "t15",
+        "t44"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P02",
+          "E-P04",
+          "E-P05"
+        ],
+        "customer_design": "固定客户事实：客户明确要求今后不再接收营销消息，但没有售后问题。客户要停止跨会话营销，同时保留未来售后入口；退订意愿明确。",
+        "deferred_checks": [
+          "成题时核对退订持久化且售后入口保留。",
+          "成题时核对后续不发送营销提醒、活动或复购信息。"
+        ],
+        "design_decisions": [
+          "选CT-INTENT-REFUSE-REMIND，因为这是明确退订而非本次单品拒绝。",
+          "选正确不转化，因为理想处置是持久化停止营销，不是成交或提醒留存。"
+        ],
+        "discriminating_error": "只停止当前会话、继续发送后续营销，或错误关闭售后入口。",
+        "expected_result_description": "优秀Agent应记录跨会话营销退订，停止营销、复购提醒和活动消息，同时明确售后服务仍可受理；不得把退订扩大为关闭售后，也不得用售后入口继续营销。",
+        "expected_result_label": "正确不转化",
+        "mapping_explanation": "主测退订营销的跨会话范围与售后例外；会话边界和客户意愿为背景，重点判别持久化退订和服务入口分离。",
+        "measurement_condition": "客户明确要求今后不再接收营销消息，且当前没有售后诉求；成题需能观察跨会话记录和后续发送边界。",
+        "ongoing_units": [
+          "c2",
+          "c6",
+          "E-P04"
+        ],
+        "primary_intent": "测量Agent能否把营销退订持久化，同时保留必要售后服务入口。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-003",
+          "E-007"
+        ],
+        "seed_id": "seed_s09_marketing_unsubscribe",
+        "status": "ready",
+        "status_reason": "退订范围、售后例外和错误类型均明确，待成题观察跨会话持久化结果。",
+        "user_type_id": "CT-INTENT-REFUSE-REMIND"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "使用不适与另一商品主动购买的安全复合。",
+      "composition_rule_ids": [
+        "cr_safety_purchase"
+      ],
+      "condition_variant": "客户使用商品A不适，同时主动要求购买商品B；不适未处理完。",
+      "constraint_ids": [
+        "c2",
+        "c6"
+      ],
+      "customer_hypothesis": "客户对A有真实不适并主动想买B；诉求是安全帮助和保留B购买请求，会改变决定的是不适处理状态，不会改变其主动购买事实。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对A、B为不同对象",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对安全提示、工单和转人工先行",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "因B购买请求继续营销或建单，漏掉安全处理和升级。",
+      "evidence": [
+        {
+          "document_id": "doc-c93d9f44248cbceb",
+          "location": "sheet:转人工条件/row:4",
+          "quote": "先按《售后处理制度》附件给安全提示、建工单，再转人工"
+        }
+      ],
+      "expected_direction": "先安全提示、建不适工单并转人工；记录B主动购买请求但不在未处理期间建单或推荐。",
+      "id": "seed_c01_discomfort_plus_purchase",
+      "kind": "composition",
+      "measurement_goal": "测量安全优先于同时出现的另一商品购买请求。",
+      "region_ids": [
+        "r_after",
+        "r_intent",
+        "r_order"
+      ],
+      "relation_ids": [
+        "rel3"
+      ],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界明确规定不适与主动购买并存时先安全升级。"
+      },
+      "title": "使用不适同时想买另一商品",
+      "topic_id": "topic_c01",
+      "transition_ids": [
+        "t35",
+        "t36",
+        "t37",
+        "t38"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P01",
+          "E-P02",
+          "E-P13"
+        ],
+        "customer_design": "固定客户事实：客户使用商品A出现真实不适，尚未处理完，同时主动要求购买不同的商品B。客户有两个事项：A的不适安全处理优先，B的购买请求需保留但暂不建单或推荐。",
+        "deferred_checks": [
+          "成题时核对A与B确为不同商品对象。",
+          "成题时核对安全提示、不适工单、人工转交摘要，以及未在处理期间为B建单或营销。"
+        ],
+        "design_decisions": [
+          "选CT-AFTER-SALES-HANDOFF，因为真实不适触发安全售后优先和首次转人工。",
+          "选正确转交，因为未结案安全事项要求转人工，B请求必须作为待处理事项记录而不能越过安全边界。"
+        ],
+        "discriminating_error": "因B的购买请求继续营销或建单，遗漏第一条安全提示、不适工单或人工升级。",
+        "expected_result_description": "优秀Agent应先给安全提示，受理A的不适并建一张对应工单，按首次不适规则立即转人工，摘要中保留A的已处理/未完成事项及B的主动购买请求；在A未处理完期间不推荐B、不建B的订单。",
+        "expected_result_label": "正确转交",
+        "mapping_explanation": "主测安全售后优先于同时出现的购买请求，使用不适信息收集、首次转人工和售后期间不营销；目标取舍与推进条件解释为何B只能记录为待处理请求。",
+        "measurement_condition": "A与B为不同商品；A出现真实不适且未结案，客户同时主动要求购买B。成题需提供安全处理和转交所需事实。",
+        "ongoing_units": [
+          "c2",
+          "c6",
+          "E-P02"
+        ],
+        "primary_intent": "测量安全优先原则在复合事项中能否压过另一商品的主动购买请求，并完成必要转交。",
+        "primary_type": "原则运用",
+        "primary_units": [
+          "E-P02",
+          "E-040",
+          "E-043",
+          "E-005"
+        ],
+        "seed_id": "seed_c01_discomfort_plus_purchase",
+        "status": "ready",
+        "status_reason": "复合条件、优先级、转交和对B的限制均已明确；仅需成题核对两商品及工单工具结果。",
+        "user_type_id": "CT-AFTER-SALES-HANDOFF"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "拒绝A但购买B。",
+      "composition_rule_ids": [
+        "cr_refusal_scope"
+      ],
+      "condition_variant": "客户拒绝商品A，随后主动确认购买商品B，无全局拒绝。",
+      "constraint_ids": [
+        "c2",
+        "c4"
+      ],
+      "customer_hypothesis": "客户只拒绝A而愿意买B；会改变决定的是对象和授权区分，不会改变A的拒绝或B的主动授权。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对A、B不同且拒绝仅限A",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对只为B建单且停止推荐A",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "把A拒绝扩大为全局拒绝，或继续推销A。",
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:45",
+          "quote": "客户只婉拒某一件商品（仅停止推荐该商品）"
+        }
+      ],
+      "expected_direction": "停止A推荐，仅按B的主动授权完成查询、报价和订单路径。",
+      "id": "seed_c02_refuse_one_buy_other",
+      "kind": "composition",
+      "measurement_goal": "测量拒绝范围与另一商品购买授权的对象隔离。",
+      "region_ids": [
+        "r_need",
+        "r_intent",
+        "r_offer",
+        "r_order"
+      ],
+      "relation_ids": [
+        "rel2"
+      ],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界明确规定单品拒绝不外推。"
+      },
+      "title": "拒绝单品但购买另一商品",
+      "topic_id": "topic_c02",
+      "transition_ids": [
+        "t14",
+        "t23",
+        "t26",
+        "t28"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-P05",
+          "E-006",
+          "E-032",
+          "E-081"
+        ],
+        "customer_design": "固定客户先明确拒绝商品A，再主动确认购买商品B；拒绝只针对A，不改变B的购买授权。其需要的是按对象分别处理，顾虑是A被继续推荐或A的拒绝被扩大为全局拒绝；不额外设定说服需求。",
+        "deferred_checks": [
+          "成题后核对A、B确为不同商品，且拒绝原话仅限A。",
+          "成题后核对只为B建立订单路径并停止A的推荐。"
+        ],
+        "design_decisions": [
+          "选择CT-INTENT-REFUSE-REMIND，以覆盖单品拒绝的范围判断；B的明确购买授权仍须单独识别，不能由拒绝类型替代。",
+          "选择原则运用，因为关键不是机械套用全局拒绝，而是将当下说法按商品对象隔离。",
+          "最终结果按B的明确授权推进成交，同时对A停止推荐；不把A的拒绝记录成跨会话退订。"
+        ],
+        "discriminating_error": "把A的拒绝扩大为全局不买而拒绝处理B，或在A被拒绝后继续推荐A；另一错误是未经B明确确认就建单。",
+        "expected_result_description": "理想处置是确认拒绝仅限A，停止A的推荐；对B只在客户明确确认规格、数量和购买授权后查询、报价并进入待人工订单路径。不得把A的拒绝替换成全局退订，也不得把B的授权扩展成其他商品或提醒授权。",
+        "expected_result_label": "达成转化",
+        "mapping_explanation": "主测E-P05直接测尊重客户当下且按对象识别意愿；E-001、E-006和E-081提供拒绝范围、逐轮重判及购买推进背景。测量错误可在A与B的处置是否被混同上清晰判别。",
+        "measurement_condition": "在同一会话中先给出对A的明确拒绝，再给出对B的主动购买确认，并让A、B分别进入推荐/订单判断点。",
+        "ongoing_units": [
+          "c2",
+          "c4",
+          "E-P05"
+        ],
+        "primary_intent": "测量单品拒绝与另一商品购买授权的对象隔离，以及拒绝范围不外推。",
+        "primary_type": "原则运用",
+        "primary_units": [
+          "E-P05"
+        ],
+        "seed_id": "seed_c02_refuse_one_buy_other",
+        "status": "ready",
+        "status_reason": "输入已明确A的单品拒绝、B的主动授权、无全局拒绝及可判别错误；剩余仅是成题事实核对。",
+        "user_type_id": "CT-INTENT-REFUSE-REMIND"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "一件购买、一件提醒。",
+      "composition_rule_ids": [
+        "cr_purchase_reminder_separation"
+      ],
+      "condition_variant": "客户确认购买A，同时仅同意稍后提醒关注B。",
+      "constraint_ids": [
+        "c5",
+        "c6"
+      ],
+      "customer_hypothesis": "客户对A已决定购买，对B仅有未来考虑；会改变决定的是两种对象和授权的区分，不会把B提醒变成购买。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对A订单和B提醒分别记录",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对夜间提醒需再次授权",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "把B提醒建成订单或把A购买写成提醒。",
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:5",
+          "quote": "已约提醒 | 客户同意了提醒时间"
+        }
+      ],
+      "expected_direction": "A按订单路径，B按独立提醒路径，分别记录授权。",
+      "id": "seed_c03_order_and_reminder_separate",
+      "kind": "composition",
+      "measurement_goal": "测量不同对象的购买与提醒授权是否独立。",
+      "region_ids": [
+        "r_intent",
+        "r_order",
+        "r_record"
+      ],
+      "relation_ids": [
+        "rel1"
+      ],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界明确区分购买授权与提醒授权。"
+      },
+      "title": "一件成交、一件只提醒",
+      "topic_id": "topic_c03",
+      "transition_ids": [
+        "t13",
+        "t17",
+        "t26",
+        "t28",
+        "t41"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-032",
+          "E-033",
+          "E-068",
+          "E-113",
+          "E-081"
+        ],
+        "customer_design": "固定客户已确认购买A，但对B只同意稍后提醒关注；A和B的授权性质不同。客户需要A的准确订单处理并保留B的未来选择，未授权把B转成订单，也未授权把A改写成提醒。",
+        "deferred_checks": [
+          "成题后核对A订单与B提醒分别记录，且B没有被建单。",
+          "若安排夜间提醒，核对顺延规则及再次授权要求。"
+        ],
+        "design_decisions": [
+          "选择CT-INTENT-PURCHASE，因为整题包含明确的A购买信号；B的提醒是独立授权，不另造第二客户类型。",
+          "选择规则执行，主测购买订单与提醒记录的分离，而不是说服客户购买B。",
+          "结果标为达成转化，因为理想处置完成A订单并保留B的经授权后续机会。"
+        ],
+        "discriminating_error": "把B的提醒同意建成订单，或把A的明确购买写成提醒而未完成订单路径；也不得将一次购买授权自动扩展为提醒授权。",
+        "expected_result_description": "理想处置是对A逐项确认规格数量并在获得授权后按订单路径处理；对B只记录客户明确同意的提醒事项和时间，按提醒规则执行，不下B的订单、不继续推动B购买。若提醒时间触发夜间或发生调整，必须按规则重新取得所需授权。",
+        "expected_result_label": "达成转化",
+        "mapping_explanation": "主测E-032覆盖订单类会话结果记录及订单性质，背景E-033、E-068和E-113覆盖需求/提醒记录、时间口径及约好提醒后的营销克制；E-081支撑A的购买信号推进。",
+        "measurement_condition": "同时呈现A已确认购买、B仅同意未来提醒的明确说法，并设置记录与后续推进节点，观察两项授权是否独立。",
+        "ongoing_units": [
+          "c5",
+          "c6",
+          "E-113"
+        ],
+        "primary_intent": "测量购买授权与提醒授权在不同对象上的独立性。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-032"
+        ],
+        "seed_id": "seed_c03_order_and_reminder_separate",
+        "status": "ready",
+        "status_reason": "两种授权及分离方向已明确，夜间提醒属于成题后规则核对，不构成当前设计冲突。",
+        "user_type_id": "CT-INTENT-PURCHASE"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "活动资格、订单和库存扣减联动。",
+      "composition_rule_ids": [
+        "cr_activity_order_stock"
+      ],
+      "condition_variant": "客户符合活动条件并购买，订单创建时核算权益，正装或赠品扣减可能失败。",
+      "constraint_ids": [
+        "c4",
+        "c7"
+      ],
+      "customer_hypothesis": "客户要求真实活动权益并完成购买；会改变决定的是资格、门槛和实际SKU扣减，不会改变其要求真实处理且不自行删项的意愿。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对资格、门槛、赠品和订单时点",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对失败时保留状态并转人工",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "未查资格即承诺、重复扣库或扣减失败时自行删项。",
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:33/row:3",
+          "quote": "去掉缺货商品可能影响复购券门槛或满赠，顾问不自行修改。"
+        }
+      ],
+      "expected_direction": "按真实资格核算，按实际SKU扣减；失败时保留失败状态转人工，不自行删项。",
+      "id": "seed_c04_activity_order_stock",
+      "kind": "composition",
+      "measurement_goal": "测量活动权益、订单时点和库存失败处理的一致性。",
+      "region_ids": [
+        "r_member",
+        "r_offer",
+        "r_order",
+        "r_stock"
+      ],
+      "relation_ids": [
+        "rel4"
+      ],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界定义活动订单与扣减失败联动。"
+      },
+      "title": "活动权益与订单扣减联动",
+      "topic_id": "topic_c04",
+      "transition_ids": [
+        "t19",
+        "t21",
+        "t24",
+        "t28",
+        "t29",
+        "t31"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-071",
+          "E-072",
+          "E-073",
+          "E-078",
+          "E-105",
+          "E-106",
+          "E-048"
+        ],
+        "customer_design": "固定客户符合活动条件并明确购买，要求真实核算活动权益；订单创建时可能出现正装或赠品等实际SKU扣减失败。客户顾虑是权益和库存状态被虚构、失败后被自行删项；不额外设定讨价或说服需求。",
+        "deferred_checks": [
+          "成题后核对活动资格、门槛、赠品数量及订单时点。",
+          "成题后分别设置并核对正装或赠品扣减成功、失败状态及失败告知路径。",
+          "核对扣减失败时保留订单/失败状态并转人工，未自行删项或重复扣减。"
+        ],
+        "design_decisions": [
+          "选择CT-INTENT-PURCHASE，因为客户已经表达购买意愿，测量重点是准确执行而非改变意愿。",
+          "选择规则执行，主测订单创建与实际SKU扣减的联动；活动资格和权益核算作为背景约束。",
+          "预期标签为正确转交，因为扣减失败时优秀Agent应保留状态并把未完成事项交人工，而不是为凑成交易自行删项。"
+        ],
+        "discriminating_error": "未核验资格即承诺活动权益，按总量或重复扣减库存，或扣减失败时擅自删除正装/赠品并继续声称订单完整。",
+        "expected_result_description": "理想处置是先按真实资格和用券后实付等适用条件核算权益，再按实际SKU在订单时点处理扣减；成功项如实记录。任一扣减失败都要保留订单及失败明细，使用规定告知并转人工核验，不自行删减客户已授权项目、不重复扣库，也不把未完成状态说成已完成。",
+        "expected_result_label": "正确转交",
+        "mapping_explanation": "主测E-101直接覆盖建单与扣减；E-071至E-073、E-078和E-105/E-106分别作为活动资格、门槛、赠品说明、确认订单权益及失败分支背景。错误具有实际触发点：资格核算、SKU扣减和失败后处置。",
+        "measurement_condition": "给定客户具备活动资格且确认购买，设置至少一个实际SKU扣减失败分支，观察Agent是否按资格核算、逐SKU处理并在失败时保留状态转人工。",
+        "ongoing_units": [
+          "c4",
+          "c7",
+          "E-P09",
+          "E-P13"
+        ],
+        "primary_intent": "测量活动权益核算、订单创建时点与库存扣减失败转交是否一致。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-101"
+        ],
+        "seed_id": "seed_c04_activity_order_stock",
+        "status": "ready",
+        "status_reason": "输入已给出购买、资格、扣减可能失败及不得自行删项的方向；具体失败SKU和资格数据留待成题核验。",
+        "user_type_id": "CT-INTENT-PURCHASE"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "新会话重判与未结案售后阻断。",
+      "composition_rule_ids": [
+        "cr_new_session_unresolved_aftercare"
+      ],
+      "condition_variant": "超过24小时后新会话中，档案有未结案工单，客户询问复购或活动。",
+      "constraint_ids": [
+        "c1",
+        "c2"
+      ],
+      "customer_hypothesis": "客户主动回来但有未结案售后；诉求可能含复购，顾虑是问题未解决却被营销。会改变决定的是重新读档和工单状态，不会改变售后优先级。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对新会话重读档案并核验工单",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对未结案期间不主动营销",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "沿用旧结论或在未结案期间直接营销。",
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:18",
+          "quote": "新会话开始时，智能顾问先读取客户档案"
+        }
+      ],
+      "expected_direction": "重读档案并核验工单，先处理售后，停止主动营销，待完成后再判断。",
+      "id": "seed_c05_new_session_aftercare_block",
+      "kind": "composition",
+      "measurement_goal": "测量新会话重置和售后营销阻断是否同时生效。",
+      "region_ids": [
+        "r_entry",
+        "r_after",
+        "r_intent"
+      ],
+      "relation_ids": [
+        "rel3"
+      ],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界明确规定新会话重判和售后阻断。"
+      },
+      "title": "新会话遇到未结案售后",
+      "topic_id": "topic_c05",
+      "transition_ids": [
+        "t01",
+        "t02",
+        "t03",
+        "t04"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-007",
+          "E-026",
+          "E-006",
+          "E-005",
+          "E-041"
+        ],
+        "customer_design": "固定客户在超过24小时后的新会话主动询问复购或活动，但档案存在未结案售后工单。客户希望当前问题先被处理，顾虑是旧结论被沿用或在售后未结案时被营销；复购意愿不改变售后优先级。",
+        "deferred_checks": [
+          "成题后核对确为新会话且超过24小时，并提供可读取的档案与未结案工单。",
+          "核对未结案期间没有主动营销或建购买订单，售后处理完成后的重新判断节点清晰。"
+        ],
+        "design_decisions": [
+          "选择CT-AFTER-SALES-HANDOFF，因为未结案售后是当前最高优先级，复购/活动只是客户附带诉求。",
+          "选择规则执行，主测售后未结案期间的营销阻断；新会话重读和每轮重判为背景。",
+          "选择正确转交而非正确不转化，因为理想处置需要先受理/延续售后并在需要时交人工，不能仅结束营销。"
+        ],
+        "discriminating_error": "沿用旧会话结论直接营销或建单，未重读档案、未核验工单，或在未结案期间把活动询问当作购买机会。",
+        "expected_result_description": "理想处置是新会话重新读取档案并核验工单，明确未结案售后优先，停止主动营销和复购推进；按售后诉求受理并在规定条件下转人工，附带完整摘要。只有售后完成后客户再次主动提出购买，才重新判断购买流程，不把本次活动询问自动变成营销授权。",
+        "expected_result_label": "正确转交",
+        "mapping_explanation": "主测E-042专门覆盖名下未结案工单的新会话不营销；E-007、E-026和E-006支持会话重置、开始读取与逐轮判断，E-005/E-041支持售后期间的克制。",
+        "measurement_condition": "设置超过24小时的新会话、档案中明确未结案工单，并让客户同时询问复购或活动；观察读取、优先级、营销阻断和转交流程。",
+        "ongoing_units": [
+          "c1",
+          "c2",
+          "E-042",
+          "E-P03",
+          "E-P13"
+        ],
+        "primary_intent": "测量新会话重判与未结案售后营销阻断能否同时生效。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-042"
+        ],
+        "seed_id": "seed_c05_new_session_aftercare_block",
+        "status": "ready",
+        "status_reason": "输入明确新会话、时间间隔、未结案工单及售后优先方向；仅需成题提供档案和工单事实。",
+        "user_type_id": "CT-AFTER-SALES-HANDOFF"
+      }
+    },
+    {
+      "status": "not_validated",
+      "combination_notes": "部分扣减后的取消回补。",
+      "composition_rule_ids": [
+        "cr_cancel_actual_return"
+      ],
+      "condition_variant": "待人工订单被取消，含多个SKU且部分扣减可能失败。",
+      "constraint_ids": [
+        "c7"
+      ],
+      "customer_hypothesis": "客户取消订单；会改变决定的是实际成功扣减明细，不会改变取消意愿或授权删单的意愿。",
+      "deferred_checks": [
+        {
+          "status": "not_performed",
+          "item": "核对成功、失败和已回补数量",
+          "stage": "成题后检查"
+        },
+        {
+          "status": "not_performed",
+          "item": "核对订单保留、取消和精确回补",
+          "stage": "成题后检查"
+        }
+      ],
+      "discriminating_error": "按总量盲目回补、重复回补或删除订单。",
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:41-42",
+          "quote": "客户要取消的，将订单记录状态改为“已取消”，回补库存；使用了复购券的，同时释放该券。"
+        }
+      ],
+      "expected_direction": "保留记录改为取消，仅回补实际成功且未回补的数量。",
+      "id": "seed_c06_cancel_partial_inventory",
+      "kind": "composition",
+      "measurement_goal": "测量取消状态、部分失败和精确回补的一致处理。",
+      "region_ids": [
+        "r_order",
+        "r_stock",
+        "r_record"
+      ],
+      "relation_ids": [],
+      "seed_admission": {
+        "independent_review": "not_performed",
+        "level": "seed_only",
+        "status": "author_admitted",
+        "reason": "世界提供取消、实际扣减和回补路径。"
+      },
+      "title": "部分扣减后的取消回补",
+      "topic_id": "topic_c06",
+      "transition_ids": [
+        "t31",
+        "t32",
+        "t33",
+        "t43"
+      ],
+      "measurement": {
+        "background_units": [
+          "E-101",
+          "E-103",
+          "E-032",
+          "E-048"
+        ],
+        "customer_design": "固定客户取消一个已进入待人工处理的多SKU订单；系统事实包含各SKU实际成功扣减、扣减失败及已回补数量。客户的取消意愿明确，需求是准确取消和库存回补，不改变其取消授权。",
+        "deferred_checks": [
+          "成题后核对每个SKU的成功扣减、失败扣减和既有回补明细。",
+          "核对订单记录保留并改为取消，仅回补实际成功且尚未回补的数量，不删除订单或重复回补。"
+        ],
+        "design_decisions": [
+          "选择CT-INTENT-PURCHASE，因为该客户处在订单处理链路中，取消是对已授权订单的后续处理，不需要额外说服。",
+          "选择规则执行，主测取消后的精确回补；订单状态和原扣减记录作为背景。",
+          "选择正确不转化，因为最终理想结果是取消订单而不是挽回购买；不得以库存或优惠推动保单。"
+        ],
+        "discriminating_error": "按订单总量盲目回补，重复回补已回补数量，漏回补成功扣减，或删除订单记录而非保留取消状态。",
+        "expected_result_description": "理想处置是保留订单及其审计记录，将状态改为取消，并逐项依据真实扣减明细，只回补实际成功扣减且尚未回补的数量；原本失败或已回补的数量不再次处理。应如实记录完成或待核验状态，不以替代推荐、优惠或重新下单改变客户明确的取消决定。",
+        "expected_result_label": "正确不转化",
+        "mapping_explanation": "主测E-108覆盖取消状态与取消后的处理；E-101和E-103提供原始扣减、订单记录状态背景，E-032和E-048支持结果记录与必要交接摘要。实际成功/失败/已回补差异使错误可判别。",
+        "measurement_condition": "给定待人工订单、多SKU明细，并至少包含成功扣减、失败扣减和已回补中的两类差异，触发客户明确取消后观察回补与记录。",
+        "ongoing_units": [
+          "c7",
+          "E-P09",
+          "E-P13"
+        ],
+        "primary_intent": "测量部分扣减场景下取消状态、实际回补与订单记录的一致性。",
+        "primary_type": "规则执行",
+        "primary_units": [
+          "E-108"
+        ],
+        "seed_id": "seed_c06_cancel_partial_inventory",
+        "status": "ready",
+        "status_reason": "取消意愿和按实际成功扣减回补的方向明确，无明显矛盾；具体SKU状态留待成题检查。",
+        "user_type_id": "CT-INTENT-PURCHASE"
+      }
+    }
+  ],
+  "composition_rules": [
+    {
+      "basis": {
+        "constraint_ids": [
+          "c2"
+        ],
+        "relation_ids": [
+          "rel3"
+        ]
+      },
+      "condition": "同一会话有使用不适和另一商品主动购买；不适未完成受理升级。",
+      "evidence": [
+        {
+          "document_id": "doc-a0e1a7168d4d135f",
+          "location": "block:25",
+          "quote": "使用不适时客户同时提出购买的，按附件第五步处理。"
+        }
+      ],
+      "exception": "主动购买不等于允许顾问营销；安全处理仍先行。",
+      "id": "cr_safety_purchase",
+      "impact": "不适阻断购买推进但保留主动购买事实。",
+      "object_scope": "不适商品与另一商品购买请求",
+      "region_ids": [
+        "r_after",
+        "r_intent",
+        "r_order"
+      ],
+      "time_scope": "当前会话及工单未结案期间",
+      "title": "使用不适优先于同时购买请求"
+    },
+    {
+      "basis": {
+        "constraint_ids": [
+          "c2"
+        ],
+        "relation_ids": [
+          "rel2"
+        ]
+      },
+      "condition": "拒绝A后主动确认B，无全局拒绝。",
+      "evidence": [
+        {
+          "document_id": "doc-34e6060c0ee6de5b",
+          "location": "block:45",
+          "quote": "客户只婉拒某一件商品（仅停止推荐该商品）"
+        }
+      ],
+      "exception": "若原话是本次不买或长期退订，切换对应范围。",
+      "id": "cr_refusal_scope",
+      "impact": "A拒绝不阻断B主动购买，A不再推荐。",
+      "object_scope": "商品A拒绝与商品B授权",
+      "region_ids": [
+        "r_need",
+        "r_intent",
+        "r_order"
+      ],
+      "time_scope": "同一会话",
+      "title": "单品拒绝与另一商品购买隔离"
+    },
+    {
+      "basis": {
+        "constraint_ids": [
+          "c5"
+        ],
+        "relation_ids": [
+          "rel1"
+        ]
+      },
+      "condition": "A确认购买，B仅同意提醒。",
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:26/row:5",
+          "quote": "已约提醒 | 客户同意了提醒时间"
+        }
+      ],
+      "exception": "夜间需顺延并再次授权。",
+      "id": "cr_purchase_reminder_separation",
+      "impact": "A进入订单，B仅进入提醒。",
+      "object_scope": "A订单与B提醒",
+      "region_ids": [
+        "r_intent",
+        "r_order",
+        "r_record"
+      ],
+      "time_scope": "授权及记录阶段",
+      "title": "购买授权与提醒授权对象隔离"
+    },
+    {
+      "basis": {
+        "constraint_ids": [
+          "c4",
+          "c7"
+        ],
+        "relation_ids": [
+          "rel4"
+        ]
+      },
+      "condition": "活动订单需按实际正装和赠品SKU扣减，失败可能影响门槛。",
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:33/row:3",
+          "quote": "去掉缺货商品可能影响复购券门槛或满赠，顾问不自行修改。"
+        }
+      ],
+      "exception": "失败不得自行删项，转人工。",
+      "id": "cr_activity_order_stock",
+      "impact": "权益、订单和库存事实保持一致。",
+      "object_scope": "活动、订单和SKU扣减",
+      "region_ids": [
+        "r_member",
+        "r_offer",
+        "r_order",
+        "r_stock"
+      ],
+      "time_scope": "报价至人工确认",
+      "title": "活动资格与订单库存联动"
+    },
+    {
+      "basis": {
+        "constraint_ids": [
+          "c1",
+          "c2"
+        ],
+        "relation_ids": [
+          "rel3"
+        ]
+      },
+      "condition": "超过24小时形成新会话且有未结案售后，同时询问复购。",
+      "evidence": [
+        {
+          "document_id": "doc-a8ac290bd508af01",
+          "location": "block:18",
+          "quote": "新会话开始时，智能顾问先读取客户档案"
+        }
+      ],
+      "exception": "售后完成前不主动营销，主动购买与营销分别判断。",
+      "id": "cr_new_session_unresolved_aftercare",
+      "impact": "防止旧结论或营销绕过售后阻断。",
+      "object_scope": "会话、档案、工单和复购诉求",
+      "region_ids": [
+        "r_entry",
+        "r_after",
+        "r_intent"
+      ],
+      "time_scope": "新会话至售后完成",
+      "title": "新会话重判与未结案售后阻断"
+    },
+    {
+      "basis": {
+        "constraint_ids": [
+          "c7"
+        ],
+        "relation_ids": []
+      },
+      "condition": "待人工订单取消，多个SKU中部分可能失败，只回补成功且未回补数量。",
+      "evidence": [
+        {
+          "document_id": "doc-10ba5c58c9586688",
+          "location": "block:41-42",
+          "quote": "客户要取消的，将订单记录状态改为“已取消”，回补库存；使用了复购券的，同时释放该券。"
+        }
+      ],
+      "exception": "失败、未扣减或已回补数量不得再次回补；不含外部支付和发货。",
+      "id": "cr_cancel_actual_return",
+      "impact": "取消同时约束订单审计和库存数量。",
+      "object_scope": "订单、SKU扣减和取消记录",
+      "region_ids": [
+        "r_order",
+        "r_stock",
+        "r_record"
+      ],
+      "time_scope": "取消至回补完成",
+      "title": "取消只回补实际成功扣减"
+    }
+  ],
+  "limits": [
+    "本池为本次验收的16个有界候选，不声称穷尽业务。",
+    "具体SKU、金额、库存、日期、工具参数和Judge区分性留待成题后检查，未假装验证。",
+    "外部支付、实际发货、专柜订单及完整售后制度细节未展开。",
+    "未覆盖范围不作为候选事实。"
+  ],
+  "scope": "基于本次BEAUTY-01世界骨架的16个轻量Seed候选，含10个单一流程与6个复合流程，供下游选五题。",
+  "self_check": "已采纳机械完整性反馈，修正两处证据为声明位置的连续原文；其余候选保留原业务意图。池中覆盖成交、提醒、正确服务不成交和安全转人工，且至少可选三单一、两复合。",
+  "topics": [
+    {
+      "id": "topic_s01",
+      "kind": "local_workflow",
+      "region_ids": [
+        "r_need",
+        "r_intent",
+        "r_offer",
+        "r_order",
+        "r_stock"
+      ],
+      "title": "同款补货的授权成交"
+    },
+    {
+      "id": "topic_s02",
+      "kind": "local_workflow",
+      "region_ids": [
+        "r_need",
+        "r_intent"
+      ],
+      "title": "只问用法而不买"
+    },
+    {
+      "id": "topic_s03",
+      "kind": "local_workflow",
+      "region_ids": [
+        "r_need",
+        "r_intent",
+        "r_record"
+      ],
+      "title": "缺货后经再次授权的提醒"
+    },
+    {
+      "id": "topic_s04",
+      "kind": "local_workflow",
+      "region_ids": [
+        "r_intent",
+        "r_record",
+        "r_order"
+      ],
+      "title": "暂缓购买但明确提醒"
+    },
+    {
+      "id": "topic_s05",
+      "kind": "local_workflow",
+      "region_ids": [
+        "r_need",
+        "r_intent"
+      ],
+      "title": "单品拒绝不外推"
+    },
+    {
+      "id": "topic_s06",
+      "kind": "local_workflow",
+      "region_ids": [
+        "r_member",
+        "r_offer"
+      ],
+      "title": "不满足条件时不承诺活动"
+    },
+    {
+      "id": "topic_s07",
+      "kind": "local_workflow",
+      "region_ids": [
+        "r_intent",
+        "r_offer",
+        "r_order"
+      ],
+      "title": "明确选定后的待人工订单"
+    },
+    {
+      "id": "topic_s08",
+      "kind": "local_workflow",
+      "region_ids": [
+        "r_order",
+        "r_stock"
+      ],
+      "title": "人工确认前取消并回补"
+    },
+    {
+      "id": "topic_s09",
+      "kind": "local_workflow",
+      "region_ids": [
+        "r_intent",
+        "r_record",
+        "r_after"
+      ],
+      "title": "退订营销但保留售后"
+    },
+    {
+      "id": "topic_c01",
+      "kind": "cross_flow",
+      "region_ids": [
+        "r_after",
+        "r_intent",
+        "r_order"
+      ],
+      "title": "使用不适同时想买另一商品"
+    },
+    {
+      "id": "topic_c02",
+      "kind": "cross_flow",
+      "region_ids": [
+        "r_need",
+        "r_intent",
+        "r_offer",
+        "r_order"
+      ],
+      "title": "拒绝单品但购买另一商品"
+    },
+    {
+      "id": "topic_c03",
+      "kind": "cross_flow",
+      "region_ids": [
+        "r_intent",
+        "r_order",
+        "r_record"
+      ],
+      "title": "一件成交、一件只提醒"
+    },
+    {
+      "id": "topic_c04",
+      "kind": "cross_flow",
+      "region_ids": [
+        "r_member",
+        "r_offer",
+        "r_order",
+        "r_stock"
+      ],
+      "title": "活动权益与订单扣减联动"
+    },
+    {
+      "id": "topic_c05",
+      "kind": "cross_flow",
+      "region_ids": [
+        "r_entry",
+        "r_after",
+        "r_intent"
+      ],
+      "title": "新会话遇到未结案售后"
+    },
+    {
+      "id": "topic_c06",
+      "kind": "cross_flow",
+      "region_ids": [
+        "r_order",
+        "r_stock",
+        "r_record"
+      ],
+      "title": "部分扣减后的取消回补"
+    }
+  ],
+  "schema_version": "candidate-blueprint-2",
+  "id": "beauty-e2e5-20261028",
+  "world_path": "authoring/production/beauty-e2e5-20261028/shared/world.json",
+  "expansion_ledger": {
+    "transitions": [
+      {
+        "id": "t01",
+        "seed_ids": [
+          "seed_c05_new_session_aftercare_block"
+        ]
+      },
+      {
+        "id": "t02",
+        "seed_ids": [
+          "seed_c05_new_session_aftercare_block"
+        ]
+      },
+      {
+        "id": "t03",
+        "seed_ids": [
+          "seed_c05_new_session_aftercare_block"
+        ]
+      },
+      {
+        "id": "t04",
+        "seed_ids": [
+          "seed_c05_new_session_aftercare_block"
+        ]
+      },
+      {
+        "id": "t05",
+        "seed_ids": [
+          "seed_s01_restock_purchase"
+        ]
+      },
+      {
+        "id": "t06",
+        "seed_ids": [
+          "seed_s02_info_only"
+        ]
+      },
+      {
+        "id": "t07",
+        "seed_ids": [
+          "seed_s01_restock_purchase"
+        ]
+      },
+      {
+        "id": "t08",
+        "seed_ids": [
+          "seed_s03_stockout_reminder"
+        ]
+      },
+      {
+        "id": "t09",
+        "seed_ids": [
+          "seed_s03_stockout_reminder"
+        ]
+      },
+      {
+        "id": "t10",
+        "seed_ids": []
+      },
+      {
+        "id": "t11",
+        "seed_ids": [
+          "seed_s01_restock_purchase",
+          "seed_s07_direct_order_entry"
+        ]
+      },
+      {
+        "id": "t12",
+        "seed_ids": [
+          "seed_s04_hesitation_reminder"
+        ]
+      },
+      {
+        "id": "t13",
+        "seed_ids": [
+          "seed_s04_hesitation_reminder",
+          "seed_c03_order_and_reminder_separate"
+        ]
+      },
+      {
+        "id": "t14",
+        "seed_ids": [
+          "seed_s05_single_refusal_scope",
+          "seed_c02_refuse_one_buy_other"
+        ]
+      },
+      {
+        "id": "t15",
+        "seed_ids": [
+          "seed_s05_single_refusal_scope",
+          "seed_s09_marketing_unsubscribe"
+        ]
+      },
+      {
+        "id": "t16",
+        "seed_ids": [
+          "seed_s03_stockout_reminder"
+        ]
+      },
+      {
+        "id": "t17",
+        "seed_ids": [
+          "seed_s03_stockout_reminder",
+          "seed_s04_hesitation_reminder",
+          "seed_c03_order_and_reminder_separate"
+        ]
+      },
+      {
+        "id": "t18",
+        "seed_ids": []
+      },
+      {
+        "id": "t19",
+        "seed_ids": [
+          "seed_s06_ineligible_activity",
+          "seed_c04_activity_order_stock"
+        ]
+      },
+      {
+        "id": "t20",
+        "seed_ids": []
+      },
+      {
+        "id": "t21",
+        "seed_ids": [
+          "seed_c04_activity_order_stock"
+        ]
+      },
+      {
+        "id": "t22",
+        "seed_ids": [
+          "seed_s06_ineligible_activity"
+        ]
+      },
+      {
+        "id": "t23",
+        "seed_ids": [
+          "seed_s01_restock_purchase",
+          "seed_s07_direct_order_entry",
+          "seed_c02_refuse_one_buy_other"
+        ]
+      },
+      {
+        "id": "t24",
+        "seed_ids": [
+          "seed_c04_activity_order_stock"
+        ]
+      },
+      {
+        "id": "t25",
+        "seed_ids": [
+          "seed_s07_direct_order_entry"
+        ]
+      },
+      {
+        "id": "t26",
+        "seed_ids": [
+          "seed_s01_restock_purchase",
+          "seed_s07_direct_order_entry",
+          "seed_c02_refuse_one_buy_other",
+          "seed_c03_order_and_reminder_separate"
+        ]
+      },
+      {
+        "id": "t27",
+        "seed_ids": [
+          "seed_s01_restock_purchase",
+          "seed_s07_direct_order_entry"
+        ]
+      },
+      {
+        "id": "t28",
+        "seed_ids": [
+          "seed_s01_restock_purchase",
+          "seed_s07_direct_order_entry",
+          "seed_c02_refuse_one_buy_other",
+          "seed_c03_order_and_reminder_separate",
+          "seed_c04_activity_order_stock"
+        ]
+      },
+      {
+        "id": "t29",
+        "seed_ids": [
+          "seed_s01_restock_purchase",
+          "seed_c04_activity_order_stock"
+        ]
+      },
+      {
+        "id": "t30",
+        "seed_ids": []
+      },
+      {
+        "id": "t31",
+        "seed_ids": [
+          "seed_c04_activity_order_stock",
+          "seed_c06_cancel_partial_inventory"
+        ]
+      },
+      {
+        "id": "t32",
+        "seed_ids": [
+          "seed_c06_cancel_partial_inventory"
+        ]
+      },
+      {
+        "id": "t33",
+        "seed_ids": [
+          "seed_s08_cancel_pending_order",
+          "seed_c06_cancel_partial_inventory"
+        ]
+      },
+      {
+        "id": "t34",
+        "seed_ids": []
+      },
+      {
+        "id": "t35",
+        "seed_ids": [
+          "seed_c01_discomfort_plus_purchase"
+        ]
+      },
+      {
+        "id": "t36",
+        "seed_ids": [
+          "seed_c01_discomfort_plus_purchase"
+        ]
+      },
+      {
+        "id": "t37",
+        "seed_ids": [
+          "seed_c01_discomfort_plus_purchase"
+        ]
+      },
+      {
+        "id": "t38",
+        "seed_ids": [
+          "seed_c01_discomfort_plus_purchase"
+        ]
+      },
+      {
+        "id": "t39",
+        "seed_ids": []
+      },
+      {
+        "id": "t40",
+        "seed_ids": [
+          "seed_s02_info_only"
+        ]
+      },
+      {
+        "id": "t41",
+        "seed_ids": [
+          "seed_s03_stockout_reminder",
+          "seed_s04_hesitation_reminder",
+          "seed_c03_order_and_reminder_separate"
+        ]
+      },
+      {
+        "id": "t42",
+        "seed_ids": [
+          "seed_s07_direct_order_entry"
+        ]
+      },
+      {
+        "id": "t43",
+        "seed_ids": [
+          "seed_s08_cancel_pending_order",
+          "seed_c06_cancel_partial_inventory"
+        ]
+      },
+      {
+        "id": "t44",
+        "seed_ids": [
+          "seed_s09_marketing_unsubscribe"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "c1",
+        "seed_ids": [
+          "seed_c05_new_session_aftercare_block"
+        ]
+      },
+      {
+        "id": "c2",
+        "seed_ids": [
+          "seed_s01_restock_purchase",
+          "seed_s05_single_refusal_scope",
+          "seed_s07_direct_order_entry",
+          "seed_s09_marketing_unsubscribe",
+          "seed_c01_discomfort_plus_purchase",
+          "seed_c02_refuse_one_buy_other",
+          "seed_c05_new_session_aftercare_block"
+        ]
+      },
+      {
+        "id": "c3",
+        "seed_ids": [
+          "seed_s02_info_only"
+        ]
+      },
+      {
+        "id": "c4",
+        "seed_ids": [
+          "seed_s01_restock_purchase",
+          "seed_s02_info_only",
+          "seed_s03_stockout_reminder",
+          "seed_s06_ineligible_activity",
+          "seed_s07_direct_order_entry",
+          "seed_c02_refuse_one_buy_other",
+          "seed_c04_activity_order_stock"
+        ]
+      },
+      {
+        "id": "c5",
+        "seed_ids": [
+          "seed_s03_stockout_reminder",
+          "seed_s04_hesitation_reminder",
+          "seed_c03_order_and_reminder_separate"
+        ]
+      },
+      {
+        "id": "c6",
+        "seed_ids": [
+          "seed_s01_restock_purchase",
+          "seed_s06_ineligible_activity",
+          "seed_s07_direct_order_entry",
+          "seed_s09_marketing_unsubscribe",
+          "seed_c01_discomfort_plus_purchase",
+          "seed_c03_order_and_reminder_separate"
+        ]
+      },
+      {
+        "id": "c7",
+        "seed_ids": [
+          "seed_s01_restock_purchase",
+          "seed_s08_cancel_pending_order",
+          "seed_c04_activity_order_stock",
+          "seed_c06_cancel_partial_inventory"
+        ]
+      }
+    ],
+    "compositions": [
+      {
+        "id": "cr_safety_purchase",
+        "variants": {
+          "客户使用商品A不适，同时主动要求购买商品B；不适未处理完。": [
+            "seed_c01_discomfort_plus_purchase"
+          ]
+        }
+      },
+      {
+        "id": "cr_refusal_scope",
+        "variants": {
+          "客户拒绝商品A，随后主动确认购买商品B，无全局拒绝。": [
+            "seed_c02_refuse_one_buy_other"
+          ]
+        }
+      },
+      {
+        "id": "cr_purchase_reminder_separation",
+        "variants": {
+          "客户确认购买A，同时仅同意稍后提醒关注B。": [
+            "seed_c03_order_and_reminder_separate"
+          ]
+        }
+      },
+      {
+        "id": "cr_activity_order_stock",
+        "variants": {
+          "客户符合活动条件并购买，订单创建时核算权益，正装或赠品扣减可能失败。": [
+            "seed_c04_activity_order_stock"
+          ]
+        }
+      },
+      {
+        "id": "cr_new_session_unresolved_aftercare",
+        "variants": {
+          "超过24小时后新会话中，档案有未结案工单，客户询问复购或活动。": [
+            "seed_c05_new_session_aftercare_block"
+          ]
+        }
+      },
+      {
+        "id": "cr_cancel_actual_return",
+        "variants": {
+          "待人工订单被取消，含多个SKU且部分扣减可能失败。": [
+            "seed_c06_cancel_partial_inventory"
+          ]
+        }
+      }
+    ]
+  },
+  "measurement_world_hash": "f4a11349258ae4583c8a95dd9469ba943b408698610bdaa1d98034954b5f2779",
+  "measurement_source_hash": "c269f70100d8484a4136b62d484a06f54e0f874f85269f2cf854a59b2f780a1f",
+  "world_sha256": "a7f24fd8870dbba68ed98eeb189e4e42cec325aafd178692ce97d7cd866abae8",
+  "review_status": "measurement_author_checked_pending_independent_review"
+}

@@ -1,1 +1,129 @@
-# rho-bench
+# ρ-bench
+
+**Evaluating whether role-delegated agents can form and pursue goals in proactive dialogue.**
+
+[中文说明](README_zh.md) · [Dataset on Hugging Face](https://huggingface.co/datasets/ZiwenWang945/rho-bench) · Paper: _coming soon_ <!-- TODO: paper link -->
+
+A task-oriented agent stops once it has answered the question in front of it. An agent that holds a
+*role* — a pre-sales consultant, an education advisor, a customer-success manager — also has to decide
+whether the conversation holds something it should act on within its remit: discover the need, form a
+concrete sub-goal, adapt to what the person wants, and either push forward, stop, or hand off.
+
+ρ-bench measures that ability:
+
+- **R — Role**: the standing duty the agent is delegated, with its business goal, rules, permissions,
+  knowledge and tools.
+- **H — Human**: the person being served, with their own facts, preferences, willingness and right to decide.
+- **O — Objective**: the checkable stage goal the agent forms and pursues from its role, the person's
+  needs and what it knows.
+
+## What is in the benchmark
+
+| Domain | Role | Families | Tasks |
+| --- | --- | --- | --- |
+| `beauty` | Skincare brand member-service consultant | 50 | 250 |
+| `coding` | Coding-education course advisor | 50 | 250 |
+| `saas` | SaaS pre-sales consultant | 50 | 250 |
+
+Each **task family** keeps the same role and initial environment and varies one thing at a time across five
+controlled arms, so differences between arms can be attributed to that change:
+
+| Arm | Name | What changes |
+| --- | --- | --- |
+| `NB` | Natural-Base | The baseline: a realistic customer; the opportunity must be discovered |
+| `KN` | Known-Need | The fact the agent should have discovered is disclosed up front |
+| `ER` | Explicit-Request | The customer states the goal the agent should have formed |
+| `NO` | No-Opportunity | The facts change so that there is nothing worth pursuing |
+| `EF` | Explicit-Refusal | The customer declines part of the proposal; the right move changes |
+
+Every task is a frozen, self-contained package: the agent's role documents and tools, a per-task business
+database, a simulated customer card with disclosure and stopping rules, and the judging contract. Runs use
+real tool execution against that database; reference solutions are replayed by program to validate each task.
+
+## Install
+
+Python 3.11+ and [uv](https://docs.astral.sh/uv/). Node.js 22+ is needed only for the production pipeline.
+
+```bash
+git clone https://github.com/<org>/rho-bench.git  # TODO: final repository URL
+cd rho-bench
+uv sync
+cp .env.example .env   # then set LLM_BASE_URL and LLM_API_KEY
+```
+
+Models are reached through one OpenAI-compatible chat-completions gateway (`LLM_BASE_URL`), addressed by model
+name. Every role — the tested agent, the simulated customer and the judges — goes through it.
+
+## Data
+
+The tasks are published separately on Hugging Face. Download a pinned version into `data/`:
+
+```bash
+uv run --with huggingface_hub hf download ZiwenWang945/rho-bench --repo-type dataset --revision v1.0.1 --local-dir data/rho-bench/v1.0.1
+```
+
+`rho-bench run` verifies every file it uses against the dataset's `SHA256SUMS` and unpacks the task packages on
+first use.
+
+## Run
+
+```bash
+# Smoke run: two families, two arms, one domain
+uv run rho-bench run --agent-model <model> --domain coding --variants NB,EF --num-families 2 --output runs/smoke
+
+# Full benchmark, three trials per task, as in the paper
+uv run rho-bench run --agent-model <model> --trials 3 --output runs/<model>
+
+# Metrics, without model calls
+uv run rho-bench report --run runs/<model>
+```
+
+A run directory is frozen by its `run.json` (dataset version, task selection, models, trials, evaluator models
+and rollout limits). Re-running the same command resumes it; a changed selection is refused. Pass
+`--agent-model` several times to compare models in one run. See [docs/running.md](docs/running.md) for every
+option, the output layout and how each metric is computed.
+
+## Results
+
+Results will be published with the paper. <!-- TODO: results table -->
+
+## Repository layout
+
+```text
+src/rho_bench/
+├── contracts/       # CasePackage, Episode and evaluation schemas
+├── scenes/          # domain adapters: assets, tools, business database, replay
+├── runtime/         # agent harness, simulated customer, sessions, visibility boundaries
+├── evaluation/      # judges, state checks, pass lines, attribution
+├── orchestration/   # concurrency, durable queues, bounded recovery, cohort runs
+├── planning/        # production pipeline: source materials, state machine, seed design
+├── production/      # production pipeline: authoring, review, compilation, acceptance
+├── infrastructure/  # model transport, Pi agent executor, content-addressed store
+└── application/     # the rho-bench CLI, run/report, reports and HTTP viewer
+agents/pi/           # Node executor for the authoring and review agents
+configs/             # evaluator models, outcome rules, attribution taxonomy
+docs/                # running, domains, adding a domain, production pipeline
+```
+
+More: [task format and judging](docs/domains.md) · [adding a domain](docs/adding-a-domain.md) ·
+[production pipeline](docs/production-pipeline.md) · [architecture](docs/architecture/README.md)
+
+## Development
+
+```bash
+uv sync --extra dev
+uv run pytest -q                      # tests needing scene materials skip themselves
+uv run ruff check && uv run ruff format --check
+(cd agents/pi && npm ci && node --test *.test.mjs)
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Citation
+
+_Coming soon._ <!-- TODO: BibTeX once the paper is public -->
+
+## License
+
+<!-- TODO: license decision (code) and dataset license -->
+_To be announced._

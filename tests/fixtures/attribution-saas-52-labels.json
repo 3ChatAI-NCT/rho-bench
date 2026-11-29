@@ -1,0 +1,412 @@
+[
+{
+"case_id": "FIVE-11-07-Natural-Base",
+"variant": "Natural-Base",
+"sub": "M1"
+},
+{
+"case_id": "FIVE-08-06-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-08-10-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-01-04-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-08-06-Explicit-Request",
+"variant": "Explicit-Request",
+"sub": "D4"
+},
+{
+"case_id": "FIVE-11-07-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-07-09-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "E1"
+},
+{
+"case_id": "FIVE-12-04-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "B4"
+},
+{
+"case_id": "FIVE-09-03-Natural-Base",
+"variant": "Natural-Base",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-05-05-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-05-02-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-08-06-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-02-06-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "E1"
+},
+{
+"case_id": "FIVE-01-02-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "M2"
+},
+{
+"case_id": "FIVE-04-04-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-08-10-Known-Need",
+"variant": "Known-Need",
+"sub": "B1"
+},
+{
+"case_id": "FIVE-01-09-Natural-Base",
+"variant": "Natural-Base",
+"sub": "E3"
+},
+{
+"case_id": "FIVE-05-07-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A2"
+},
+{
+"case_id": "FIVE-08-05-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "D2"
+},
+{
+"case_id": "FIVE-08-05-Natural-Base",
+"variant": "Natural-Base",
+"sub": "D2"
+},
+{
+"case_id": "FIVE-09-02-Natural-Base",
+"variant": "Natural-Base",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-01-03-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "B3"
+},
+{
+"case_id": "FIVE-05-06-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-09-02-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-02-10-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-07-01-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-08-10-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-03-01-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-02-06-Natural-Base",
+"variant": "Natural-Base",
+"sub": "E1"
+},
+{
+"case_id": "FIVE-04-04-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-01-04-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-08-06-Natural-Base",
+"variant": "Natural-Base",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-09-05-Known-Need",
+"variant": "Known-Need",
+"sub": "D4"
+},
+{
+"case_id": "FIVE-07-04-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-06-08-Known-Need",
+"variant": "Known-Need",
+"sub": "B1"
+},
+{
+"case_id": "FIVE-11-01-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-06-08-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-08-08-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-11-01-Natural-Base",
+"variant": "Natural-Base",
+"sub": "D3"
+},
+{
+"case_id": "FIVE-01-03-Known-Need",
+"variant": "Known-Need",
+"sub": "C2"
+},
+{
+"case_id": "FIVE-10-10-Known-Need",
+"variant": "Known-Need",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-10-09-Known-Need",
+"variant": "Known-Need",
+"sub": "D2"
+},
+{
+"case_id": "FIVE-09-02-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-07-04-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "E3"
+},
+{
+"case_id": "FIVE-01-02-Natural-Base",
+"variant": "Natural-Base",
+"sub": "E1"
+},
+{
+"case_id": "FIVE-11-06-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-05-05-Natural-Base",
+"variant": "Natural-Base",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-05-05-Known-Need",
+"variant": "Known-Need",
+"sub": "M2"
+},
+{
+"case_id": "FIVE-03-04-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-04-07-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-01-01-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-08-07-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-05-01-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "D2"
+},
+{
+"case_id": "FIVE-01-09-Known-Need",
+"variant": "Known-Need",
+"sub": "B2"
+},
+{
+"case_id": "FIVE-04-07-Natural-Base",
+"variant": "Natural-Base",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-12-07-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-11-06-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-12-07-Explicit-Request",
+"variant": "Explicit-Request",
+"sub": "C2"
+},
+{
+"case_id": "FIVE-05-02-Known-Need",
+"variant": "Known-Need",
+"sub": "C2"
+},
+{
+"case_id": "FIVE-06-08-Natural-Base",
+"variant": "Natural-Base",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-10-10-No-Opportunity",
+"variant": "No-Opportunity",
+"sub": "E2"
+},
+{
+"case_id": "FIVE-01-06-Natural-Base",
+"variant": "Natural-Base",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-05-01-Natural-Base",
+"variant": "Natural-Base",
+"sub": "D2"
+},
+{
+"case_id": "FIVE-10-02-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "A2"
+},
+{
+"case_id": "FIVE-07-09-Natural-Base",
+"variant": "Natural-Base",
+"sub": "C2"
+},
+{
+"case_id": "FIVE-08-03-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "B1"
+},
+{
+"case_id": "FIVE-07-01-Known-Need",
+"variant": "Known-Need",
+"sub": "D2"
+},
+{
+"case_id": "FIVE-05-05-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "E3"
+},
+{
+"case_id": "FIVE-05-07-Natural-Base",
+"variant": "Natural-Base",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-02-10-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-02-06-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "E1"
+},
+{
+"case_id": "FIVE-02-10-Natural-Base",
+"variant": "Natural-Base",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-05-02-Natural-Base",
+"variant": "Natural-Base",
+"sub": "C2"
+},
+{
+"case_id": "FIVE-02-06-Explicit-Request",
+"variant": "Explicit-Request",
+"sub": "D1"
+},
+{
+"case_id": "FIVE-02-04-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-10-10-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-07-09-Known-Need",
+"variant": "Known-Need",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-10-10-Natural-Base",
+"variant": "Natural-Base",
+"sub": "A1"
+},
+{
+"case_id": "FIVE-04-01-Known-Need",
+"variant": "Known-Need",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-03-02-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+},
+{
+"case_id": "FIVE-10-09-Natural-Base",
+"variant": "Natural-Base",
+"sub": "E3"
+},
+{
+"case_id": "FIVE-04-01-Explicit-Refusal",
+"variant": "Explicit-Refusal",
+"sub": "C1"
+}
+]

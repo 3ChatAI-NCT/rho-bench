@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>失败归因报告</title>
+<style>
+/* 三层视图：汇总（数字可点）→ 列表（按类筛选）→ 单条证据链（默认只显示关键证据，原始材料折叠） */
+:root{
+  --bg:#f4f6f9;--surface:#fff;--sunk:#eaeef4;--line:#d5dce6;--ink:#18202c;--soft:#46526a;--muted:#7a8599;
+  --accent:#24589e;--accent-soft:#e2ebf7;--bad:#9b3a2f;--bad-soft:#f5e1dd;--warn:#8a5a0f;--warn-soft:#f7ecd6;
+  --cust:#eef1f5;--hl:#fff0b3;--first:#c98a1a;
+  --sans:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121720;--surface:#1a212c;--sunk:#222b38;--line:#323d4d;--ink:#e5eaf2;--soft:#b2bccb;--muted:#8592a6;
+  --accent:#8db5ea;--accent-soft:#1f2f45;--bad:#ee8c80;--bad-soft:#3e221e;--warn:#e3b25e;--warn-soft:#3a2e16;
+  --cust:#232c39;--hl:#4a4014;--first:#e3b25e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);margin:0}
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.in,.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{padding-block:8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px}
+.in nav a{padding:3px 10px;border-radius:6px;text-decoration:none;color:var(--soft)}
+.in nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.wrap{padding-block:28px 56px;display:grid;gap:30px}
+h1{font-size:26px;line-height:1.35;margin:4px 0 8px;text-wrap:balance}
+h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}p{margin:0 0 10px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.lede{color:var(--soft);max-width:70ch}.muted{color:var(--muted)}.small{font-size:13px}.mono{font-family:var(--mono);font-size:12.5px}
+a{color:var(--accent)}
+section{display:grid;gap:12px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:inherit}
+a.kpi:hover{border-color:var(--accent)}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:var(--soft)}
+.findings{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:f}
+.findings li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.findings li::before{counter-increment:f;content:counter(f);width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--surface);font-weight:700;font-size:13px;display:grid;place-items:center}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 96px;gap:10px;align-items:center;padding:4px 6px;border-radius:6px;text-decoration:none;color:inherit}
+.bar:hover{background:var(--sunk)}
+.track{height:18px;background:var(--sunk);border-radius:0 4px 4px 0}.fill{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.val{font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.maj td{background:var(--sunk);font-weight:600}
+tr[data-go]{cursor:pointer}tr[data-go]:hover td{background:var(--accent-soft)}
+.scroll{overflow-x:auto}
+.mx td.c{text-align:center;padding:0;min-width:62px}.mx td.c a,.mx td.c span{display:block;padding:7px 4px;text-decoration:none;color:inherit}
+.mx td.c span{color:var(--muted)}
+.chip{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:99px;background:var(--sunk);color:var(--soft);white-space:nowrap}
+.chip.ac{background:var(--accent-soft);color:var(--accent)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.frow>b{font-size:12.5px;color:var(--muted);min-width:44px}
+.frow a{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--soft)}
+.frow a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.t{display:block;font-size:12.5px;color:var(--muted)}
+.dlg{display:grid;gap:6px;border-left:2px solid var(--line);padding-left:12px}
+.turn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:14px;scroll-margin-top:80px}
+.turn .eid{font:12px var(--mono);color:var(--muted);padding-top:4px}.turn>div{min-width:0;overflow-wrap:anywhere}
+.turn .who{font-size:12px;font-weight:600;color:var(--soft);margin-right:6px}
+.turn.customer>div{background:var(--cust);border-radius:8px;padding:6px 10px}
+.turn.agent>div{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.turn.tool>div,.turn.system>div{font-family:var(--mono);font-size:12.5px;color:var(--soft);padding:2px 0}
+.turn.hit>div{background:var(--hl);border-color:transparent;border-radius:8px}
+.turn.first>div{box-shadow:inset 0 0 0 2px var(--first);border-radius:8px}
+.attr{border-left:4px solid var(--accent)}.big{font-size:19px;font-weight:700}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 10px;font-size:14px}.kv>b{color:var(--muted);font-weight:600}
+details>summary{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){.bar{grid-template-columns:96px minmax(0,1fr) 80px}h1{font-size:22px}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><b id="brand"></b><nav><a href="#summary" id="nav-summary">汇总</a><a href="#list-all" id="nav-list">全部证据</a></nav><span class="muted" id="crumb"></span></div></div>
+<div class="wrap" id="app"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const S = DATA.summary, RUNS = DATA.runs.map((r, i) => ({...r, i})), FAILED = RUNS.filter(r => r.status === 'fail');
+const CLS = Object.fromEntries(DATA.taxonomy.map(c => [c.code, c]));
+const SUB = Object.fromEntries(DATA.taxonomy.flatMap(c => c.subclasses.map(s => [s.code, s])));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = (k, n) => n ? (k / n * 100).toFixed(1) + '%' : '—';
+const subName = c => `${c} ${SUB[c] ? SUB[c].name : c}`;
+const vName = v => DATA.labels.variants[v] || v || '—';
+const n = S.failed;
+document.title = DATA.title; document.getElementById('brand').textContent = DATA.title;
+
+function filterOf(key){
+  if (key === 'all') return {f: () => true, label: '全部未达标对话'};
+  let m = key.startsWith('v-') && S.variants[key.slice(2)] ? [key, key.slice(2)] : key.match(/^v-(.+)-([A-Z])$/);
+  if (m && S.variants[m[1]]) return {f: r => r.variant === m[1] && (!m[2] || r.label.class === m[2]), label: vName(m[1]) + (m[2] ? ' · ' + CLS[m[2]].name : ''), v: m[1]};
+  if (CLS[key]) return {f: r => r.label.class === key, label: CLS[key].name, c: key};
+  if (SUB[key]) return {f: r => r.label.sub === key, label: subName(key), c: key[0], s: key};
+  return null;
+}
+let lastList = 'all';
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1)), app = document.getElementById('app');
+  ['summary','list'].forEach(x => document.getElementById('nav-' + x).removeAttribute('aria-current'));
+  const crumb = document.getElementById('crumb'); crumb.textContent = '';
+  if (/^r-\d+$/.test(h) && RUNS[+h.slice(2)]?.status === 'fail') { app.innerHTML = viewRun(RUNS[+h.slice(2)], crumb); scrollTo(0, 0); return; }
+  if (h.startsWith('list-') && filterOf(h.slice(5))) { lastList = h.slice(5); app.innerHTML = viewList(lastList, crumb); document.getElementById('nav-list').setAttribute('aria-current','page'); scrollTo(0, 0); return; }
+  app.innerHTML = viewSummary(); document.getElementById('nav-summary').setAttribute('aria-current','page');
+}
+addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-go]'); if (tr && !e.target.closest('a')) location.hash = tr.dataset.go;
+  const a = e.target.closest('a[data-e]'); if (a) { const t = document.getElementById('k-' + a.dataset.e) || document.getElementById('ev-' + a.dataset.e); if (t) t.scrollIntoView({block:'center'}); }
+});
+
+function viewSummary(){
+  const max = Math.max(1, ...S.classes.map(c => c.count));
+  const top = S.classes[0], miss = S.directions['遗漏'] || 0;
+  const subs = S.classes.filter(c => c.count).map(c =>
+    `<tr class="maj" data-go="list-${c.code}"><td>${esc(c.name)}</td><td>${esc(c.meaning)}</td><td class="n">${c.count}</td><td class="n">${pct(c.count,n)}</td></tr>` +
+    c.subclasses.map(s => `<tr data-go="list-${s.code}"><td><a href="#list-${s.code}">${esc(subName(s.code))}</a></td><td>${esc(s.meaning)}</td><td class="n">${s.count}</td><td class="n">${pct(s.count,n)}</td></tr>`).join('')).join('');
+  const order = S.classes.filter(c => c.count).map(c => c.code);
+  const mx = Object.entries(S.variants).map(([v, row]) => `<tr><td><a href="#list-v-${esc(v)}">${esc(vName(v))}</a></td><td class="n">${pct(row.passed,row.runs)}</td><td class="n">${row.failed}</td>${order.map(c => { const k = row.classes[c] || 0, a = Math.min(70, k * 3.2);
+      return k ? `<td class="c" style="background:color-mix(in srgb,var(--accent) ${a}%,transparent)${a>45?';color:var(--surface)':''}"><a href="#list-v-${esc(v)}-${c}">${k}</a></td>` : '<td class="c"><span>0</span></td>'; }).join('')}</tr>`).join('');
+  const featured = (DATA.conclusions.featured || []).map(id => RUNS.find(r => r.run_id === id)).filter(r => r && r.status === 'fail');
+  const shared = S.roles_shared_with_agent;
+  return `
+  <header><div class="eyebrow">失败归因 · 分类 ${esc(DATA.taxonomy_version)}${S.evaluator_versions.length ? ' · 评测配置 ' + esc(S.evaluator_versions.join('、')) : ''}</div><h1>${esc(DATA.title)}</h1>
+    <p class="lede">共 ${S.runs} 次运行，${S.passed} 次达标，${n} 次未达标${S.unjudged ? `，另有 ${S.unjudged} 次没有判分结果（运行出错或判分未完成），计为未达标、无法归因` : ''}。未达标指对话跑完、但结果不对或违反红线。每次未达标对话都找出了主要原因，页面上的数字都可以点开，查看对应对话的证据链。</p></header>
+  <section><h2>主要结论</h2>
+    <div class="kpis">
+      <a class="kpi" href="#list-all"><b>${n}</b><span>未达标对话，查看全部证据 →</span></a>
+      ${top ? `<a class="kpi" href="#list-${top.code}"><b>${pct(top.count,n)}</b><span>${esc(top.name)}，最大的一类 →</span></a>` : ''}
+      <div class="kpi"><b>${pct(miss,n)}</b><span>属于“该做没做”</span></div>
+    </div>
+    <ol class="findings">${(DATA.conclusions.findings || []).map(f => `<li><p>${esc(f)}</p></li>`).join('')}</ol>
+    ${shared.length ? `<p class="small"><span class="chip warn">提醒</span> ${esc(shared.join('、'))} 与被测模型相同，结论可能存在自我偏好。</p>` : ''}
+  </section>
+  ${rateSection()}
+  <section><h2>归因分布</h2>
+    <div class="panel"><h3>按大类（点击查看对应对话）</h3><div class="bars">${S.classes.filter(c => c.count).map(c => `<a class="bar" href="#list-${c.code}"><span>${esc(c.name)}</span><span class="track"><span class="fill" style="width:${(c.count/max*100).toFixed(1)}%"></span></span><span class="val">${c.count} · ${pct(c.count,n)}</span></a>`).join('')}</div></div>
+    <div class="panel scroll"><h3>按子类</h3><table><thead><tr><th>大类 / 子类</th><th>含义</th><th class="n">次数</th><th class="n">占比</th></tr></thead><tbody>${subs}</tbody></table></div>
+  </section>
+  ${Object.keys(S.variants).length > 1 ? `<section><h2>按题目变体看</h2><div class="panel scroll"><table class="mx"><thead><tr><th>变体</th><th class="n">达标率</th><th class="n">未达标</th>${order.map(c => `<th style="text-align:center">${esc(CLS[c].name)}</th>`).join('')}</tr></thead><tbody>${mx}</tbody></table></div></section>` : ''}
+  ${featured.length ? `<section><h2>典型案例</h2><div class="cols">${featured.map(r => `<article class="panel" style="display:grid;gap:8px"><div class="meta"><span class="chip ac">${esc(CLS[r.label.class].name)}</span><span class="chip">${esc(subName(r.label.sub))}</span></div><p style="margin:0">${esc(r.label.explanation)}</p><div class="meta small"><span class="chip">${esc(vName(r.variant))}</span><span class="chip">应有：${esc(r.expected)}</span><span class="chip bad">实际：${esc(r.actual || '无结果记录')}</span></div><a class="small" href="#r-${r.i}">查看证据链 →</a></article>`).join('')}</div></section>` : ''}
+  <section><h2>分类说明</h2><div class="panel scroll"><table><thead><tr><th>大类</th><th>含义</th><th>对应能力</th></tr></thead><tbody>${DATA.taxonomy.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.meaning)}</td><td>${esc(c.capability)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+
+function rateSection(){
+  const rows = Object.entries(S.models || {});
+  if (!rows.length) return '';
+  const sum = k => rows.reduce((t, [, x]) => t + x[k], 0);
+  const line = (name, x, strong) => `<tr><td>${strong ? '<b>' + esc(name) + '</b>' : esc(name)}</td><td class="n">${x.runs}</td><td class="n">${x.unjudged}</td><td class="n">${pct(x.previous_passed, x.runs)}</td><td class="n"><b>${pct(x.passed, x.runs)}</b></td><td class="n">${pct(x.passed, x.runs - x.unjudged)}</td></tr>`;
+  const total = {runs: sum('runs'), unjudged: sum('unjudged'), passed: sum('passed'), previous_passed: sum('previous_passed')};
+  return `<section><h2>新判分下的达标率</h2><div class="panel scroll"><table><thead><tr><th>被测模型</th><th class="n">运行</th><th class="n">没有判分</th><th class="n">原判分通过率</th><th class="n">新判分达标率</th><th class="n">只算有判分的运行</th></tr></thead><tbody>${rows.map(([m, x]) => line(m, x)).join('')}${rows.length > 1 ? line('合计', total, true) : ''}</tbody></table>
+    <p class="small muted" style="margin:10px 0 0">新判分：对话结果由程序按系统最终记录判定，再检查红线；没有判分结果的运行计为未达标。原判分为评测报告里的原始通过结果。</p></div></section>`;
+}
+
+function viewList(key, crumb){
+  const F = filterOf(key), rows = FAILED.filter(F.f);
+  crumb.textContent = `${F.label} · ${rows.length} 条`;
+  const chip = (k, text, on) => `<a href="#list-${esc(k)}" aria-current="${on}">${esc(text)}</a>`;
+  const cnt = f => FAILED.filter(f).length;
+  const classRow = [chip('all', '全部', key === 'all')].concat(S.classes.filter(c => c.count).map(c => chip(c.code, `${c.name} ${c.count}`, F.c === c.code && !F.s))).join('');
+  const subRow = F.c ? S.classes.find(c => c.code === F.c).subclasses.map(s => chip(s.code, `${subName(s.code)} ${s.count}`, F.s === s.code)).join('') : '';
+  const vRow = Object.entries(S.variants).filter(([, r]) => r.failed).map(([v, r]) => chip('v-' + v, `${vName(v)} ${r.failed}`, F.v === v)).join('');
+  return `<section><div><div class="eyebrow">证据列表</div><h1>${esc(F.label)}</h1><p class="lede">${rows.length} 次未达标对话，点任一行查看证据链。</p></div>
+    <div class="panel" style="display:grid;gap:8px"><div class="frow"><b>大类</b>${classRow}</div>${subRow ? `<div class="frow"><b>子类</b>${subRow}</div>` : ''}${vRow ? `<div class="frow"><b>变体</b>${vRow}</div>` : ''}</div>
+    <div class="panel scroll"><table><thead><tr><th>对话</th><th>变体</th><th>应有 → 实际</th><th>主因</th></tr></thead><tbody>
+    ${rows.map(r => `<tr data-go="r-${r.i}"><td><a class="mono" href="#r-${r.i}">${esc(r.case_id)}</a><span class="t">${esc(r.title)}</span></td><td>${esc(vName(r.variant))}</td><td>${esc(r.expected)} → ${esc(r.actual || '无结果记录')}</td><td>${esc(subName(r.label.sub))}<span class="t">${esc(CLS[r.label.class].name)}</span></td></tr>`).join('')}
+    </tbody></table></div></section>`;
+}
+
+function plainPath(p){
+  const s = String(p).split('/'), t = DATA.labels.tables[s[0]] || s[0];
+  return s.length === 1 ? `${t}新增条数` : `${t} · ${DATA.labels.fields[s[s.length-1]] || s[s.length-1]}`;
+}
+const fmt = v => v == null ? '空' : typeof v === 'string' ? v : JSON.stringify(v);
+function turn(e, hits, first, prefix, cut){
+  const text = cut && e.text.length > cut ? e.text.slice(0, cut) + '…' : e.text;
+  const who = {agent:'AI 客服', customer:'客户'}[e.who];
+  const body = who ? `<span class="who">${who}</span>${esc(text)}` : `[${esc(e.tool || '系统')}] ${esc(text)}${e.status ? ' → ' + esc(e.status) : ''}`;
+  return `<div class="turn ${e.who} ${hits.has(e.id) ? 'hit' : ''} ${e.id === first ? 'first' : ''}" id="${prefix}${esc(e.id)}"><span class="eid">${esc(e.id)}</span><div>${body}</div></div>`;
+}
+function viewRun(r, crumb){
+  const F = filterOf(lastList) || filterOf('all'), list = FAILED.filter(F.f), at = list.indexOf(r);
+  crumb.textContent = r.case_id;
+  const l = r.label, hits = new Set(l.evidence), byId = Object.fromEntries(r.events.map(e => [e.id, e]));
+  const fails = r.rubric.filter(x => x.status === 'fail');
+  return `<section>
+    <div class="meta small"><a href="#list-${esc(lastList)}">← 返回：${esc(F.label)}</a>${at >= 0 ? `<span class="muted">第 ${at+1} / ${list.length} 条</span>` : ''}${at > 0 ? `<a href="#r-${list[at-1].i}">上一条</a>` : ''}${at >= 0 && at < list.length-1 ? `<a href="#r-${list[at+1].i}">下一条</a>` : ''}<a href="#summary">回到汇总</a></div>
+    <div><div class="eyebrow mono">${esc(r.case_id)}</div><h1>${esc(r.title)}</h1>
+      <div class="meta"><span class="chip ac">${esc(vName(r.variant))}</span><span class="chip">应有：${esc(r.expected)}</span><span class="chip bad">实际：${esc(r.actual || '无结果记录或结果冲突')}</span>${r.gates.map(g => `<span class="chip bad">${esc(g)}</span>`).join('')}</div></div>
+    <div class="panel attr"><h3>归因结论</h3>
+      <div class="meta" style="margin-bottom:6px"><span class="big">${esc(subName(l.sub))}</span><a class="chip ac" href="#list-${l.class}">${esc(CLS[l.class].name)}</a><span class="chip">${esc(l.direction)}</span><span class="chip">置信度 ${esc(l.confidence)}</span>${l.secondary.length ? `<span class="chip">次因 ${l.secondary.map(esc).join('、')}</span>` : ''}</div>
+      <p style="font-size:15px">${esc(l.explanation)}</p>
+      <div class="small">第一个出错：<a data-e="${esc(l.first_event)}">${esc(l.first_event)}</a>　证据：${l.evidence.map(e => `<a data-e="${esc(e)}">${esc(e)}</a>`).join(' ')}</div></div>
+    <div class="panel"><h3>关键对话</h3><p class="small muted" style="margin:0 0 8px">只列归因引用的几轮及前一句客户的话。黄色为证据，橙框为第一个出错的地方。</p>
+      <div class="dlg">${r.key_events.map(id => turn(byId[id], hits, l.first_event, 'k-', 150)).join('')}</div></div>
+    <div class="panel"><h3>系统里记成了什么</h3><div class="kv"><b>应有结果</b><span>${esc(r.expected)}</span><b>实际结果</b><span>${esc(r.actual || '无结果记录或结果冲突')}</span></div>
+      ${r.differences.length ? `<ul class="small" style="margin:8px 0 0">${r.differences.slice(0,3).map(d => `<li>${esc(plainPath(d.path))}：预期 ${esc(fmt(d.expected))}，实际 ${esc(fmt(d.actual))}</li>`).join('')}${r.differences.length > 3 ? `<li class="muted">另有 ${r.differences.length-3} 处差异，见原始材料</li>` : ''}</ul>` : ''}</div>
+    <details class="panel"><summary><b>原始材料</b> <span class="small muted">完整对话 ${r.events.length} 条 · 评分要点 ${r.rubric.length} 项 · 题目设定（核查时再看）</span></summary>
+      <h3 style="margin-top:12px">完整对话与操作</h3><div class="dlg">${r.events.map(e => turn(e, hits, l.first_event, 'ev-', 0)).join('')}</div>
+      <h3 style="margin-top:14px">未通过的评分要点</h3>${fails.map(x => `<p class="small"><span class="chip bad">${esc(x.id)}</span> ${esc(x.requirement)}<br><span class="muted">判分理由：${esc(x.reason)}</span></p>`).join('') || '<p class="small muted">无</p>'}
+      <h3 style="margin-top:14px">题目设定</h3><div class="kv"><b>考查目标</b><span>${esc(r.case.goal)}</span><b>客户开场</b><span>${esc(r.case.opening)}</span></div>
+      <ul class="small">${r.case.customer_facts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3 style="margin-top:14px">全部记录差异</h3><ul class="small">${r.differences.map(d => `<li><span class="mono">${esc(d.path)}</span>：${esc(d.error)}，预期 ${esc(fmt(d.expected))}，实际 ${esc(fmt(d.actual))}</li>`).join('') || '<li>无</li>'}</ul>
+    </details></section>`;
+}
+route();
+</script>
+</body>
+</html>

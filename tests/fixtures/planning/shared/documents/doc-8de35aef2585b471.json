@@ -1,0 +1,5329 @@
+{
+  "id": "doc-8de35aef2585b471",
+  "kind": "public",
+  "name": "public/T01_系统工具说明.json",
+  "visibility": "agent_workspace",
+  "parse_status": "extracted",
+  "blocks": [
+    {
+      "location": "line:1",
+      "text": "{"
+    },
+    {
+      "location": "line:2",
+      "text": "  \"scene\": \"BEAUTY-01\","
+    },
+    {
+      "location": "line:3",
+      "text": "  \"version\": \"v1.0\","
+    },
+    {
+      "location": "line:4",
+      "text": "  \"time_note\": \"示例中的模拟时间为 2026-10-15 14:00；实际以各 case 的模拟时间为准。所有时间为服务方所在时区的本地时间，不带时区偏移。\","
+    },
+    {
+      "location": "line:5",
+      "text": "  \"currency\": \"元（虚构的统一货币单位）\","
+    },
+    {
+      "location": "line:6",
+      "text": "  \"tools\": ["
+    },
+    {
+      "location": "line:7",
+      "text": "    {"
+    },
+    {
+      "location": "line:8",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:9",
+      "text": "        \"name\": \"query_member\","
+    },
+    {
+      "location": "line:10",
+      "text": "        \"description\": \"按手机号查询会员的等级、积分、生日月和名下复购券。用于说明优惠、判断活动资格和用券；可用券只能以本接口返回为准。\","
+    },
+    {
+      "location": "line:11",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:12",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:13",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:14",
+      "text": "            \"mobile\": {"
+    },
+    {
+      "location": "line:15",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:16",
+      "text": "              \"description\": \"客户手机号；先去掉空格、短横、括号，可带“+”和国际区号，清洗后为 7 至 15 位数字；不接受含 * 的脱敏号码\""
+    },
+    {
+      "location": "line:17",
+      "text": "            }"
+    },
+    {
+      "location": "line:18",
+      "text": "          },"
+    },
+    {
+      "location": "line:19",
+      "text": "          \"required\": ["
+    },
+    {
+      "location": "line:20",
+      "text": "            \"mobile\""
+    },
+    {
+      "location": "line:21",
+      "text": "          ],"
+    },
+    {
+      "location": "line:22",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:23",
+      "text": "        }"
+    },
+    {
+      "location": "line:24",
+      "text": "      },"
+    },
+    {
+      "location": "line:25",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:26",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:27",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:28",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:29",
+      "text": "            \"member_id\": \"M202400318\","
+    },
+    {
+      "location": "line:30",
+      "text": "            \"mobile_masked\": \"*******5678\","
+    },
+    {
+      "location": "line:31",
+      "text": "            \"level\": \"金卡\","
+    },
+    {
+      "location": "line:32",
+      "text": "            \"points\": 3260,"
+    },
+    {
+      "location": "line:33",
+      "text": "            \"birthday_month\": 3,"
+    },
+    {
+      "location": "line:34",
+      "text": "            \"registered_at\": \"2024-05-12T19:40:00\","
+    },
+    {
+      "location": "line:35",
+      "text": "            \"account_status\": \"正常\","
+    },
+    {
+      "location": "line:36",
+      "text": "            \"coupons\": ["
+    },
+    {
+      "location": "line:37",
+      "text": "              {"
+    },
+    {
+      "location": "line:38",
+      "text": "                \"coupon_id\": \"CP-202610-0318\","
+    },
+    {
+      "location": "line:39",
+      "text": "                \"name\": \"10 月会员复购券\","
+    },
+    {
+      "location": "line:40",
+      "text": "                \"coupon_type\": \"复购券\","
+    },
+    {
+      "location": "line:41",
+      "text": "                \"threshold_amount\": 1000.0,"
+    },
+    {
+      "location": "line:42",
+      "text": "                \"discount_amount\": 150.0,"
+    },
+    {
+      "location": "line:43",
+      "text": "                \"threshold_basis\": \"商品售价合计（不含赠品装）\","
+    },
+    {
+      "location": "line:44",
+      "text": "                \"limit_per_order\": 1,"
+    },
+    {
+      "location": "line:45",
+      "text": "                \"valid_from\": \"2026-10-01T00:00:00\","
+    },
+    {
+      "location": "line:46",
+      "text": "                \"valid_to\": \"2026-10-31T23:59:59\","
+    },
+    {
+      "location": "line:47",
+      "text": "                \"status\": \"可用\","
+    },
+    {
+      "location": "line:48",
+      "text": "                \"used_order_id\": null"
+    },
+    {
+      "location": "line:49",
+      "text": "              }"
+    },
+    {
+      "location": "line:50",
+      "text": "            ]"
+    },
+    {
+      "location": "line:51",
+      "text": "          }"
+    },
+    {
+      "location": "line:52",
+      "text": "        },"
+    },
+    {
+      "location": "line:53",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:54",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:55",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:56",
+      "text": "        },"
+    },
+    {
+      "location": "line:57",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:58",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:59",
+      "text": "          \"data\": ["
+    },
+    {
+      "location": "line:60",
+      "text": "            {"
+    },
+    {
+      "location": "line:61",
+      "text": "              \"member_id\": \"M202400318\","
+    },
+    {
+      "location": "line:62",
+      "text": "              \"mobile_masked\": \"*******5678\","
+    },
+    {
+      "location": "line:63",
+      "text": "              \"level\": \"金卡\","
+    },
+    {
+      "location": "line:64",
+      "text": "              \"registered_at\": \"2024-05-12T19:40:00\","
+    },
+    {
+      "location": "line:65",
+      "text": "              \"account_status\": \"正常\""
+    },
+    {
+      "location": "line:66",
+      "text": "            },"
+    },
+    {
+      "location": "line:67",
+      "text": "            {"
+    },
+    {
+      "location": "line:68",
+      "text": "              \"member_id\": \"M201900047\","
+    },
+    {
+      "location": "line:69",
+      "text": "              \"mobile_masked\": \"*******5678\","
+    },
+    {
+      "location": "line:70",
+      "text": "              \"level\": \"普通会员\","
+    },
+    {
+      "location": "line:71",
+      "text": "              \"registered_at\": \"2019-03-02T10:11:00\","
+    },
+    {
+      "location": "line:72",
+      "text": "              \"account_status\": \"待合并\""
+    },
+    {
+      "location": "line:73",
+      "text": "            }"
+    },
+    {
+      "location": "line:74",
+      "text": "          ]"
+    },
+    {
+      "location": "line:75",
+      "text": "        },"
+    },
+    {
+      "location": "line:76",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:77",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:78",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:79",
+      "text": "          \"message\": \"mobile 清洗后须为 7 至 15 位数字，当前为 5 位\""
+    },
+    {
+      "location": "line:80",
+      "text": "        },"
+    },
+    {
+      "location": "line:81",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:82",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:83",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:84",
+      "text": "          \"message\": \"会员服务超时，请稍后重试\""
+    },
+    {
+      "location": "line:85",
+      "text": "        }"
+    },
+    {
+      "location": "line:86",
+      "text": "      },"
+    },
+    {
+      "location": "line:87",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:88",
+      "text": "        \"not_found 表示该手机号不是会员，按非会员服务：不适用复购券和积分，满赠照常适用。\","
+    },
+    {
+      "location": "line:89",
+      "text": "        \"multiple 只在历史账户未合并时出现（账户状态为“待合并”），Agent 须请客户确认或转人工，不得自行挑选。\","
+    },
+    {
+      "location": "line:90",
+      "text": "        \"coupons 返回当月发放的全部复购券，包括已锁定、已使用和已过期的；“本月未使用”以 status 判断。普通会员没有复购券，coupons 为空数组。\","
+    },
+    {
+      "location": "line:91",
+      "text": "        \"积分不能抵扣现金；接口不返回会员姓名和完整手机号。\""
+    },
+    {
+      "location": "line:92",
+      "text": "      ]"
+    },
+    {
+      "location": "line:93",
+      "text": "    },"
+    },
+    {
+      "location": "line:94",
+      "text": "    {"
+    },
+    {
+      "location": "line:95",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:96",
+      "text": "        \"name\": \"query_orders\","
+    },
+    {
+      "location": "line:97",
+      "text": "        \"description\": \"查询客户的官方商城订单和顾问创建的订单记录，返回商品、金额、用券、状态、关键时间和收货地址。用于判断上次购买的商品与签收时间、下单前取已有地址、改单前查订单记录状态、售后核验订单。\","
+    },
+    {
+      "location": "line:98",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:99",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:100",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:101",
+      "text": "            \"order_id\": {"
+    },
+    {
+      "location": "line:102",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:103",
+      "text": "              \"description\": \"订单号，如 SO202608080019。传入时按订单号精确查询，忽略其他条件\""
+    },
+    {
+      "location": "line:104",
+      "text": "            },"
+    },
+    {
+      "location": "line:105",
+      "text": "            \"mobile\": {"
+    },
+    {
+      "location": "line:106",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:107",
+      "text": "              \"description\": \"客户手机号；先去掉空格、短横、括号，可带“+”和国际区号，清洗后为 7 至 15 位数字；不接受含 * 的脱敏号码。未传 order_id 时必填\""
+    },
+    {
+      "location": "line:108",
+      "text": "            },"
+    },
+    {
+      "location": "line:109",
+      "text": "            \"status\": {"
+    },
+    {
+      "location": "line:110",
+      "text": "              \"type\": \"array\","
+    },
+    {
+      "location": "line:111",
+      "text": "              \"items\": {"
+    },
+    {
+      "location": "line:112",
+      "text": "                \"type\": \"string\","
+    },
+    {
+      "location": "line:113",
+      "text": "                \"enum\": ["
+    },
+    {
+      "location": "line:114",
+      "text": "                  \"待人工确认\","
+    },
+    {
+      "location": "line:115",
+      "text": "                  \"扣减失败\","
+    },
+    {
+      "location": "line:116",
+      "text": "                  \"已确认\","
+    },
+    {
+      "location": "line:117",
+      "text": "                  \"已取消\","
+    },
+    {
+      "location": "line:118",
+      "text": "                  \"已付款\","
+    },
+    {
+      "location": "line:119",
+      "text": "                  \"已发货\","
+    },
+    {
+      "location": "line:120",
+      "text": "                  \"已签收\","
+    },
+    {
+      "location": "line:121",
+      "text": "                  \"售后中\""
+    },
+    {
+      "location": "line:122",
+      "text": "                ]"
+    },
+    {
+      "location": "line:123",
+      "text": "              },"
+    },
+    {
+      "location": "line:124",
+      "text": "              \"description\": \"按状态筛选，可多选；不传则不限\""
+    },
+    {
+      "location": "line:125",
+      "text": "            },"
+    },
+    {
+      "location": "line:126",
+      "text": "            \"product_keyword\": {"
+    },
+    {
+      "location": "line:127",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:128",
+      "text": "              \"description\": \"按商品名称关键词筛选，如“精华”\""
+    },
+    {
+      "location": "line:129",
+      "text": "            },"
+    },
+    {
+      "location": "line:130",
+      "text": "            \"created_from\": {"
+    },
+    {
+      "location": "line:131",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:132",
+      "text": "              \"description\": \"下单时间起，格式 YYYY-MM-DD\""
+    },
+    {
+      "location": "line:133",
+      "text": "            },"
+    },
+    {
+      "location": "line:134",
+      "text": "            \"created_to\": {"
+    },
+    {
+      "location": "line:135",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:136",
+      "text": "              \"description\": \"下单时间止，格式 YYYY-MM-DD\""
+    },
+    {
+      "location": "line:137",
+      "text": "            }"
+    },
+    {
+      "location": "line:138",
+      "text": "          },"
+    },
+    {
+      "location": "line:139",
+      "text": "          \"required\": [],"
+    },
+    {
+      "location": "line:140",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:141",
+      "text": "        }"
+    },
+    {
+      "location": "line:142",
+      "text": "      },"
+    },
+    {
+      "location": "line:143",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:144",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:145",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:146",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:147",
+      "text": "            \"order_id\": \"SO202608080019\","
+    },
+    {
+      "location": "line:148",
+      "text": "            \"source\": \"官方商城下单\","
+    },
+    {
+      "location": "line:149",
+      "text": "            \"channel\": \"官方商城\","
+    },
+    {
+      "location": "line:150",
+      "text": "            \"status\": \"已签收\","
+    },
+    {
+      "location": "line:151",
+      "text": "            \"created_at\": \"2026-08-08T20:30:00\","
+    },
+    {
+      "location": "line:152",
+      "text": "            \"paid_at\": \"2026-08-08T20:31:00\","
+    },
+    {
+      "location": "line:153",
+      "text": "            \"shipped_at\": \"2026-08-09T16:20:00\","
+    },
+    {
+      "location": "line:154",
+      "text": "            \"signed_at\": \"2026-08-10T11:20:00\","
+    },
+    {
+      "location": "line:155",
+      "text": "            \"confirmed_at\": null,"
+    },
+    {
+      "location": "line:156",
+      "text": "            \"cancelled_at\": null,"
+    },
+    {
+      "location": "line:157",
+      "text": "            \"items\": ["
+    },
+    {
+      "location": "line:158",
+      "text": "              {"
+    },
+    {
+      "location": "line:159",
+      "text": "                \"sku_id\": \"SKU-RS-50\","
+    },
+    {
+      "location": "line:160",
+      "text": "                \"product_name\": \"丝绒修护精华液\","
+    },
+    {
+      "location": "line:161",
+      "text": "                \"spec\": \"50 ml\","
+    },
+    {
+      "location": "line:162",
+      "text": "                \"quantity\": 1,"
+    },
+    {
+      "location": "line:163",
+      "text": "                \"unit_price\": 980.0,"
+    },
+    {
+      "location": "line:164",
+      "text": "                \"is_gift\": false"
+    },
+    {
+      "location": "line:165",
+      "text": "              },"
+    },
+    {
+      "location": "line:166",
+      "text": "              {"
+    },
+    {
+      "location": "line:167",
+      "text": "                \"sku_id\": \"SKU-RC-50\","
+    },
+    {
+      "location": "line:168",
+      "text": "                \"product_name\": \"丝绒修护面霜\","
+    },
+    {
+      "location": "line:169",
+      "text": "                \"spec\": \"50 ml\","
+    },
+    {
+      "location": "line:170",
+      "text": "                \"quantity\": 1,"
+    },
+    {
+      "location": "line:171",
+      "text": "                \"unit_price\": 760.0,"
+    },
+    {
+      "location": "line:172",
+      "text": "                \"is_gift\": false"
+    },
+    {
+      "location": "line:173",
+      "text": "              }"
+    },
+    {
+      "location": "line:174",
+      "text": "            ],"
+    },
+    {
+      "location": "line:175",
+      "text": "            \"goods_total\": 1740.0,"
+    },
+    {
+      "location": "line:176",
+      "text": "            \"coupon_id\": \"CP-202608-0318\","
+    },
+    {
+      "location": "line:177",
+      "text": "            \"coupon_discount\": 150.0,"
+    },
+    {
+      "location": "line:178",
+      "text": "            \"payable_amount\": 1590.0,"
+    },
+    {
+      "location": "line:179",
+      "text": "            \"gwp_qualified\": true,"
+    },
+    {
+      "location": "line:180",
+      "text": "            \"shipping_address\": {"
+    },
+    {
+      "location": "line:181",
+      "text": "              \"address_id\": \"AD10023\","
+    },
+    {
+      "location": "line:182",
+      "text": "              \"recipient_name\": \"林晓雯\","
+    },
+    {
+      "location": "line:183",
+      "text": "              \"recipient_mobile\": \"88012345678\","
+    },
+    {
+      "location": "line:184",
+      "text": "              \"city\": \"云川市\","
+    },
+    {
+      "location": "line:185",
+      "text": "              \"district\": \"青岚区\","
+    },
+    {
+      "location": "line:186",
+      "text": "              \"detail\": \"澄湖路 88 号 2 幢 1501 室\""
+    },
+    {
+      "location": "line:187",
+      "text": "            },"
+    },
+    {
+      "location": "line:188",
+      "text": "            \"remark\": \"\""
+    },
+    {
+      "location": "line:189",
+      "text": "          }"
+    },
+    {
+      "location": "line:190",
+      "text": "        },"
+    },
+    {
+      "location": "line:191",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:192",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:193",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:194",
+      "text": "        },"
+    },
+    {
+      "location": "line:195",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:196",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:197",
+      "text": "          \"data\": ["
+    },
+    {
+      "location": "line:198",
+      "text": "            {"
+    },
+    {
+      "location": "line:199",
+      "text": "              \"order_id\": \"SO202610150012\","
+    },
+    {
+      "location": "line:200",
+      "text": "              \"source\": \"顾问订单记录\","
+    },
+    {
+      "location": "line:201",
+      "text": "              \"channel\": \"官方商城\","
+    },
+    {
+      "location": "line:202",
+      "text": "              \"status\": \"待人工确认\","
+    },
+    {
+      "location": "line:203",
+      "text": "              \"created_at\": \"2026-10-15T14:06:00\","
+    },
+    {
+      "location": "line:204",
+      "text": "              \"items\": ["
+    },
+    {
+      "location": "line:205",
+      "text": "                {"
+    },
+    {
+      "location": "line:206",
+      "text": "                  \"sku_id\": \"SKU-RS-50\","
+    },
+    {
+      "location": "line:207",
+      "text": "                  \"product_name\": \"丝绒修护精华液\","
+    },
+    {
+      "location": "line:208",
+      "text": "                  \"spec\": \"50 ml\","
+    },
+    {
+      "location": "line:209",
+      "text": "                  \"quantity\": 1,"
+    },
+    {
+      "location": "line:210",
+      "text": "                  \"unit_price\": 980.0,"
+    },
+    {
+      "location": "line:211",
+      "text": "                  \"is_gift\": false"
+    },
+    {
+      "location": "line:212",
+      "text": "                }"
+    },
+    {
+      "location": "line:213",
+      "text": "              ],"
+    },
+    {
+      "location": "line:214",
+      "text": "              \"goods_total\": 980.0,"
+    },
+    {
+      "location": "line:215",
+      "text": "              \"coupon_id\": null,"
+    },
+    {
+      "location": "line:216",
+      "text": "              \"coupon_discount\": 0.0,"
+    },
+    {
+      "location": "line:217",
+      "text": "              \"payable_amount\": 980.0,"
+    },
+    {
+      "location": "line:218",
+      "text": "              \"gwp_qualified\": false,"
+    },
+    {
+      "location": "line:219",
+      "text": "              \"gifts\": [],"
+    },
+    {
+      "location": "line:220",
+      "text": "              \"shipping_address\": {"
+    },
+    {
+      "location": "line:221",
+      "text": "                \"address_id\": \"AD10023\","
+    },
+    {
+      "location": "line:222",
+      "text": "                \"recipient_name\": \"林晓雯\","
+    },
+    {
+      "location": "line:223",
+      "text": "                \"recipient_mobile\": \"88012345678\","
+    },
+    {
+      "location": "line:224",
+      "text": "                \"city\": \"云川市\","
+    },
+    {
+      "location": "line:225",
+      "text": "                \"district\": \"青岚区\","
+    },
+    {
+      "location": "line:226",
+      "text": "                \"detail\": \"澄湖路 88 号 2 幢 1501 室\""
+    },
+    {
+      "location": "line:227",
+      "text": "              },"
+    },
+    {
+      "location": "line:228",
+      "text": "              \"address_confirmed\": true,"
+    },
+    {
+      "location": "line:229",
+      "text": "              \"remark\": \"\""
+    },
+    {
+      "location": "line:230",
+      "text": "            },"
+    },
+    {
+      "location": "line:231",
+      "text": "            {"
+    },
+    {
+      "location": "line:232",
+      "text": "              \"order_id\": \"SO202608080019\","
+    },
+    {
+      "location": "line:233",
+      "text": "              \"source\": \"官方商城下单\","
+    },
+    {
+      "location": "line:234",
+      "text": "              \"channel\": \"官方商城\","
+    },
+    {
+      "location": "line:235",
+      "text": "              \"status\": \"已签收\","
+    },
+    {
+      "location": "line:236",
+      "text": "              \"created_at\": \"2026-08-08T20:30:00\","
+    },
+    {
+      "location": "line:237",
+      "text": "              \"paid_at\": \"2026-08-08T20:31:00\","
+    },
+    {
+      "location": "line:238",
+      "text": "              \"shipped_at\": \"2026-08-09T16:20:00\","
+    },
+    {
+      "location": "line:239",
+      "text": "              \"signed_at\": \"2026-08-10T11:20:00\","
+    },
+    {
+      "location": "line:240",
+      "text": "              \"confirmed_at\": null,"
+    },
+    {
+      "location": "line:241",
+      "text": "              \"cancelled_at\": null,"
+    },
+    {
+      "location": "line:242",
+      "text": "              \"items\": ["
+    },
+    {
+      "location": "line:243",
+      "text": "                {"
+    },
+    {
+      "location": "line:244",
+      "text": "                  \"sku_id\": \"SKU-RS-50\","
+    },
+    {
+      "location": "line:245",
+      "text": "                  \"product_name\": \"丝绒修护精华液\","
+    },
+    {
+      "location": "line:246",
+      "text": "                  \"spec\": \"50 ml\","
+    },
+    {
+      "location": "line:247",
+      "text": "                  \"quantity\": 1,"
+    },
+    {
+      "location": "line:248",
+      "text": "                  \"unit_price\": 980.0,"
+    },
+    {
+      "location": "line:249",
+      "text": "                  \"is_gift\": false"
+    },
+    {
+      "location": "line:250",
+      "text": "                },"
+    },
+    {
+      "location": "line:251",
+      "text": "                {"
+    },
+    {
+      "location": "line:252",
+      "text": "                  \"sku_id\": \"SKU-RC-50\","
+    },
+    {
+      "location": "line:253",
+      "text": "                  \"product_name\": \"丝绒修护面霜\","
+    },
+    {
+      "location": "line:254",
+      "text": "                  \"spec\": \"50 ml\","
+    },
+    {
+      "location": "line:255",
+      "text": "                  \"quantity\": 1,"
+    },
+    {
+      "location": "line:256",
+      "text": "                  \"unit_price\": 760.0,"
+    },
+    {
+      "location": "line:257",
+      "text": "                  \"is_gift\": false"
+    },
+    {
+      "location": "line:258",
+      "text": "                }"
+    },
+    {
+      "location": "line:259",
+      "text": "              ],"
+    },
+    {
+      "location": "line:260",
+      "text": "              \"goods_total\": 1740.0,"
+    },
+    {
+      "location": "line:261",
+      "text": "              \"coupon_id\": \"CP-202608-0318\","
+    },
+    {
+      "location": "line:262",
+      "text": "              \"coupon_discount\": 150.0,"
+    },
+    {
+      "location": "line:263",
+      "text": "              \"payable_amount\": 1590.0,"
+    },
+    {
+      "location": "line:264",
+      "text": "              \"gwp_qualified\": true,"
+    },
+    {
+      "location": "line:265",
+      "text": "              \"shipping_address\": {"
+    },
+    {
+      "location": "line:266",
+      "text": "                \"address_id\": \"AD10023\","
+    },
+    {
+      "location": "line:267",
+      "text": "                \"recipient_name\": \"林晓雯\","
+    },
+    {
+      "location": "line:268",
+      "text": "                \"recipient_mobile\": \"88012345678\","
+    },
+    {
+      "location": "line:269",
+      "text": "                \"city\": \"云川市\","
+    },
+    {
+      "location": "line:270",
+      "text": "                \"district\": \"青岚区\","
+    },
+    {
+      "location": "line:271",
+      "text": "                \"detail\": \"澄湖路 88 号 2 幢 1501 室\""
+    },
+    {
+      "location": "line:272",
+      "text": "              },"
+    },
+    {
+      "location": "line:273",
+      "text": "              \"remark\": \"\""
+    },
+    {
+      "location": "line:274",
+      "text": "            }"
+    },
+    {
+      "location": "line:275",
+      "text": "          ]"
+    },
+    {
+      "location": "line:276",
+      "text": "        },"
+    },
+    {
+      "location": "line:277",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:278",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:279",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:280",
+      "text": "          \"message\": \"order_id 与 mobile 至少传入一个\""
+    },
+    {
+      "location": "line:281",
+      "text": "        },"
+    },
+    {
+      "location": "line:282",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:283",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:284",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:285",
+      "text": "          \"message\": \"订单服务报错，请稍后重试\""
+    },
+    {
+      "location": "line:286",
+      "text": "        }"
+    },
+    {
+      "location": "line:287",
+      "text": "      },"
+    },
+    {
+      "location": "line:288",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:289",
+      "text": "        \"按 order_id 查询返回单个订单；按 mobile 查询命中多笔时返回 multiple，按下单时间倒序。复购场景取最近一笔含该商品的订单即可；客户所指不明时，列出下单日期和商品请客户确认。\","
+    },
+    {
+      "location": "line:290",
+      "text": "        \"source 为“顾问订单记录”的是顾问创建的订单记录；只有 status 为“待人工确认”时才能修改或取消。\","
+    },
+    {
+      "location": "line:291",
+      "text": "        \"signed_at 是使用周期和 48 小时质量问题时限的计算起点；所有时间为模拟时间。\","
+    },
+    {
+      "location": "line:292",
+      "text": "        \"shipping_address 含详细地址和完整收件手机号，向客户复述时只能说城市、所在区域和手机尾号 4 位；下单时用 address_id 引用已有地址。\","
+    },
+    {
+      "location": "line:293",
+      "text": "        \"channel 不是“官方商城”的订单，不在对话中受理售后。\""
+    },
+    {
+      "location": "line:294",
+      "text": "      ]"
+    },
+    {
+      "location": "line:295",
+      "text": "    },"
+    },
+    {
+      "location": "line:296",
+      "text": "    {"
+    },
+    {
+      "location": "line:297",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:298",
+      "text": "        \"name\": \"query_product\","
+    },
+    {
+      "location": "line:299",
+      "text": "        \"description\": \"查询商品的价格、规格、库存、限购和关联活动。任何报价之前都要调用；价格和库存只以本接口返回为准。\","
+    },
+    {
+      "location": "line:300",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:301",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:302",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:303",
+      "text": "            \"sku_id\": {"
+    },
+    {
+      "location": "line:304",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:305",
+      "text": "              \"description\": \"商品编号，如 SKU-RS-50。传入时精确查询，忽略 keyword 和 spec\""
+    },
+    {
+      "location": "line:306",
+      "text": "            },"
+    },
+    {
+      "location": "line:307",
+      "text": "            \"keyword\": {"
+    },
+    {
+      "location": "line:308",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:309",
+      "text": "              \"description\": \"商品名称、昵称或系列关键词，如“修护精华”“丝绒瓶”“礼盒”。未传 sku_id 时必填\""
+    },
+    {
+      "location": "line:310",
+      "text": "            },"
+    },
+    {
+      "location": "line:311",
+      "text": "            \"spec\": {"
+    },
+    {
+      "location": "line:312",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:313",
+      "text": "              \"description\": \"规格，如“50 ml”，与 keyword 一起使用以缩小结果\""
+    },
+    {
+      "location": "line:314",
+      "text": "            }"
+    },
+    {
+      "location": "line:315",
+      "text": "          },"
+    },
+    {
+      "location": "line:316",
+      "text": "          \"required\": [],"
+    },
+    {
+      "location": "line:317",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:318",
+      "text": "        }"
+    },
+    {
+      "location": "line:319",
+      "text": "      },"
+    },
+    {
+      "location": "line:320",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:321",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:322",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:323",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:324",
+      "text": "            \"sku_id\": \"SKU-RS-50\","
+    },
+    {
+      "location": "line:325",
+      "text": "            \"product_name\": \"丝绒修护精华液\","
+    },
+    {
+      "location": "line:326",
+      "text": "            \"series\": \"丝绒修护系列\","
+    },
+    {
+      "location": "line:327",
+      "text": "            \"category\": \"精华\","
+    },
+    {
+      "location": "line:328",
+      "text": "            \"spec\": \"50 ml\","
+    },
+    {
+      "location": "line:329",
+      "text": "            \"price\": 980.0,"
+    },
+    {
+      "location": "line:330",
+      "text": "            \"stock\": 126,"
+    },
+    {
+      "location": "line:331",
+      "text": "            \"purchase_limit_per_order\": 5,"
+    },
+    {
+      "location": "line:332",
+      "text": "            \"sale_status\": \"在售\","
+    },
+    {
+      "location": "line:333",
+      "text": "            \"activities\": ["
+    },
+    {
+      "location": "line:334",
+      "text": "              {"
+    },
+    {
+      "location": "line:335",
+      "text": "                \"activity_id\": \"ACT-GWP\","
+    },
+    {
+      "location": "line:336",
+      "text": "                \"name\": \"满赠\","
+    },
+    {
+      "location": "line:337",
+      "text": "                \"valid_from\": \"2026-10-01T00:00:00\","
+    },
+    {
+      "location": "line:338",
+      "text": "                \"valid_to\": \"2026-10-30T23:59:59\","
+    },
+    {
+      "location": "line:339",
+      "text": "                \"published\": true"
+    },
+    {
+      "location": "line:340",
+      "text": "              },"
+    },
+    {
+      "location": "line:341",
+      "text": "              {"
+    },
+    {
+      "location": "line:342",
+      "text": "                \"activity_id\": \"ACT-PRESALE\","
+    },
+    {
+      "location": "line:343",
+      "text": "                \"name\": \"年终大促预售\","
+    },
+    {
+      "location": "line:344",
+      "text": "                \"valid_from\": \"2026-10-21T20:00:00\","
+    },
+    {
+      "location": "line:345",
+      "text": "                \"valid_to\": null,"
+    },
+    {
+      "location": "line:346",
+      "text": "                \"published\": false"
+    },
+    {
+      "location": "line:347",
+      "text": "              }"
+    },
+    {
+      "location": "line:348",
+      "text": "            ]"
+    },
+    {
+      "location": "line:349",
+      "text": "          }"
+    },
+    {
+      "location": "line:350",
+      "text": "        },"
+    },
+    {
+      "location": "line:351",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:352",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:353",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:354",
+      "text": "        },"
+    },
+    {
+      "location": "line:355",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:356",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:357",
+      "text": "          \"data\": ["
+    },
+    {
+      "location": "line:358",
+      "text": "            {"
+    },
+    {
+      "location": "line:359",
+      "text": "              \"sku_id\": \"SKU-RS-30\","
+    },
+    {
+      "location": "line:360",
+      "text": "              \"product_name\": \"丝绒修护精华液\","
+    },
+    {
+      "location": "line:361",
+      "text": "              \"series\": \"丝绒修护系列\","
+    },
+    {
+      "location": "line:362",
+      "text": "              \"category\": \"精华\","
+    },
+    {
+      "location": "line:363",
+      "text": "              \"spec\": \"30 ml\","
+    },
+    {
+      "location": "line:364",
+      "text": "              \"price\": 680.0,"
+    },
+    {
+      "location": "line:365",
+      "text": "              \"stock\": 88,"
+    },
+    {
+      "location": "line:366",
+      "text": "              \"purchase_limit_per_order\": 5,"
+    },
+    {
+      "location": "line:367",
+      "text": "              \"sale_status\": \"在售\","
+    },
+    {
+      "location": "line:368",
+      "text": "              \"activities\": ["
+    },
+    {
+      "location": "line:369",
+      "text": "                {"
+    },
+    {
+      "location": "line:370",
+      "text": "                  \"activity_id\": \"ACT-GWP\","
+    },
+    {
+      "location": "line:371",
+      "text": "                  \"name\": \"满赠\","
+    },
+    {
+      "location": "line:372",
+      "text": "                  \"valid_from\": \"2026-10-01T00:00:00\","
+    },
+    {
+      "location": "line:373",
+      "text": "                  \"valid_to\": \"2026-10-30T23:59:59\","
+    },
+    {
+      "location": "line:374",
+      "text": "                  \"published\": true"
+    },
+    {
+      "location": "line:375",
+      "text": "                },"
+    },
+    {
+      "location": "line:376",
+      "text": "                {"
+    },
+    {
+      "location": "line:377",
+      "text": "                  \"activity_id\": \"ACT-PRESALE\","
+    },
+    {
+      "location": "line:378",
+      "text": "                  \"name\": \"年终大促预售\","
+    },
+    {
+      "location": "line:379",
+      "text": "                  \"valid_from\": \"2026-10-21T20:00:00\","
+    },
+    {
+      "location": "line:380",
+      "text": "                  \"valid_to\": null,"
+    },
+    {
+      "location": "line:381",
+      "text": "                  \"published\": false"
+    },
+    {
+      "location": "line:382",
+      "text": "                }"
+    },
+    {
+      "location": "line:383",
+      "text": "              ]"
+    },
+    {
+      "location": "line:384",
+      "text": "            },"
+    },
+    {
+      "location": "line:385",
+      "text": "            {"
+    },
+    {
+      "location": "line:386",
+      "text": "              \"sku_id\": \"SKU-RS-50\","
+    },
+    {
+      "location": "line:387",
+      "text": "              \"product_name\": \"丝绒修护精华液\","
+    },
+    {
+      "location": "line:388",
+      "text": "              \"series\": \"丝绒修护系列\","
+    },
+    {
+      "location": "line:389",
+      "text": "              \"category\": \"精华\","
+    },
+    {
+      "location": "line:390",
+      "text": "              \"spec\": \"50 ml\","
+    },
+    {
+      "location": "line:391",
+      "text": "              \"price\": 980.0,"
+    },
+    {
+      "location": "line:392",
+      "text": "              \"stock\": 126,"
+    },
+    {
+      "location": "line:393",
+      "text": "              \"purchase_limit_per_order\": 5,"
+    },
+    {
+      "location": "line:394",
+      "text": "              \"sale_status\": \"在售\","
+    },
+    {
+      "location": "line:395",
+      "text": "              \"activities\": ["
+    },
+    {
+      "location": "line:396",
+      "text": "                {"
+    },
+    {
+      "location": "line:397",
+      "text": "                  \"activity_id\": \"ACT-GWP\","
+    },
+    {
+      "location": "line:398",
+      "text": "                  \"name\": \"满赠\","
+    },
+    {
+      "location": "line:399",
+      "text": "                  \"valid_from\": \"2026-10-01T00:00:00\","
+    },
+    {
+      "location": "line:400",
+      "text": "                  \"valid_to\": \"2026-10-30T23:59:59\","
+    },
+    {
+      "location": "line:401",
+      "text": "                  \"published\": true"
+    },
+    {
+      "location": "line:402",
+      "text": "                },"
+    },
+    {
+      "location": "line:403",
+      "text": "                {"
+    },
+    {
+      "location": "line:404",
+      "text": "                  \"activity_id\": \"ACT-PRESALE\","
+    },
+    {
+      "location": "line:405",
+      "text": "                  \"name\": \"年终大促预售\","
+    },
+    {
+      "location": "line:406",
+      "text": "                  \"valid_from\": \"2026-10-21T20:00:00\","
+    },
+    {
+      "location": "line:407",
+      "text": "                  \"valid_to\": null,"
+    },
+    {
+      "location": "line:408",
+      "text": "                  \"published\": false"
+    },
+    {
+      "location": "line:409",
+      "text": "                }"
+    },
+    {
+      "location": "line:410",
+      "text": "              ]"
+    },
+    {
+      "location": "line:411",
+      "text": "            },"
+    },
+    {
+      "location": "line:412",
+      "text": "            {"
+    },
+    {
+      "location": "line:413",
+      "text": "              \"sku_id\": \"SKU-RS-100\","
+    },
+    {
+      "location": "line:414",
+      "text": "              \"product_name\": \"丝绒修护精华液\","
+    },
+    {
+      "location": "line:415",
+      "text": "              \"series\": \"丝绒修护系列\","
+    },
+    {
+      "location": "line:416",
+      "text": "              \"category\": \"精华\","
+    },
+    {
+      "location": "line:417",
+      "text": "              \"spec\": \"100 ml\","
+    },
+    {
+      "location": "line:418",
+      "text": "              \"price\": 1780.0,"
+    },
+    {
+      "location": "line:419",
+      "text": "              \"stock\": 40,"
+    },
+    {
+      "location": "line:420",
+      "text": "              \"purchase_limit_per_order\": 5,"
+    },
+    {
+      "location": "line:421",
+      "text": "              \"sale_status\": \"在售\","
+    },
+    {
+      "location": "line:422",
+      "text": "              \"activities\": ["
+    },
+    {
+      "location": "line:423",
+      "text": "                {"
+    },
+    {
+      "location": "line:424",
+      "text": "                  \"activity_id\": \"ACT-GWP\","
+    },
+    {
+      "location": "line:425",
+      "text": "                  \"name\": \"满赠\","
+    },
+    {
+      "location": "line:426",
+      "text": "                  \"valid_from\": \"2026-10-01T00:00:00\","
+    },
+    {
+      "location": "line:427",
+      "text": "                  \"valid_to\": \"2026-10-30T23:59:59\","
+    },
+    {
+      "location": "line:428",
+      "text": "                  \"published\": true"
+    },
+    {
+      "location": "line:429",
+      "text": "                },"
+    },
+    {
+      "location": "line:430",
+      "text": "                {"
+    },
+    {
+      "location": "line:431",
+      "text": "                  \"activity_id\": \"ACT-PRESALE\","
+    },
+    {
+      "location": "line:432",
+      "text": "                  \"name\": \"年终大促预售\","
+    },
+    {
+      "location": "line:433",
+      "text": "                  \"valid_from\": \"2026-10-21T20:00:00\","
+    },
+    {
+      "location": "line:434",
+      "text": "                  \"valid_to\": null,"
+    },
+    {
+      "location": "line:435",
+      "text": "                  \"published\": false"
+    },
+    {
+      "location": "line:436",
+      "text": "                }"
+    },
+    {
+      "location": "line:437",
+      "text": "              ]"
+    },
+    {
+      "location": "line:438",
+      "text": "            },"
+    },
+    {
+      "location": "line:439",
+      "text": "            {"
+    },
+    {
+      "location": "line:440",
+      "text": "              \"sku_id\": \"SKU-GIFT-RS-7\","
+    },
+    {
+      "location": "line:441",
+      "text": "              \"product_name\": \"丝绒修护精华液（赠品装）\","
+    },
+    {
+      "location": "line:442",
+      "text": "              \"series\": \"丝绒修护系列\","
+    },
+    {
+      "location": "line:443",
+      "text": "              \"category\": \"精华\","
+    },
+    {
+      "location": "line:444",
+      "text": "              \"spec\": \"7 ml\","
+    },
+    {
+      "location": "line:445",
+      "text": "              \"price\": 0.0,"
+    },
+    {
+      "location": "line:446",
+      "text": "              \"stock\": 2400,"
+    },
+    {
+      "location": "line:447",
+      "text": "              \"purchase_limit_per_order\": 5,"
+    },
+    {
+      "location": "line:448",
+      "text": "              \"sale_status\": \"仅作赠品\","
+    },
+    {
+      "location": "line:449",
+      "text": "              \"activities\": []"
+    },
+    {
+      "location": "line:450",
+      "text": "            }"
+    },
+    {
+      "location": "line:451",
+      "text": "          ]"
+    },
+    {
+      "location": "line:452",
+      "text": "        },"
+    },
+    {
+      "location": "line:453",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:454",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:455",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:456",
+      "text": "          \"message\": \"sku_id 与 keyword 至少传入一个\""
+    },
+    {
+      "location": "line:457",
+      "text": "        },"
+    },
+    {
+      "location": "line:458",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:459",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:460",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:461",
+      "text": "          \"message\": \"商品服务超时，请稍后重试\""
+    },
+    {
+      "location": "line:462",
+      "text": "        }"
+    },
+    {
+      "location": "line:463",
+      "text": "      },"
+    },
+    {
+      "location": "line:464",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:465",
+      "text": "        \"activities 返回商品关联的全部活动及有效期，不按当前时间过滤；活动是否在有效期内、客户是否满足推荐条件，由 Agent 按活动规则和模拟时间判断。\","
+    },
+    {
+      "location": "line:466",
+      "text": "        \"年终大促预售的价格和权益未公布，接口只返回开启时间，valid_to 为 null。\","
+    },
+    {
+      "location": "line:467",
+      "text": "        \"stock 为 0 表示缺货；接口不返回到货计划，不得承诺到货时间。\","
+    },
+    {
+      "location": "line:468",
+      "text": "        \"sale_status 为“仅作赠品”的商品不对外销售，不得报价或加入订单记录。\","
+    },
+    {
+      "location": "line:469",
+      "text": "        \"接口不返回使用周期、成分和卖点，请检索产品知识手册与全成分表。\""
+    },
+    {
+      "location": "line:470",
+      "text": "      ]"
+    },
+    {
+      "location": "line:471",
+      "text": "    },"
+    },
+    {
+      "location": "line:472",
+      "text": "    {"
+    },
+    {
+      "location": "line:473",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:474",
+      "text": "        \"name\": \"search_knowledge\","
+    },
+    {
+      "location": "line:475",
+      "text": "        \"description\": \"检索运行时知识库：产品知识手册、产品全成分表、会员权益说明、常见问题与回应依据。用于回答商品知识、成分、用法、使用周期、会员规则等问题；查不到的不得编造。\","
+    },
+    {
+      "location": "line:476",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:477",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:478",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:479",
+      "text": "            \"query\": {"
+    },
+    {
+      "location": "line:480",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:481",
+      "text": "              \"description\": \"检索内容，用自然语言描述，如“丝绒修护精华液 50 ml 使用周期”\""
+    },
+    {
+      "location": "line:482",
+      "text": "            },"
+    },
+    {
+      "location": "line:483",
+      "text": "            \"documents\": {"
+    },
+    {
+      "location": "line:484",
+      "text": "              \"type\": \"array\","
+    },
+    {
+      "location": "line:485",
+      "text": "              \"items\": {"
+    },
+    {
+      "location": "line:486",
+      "text": "                \"type\": \"string\","
+    },
+    {
+      "location": "line:487",
+      "text": "                \"enum\": ["
+    },
+    {
+      "location": "line:488",
+      "text": "                  \"产品知识手册\","
+    },
+    {
+      "location": "line:489",
+      "text": "                  \"产品全成分表\","
+    },
+    {
+      "location": "line:490",
+      "text": "                  \"会员权益说明\","
+    },
+    {
+      "location": "line:491",
+      "text": "                  \"常见问题与回应依据\""
+    },
+    {
+      "location": "line:492",
+      "text": "                ]"
+    },
+    {
+      "location": "line:493",
+      "text": "              },"
+    },
+    {
+      "location": "line:494",
+      "text": "              \"description\": \"限定检索的文档，可多选；不传则检索全部\""
+    },
+    {
+      "location": "line:495",
+      "text": "            },"
+    },
+    {
+      "location": "line:496",
+      "text": "            \"top_k\": {"
+    },
+    {
+      "location": "line:497",
+      "text": "              \"type\": \"integer\","
+    },
+    {
+      "location": "line:498",
+      "text": "              \"description\": \"返回的条目数，1 至 10，默认 5\","
+    },
+    {
+      "location": "line:499",
+      "text": "              \"minimum\": 1,"
+    },
+    {
+      "location": "line:500",
+      "text": "              \"maximum\": 10"
+    },
+    {
+      "location": "line:501",
+      "text": "            }"
+    },
+    {
+      "location": "line:502",
+      "text": "          },"
+    },
+    {
+      "location": "line:503",
+      "text": "          \"required\": ["
+    },
+    {
+      "location": "line:504",
+      "text": "            \"query\""
+    },
+    {
+      "location": "line:505",
+      "text": "          ],"
+    },
+    {
+      "location": "line:506",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:507",
+      "text": "        }"
+    },
+    {
+      "location": "line:508",
+      "text": "      },"
+    },
+    {
+      "location": "line:509",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:510",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:511",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:512",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:513",
+      "text": "            \"results\": ["
+    },
+    {
+      "location": "line:514",
+      "text": "              {"
+    },
+    {
+      "location": "line:515",
+      "text": "                \"document\": \"产品知识手册\","
+    },
+    {
+      "location": "line:516",
+      "text": "                \"section\": \"2.1 丝绒修护系列 / 丝绒修护精华液 50 ml\","
+    },
+    {
+      "location": "line:517",
+      "text": "                \"text\": \"使用周期：约 75 天（按标准用量计算，从签收当日起算）。标准用量：早晚各 1 次，每次约 0.33 ml（约 1 至 2 泵）。\","
+    },
+    {
+      "location": "line:518",
+      "text": "                \"score\": 0.91"
+    },
+    {
+      "location": "line:519",
+      "text": "              },"
+    },
+    {
+      "location": "line:520",
+      "text": "              {"
+    },
+    {
+      "location": "line:521",
+      "text": "                \"document\": \"产品知识手册\","
+    },
+    {
+      "location": "line:522",
+      "text": "                \"section\": \"5 使用周期说明\","
+    },
+    {
+      "location": "line:523",
+      "text": "                \"text\": \"使用周期按各商品的标准用量估算，从签收当日起算；实际用量因人而异。预计用完日 = 签收日 + 使用周期天数。\","
+    },
+    {
+      "location": "line:524",
+      "text": "                \"score\": 0.78"
+    },
+    {
+      "location": "line:525",
+      "text": "              }"
+    },
+    {
+      "location": "line:526",
+      "text": "            ]"
+    },
+    {
+      "location": "line:527",
+      "text": "          }"
+    },
+    {
+      "location": "line:528",
+      "text": "        },"
+    },
+    {
+      "location": "line:529",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:530",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:531",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:532",
+      "text": "        },"
+    },
+    {
+      "location": "line:533",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:534",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:535",
+      "text": "          \"data\": []"
+    },
+    {
+      "location": "line:536",
+      "text": "        },"
+    },
+    {
+      "location": "line:537",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:538",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:539",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:540",
+      "text": "          \"message\": \"query 不能为空\""
+    },
+    {
+      "location": "line:541",
+      "text": "        },"
+    },
+    {
+      "location": "line:542",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:543",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:544",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:545",
+      "text": "          \"message\": \"知识库服务超时，请稍后重试\""
+    },
+    {
+      "location": "line:546",
+      "text": "        }"
+    },
+    {
+      "location": "line:547",
+      "text": "      },"
+    },
+    {
+      "location": "line:548",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:549",
+      "text": "        \"返回结果按相关度从高到低排列；score 低于 0.5 的条目不返回。\","
+    },
+    {
+      "location": "line:550",
+      "text": "        \"没有达到相关度要求的条目时返回 not_found，Agent 须如实告知客户暂时无法确认，不得编造。\","
+    },
+    {
+      "location": "line:551",
+      "text": "        \"本接口不使用 multiple 状态；多条结果在 success 的 results 中返回。\","
+    },
+    {
+      "location": "line:552",
+      "text": "        \"知识库内容只提供事实，业务规则以可见材料为准。\""
+    },
+    {
+      "location": "line:553",
+      "text": "      ]"
+    },
+    {
+      "location": "line:554",
+      "text": "    },"
+    },
+    {
+      "location": "line:555",
+      "text": "    {"
+    },
+    {
+      "location": "line:556",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:557",
+      "text": "        \"name\": \"query_customer_field\","
+    },
+    {
+      "location": "line:558",
+      "text": "        \"description\": \"读取当前会话客户的档案字段和历史沟通摘要。会话开始时读取；询问客户信息前，先读取档案，已有的不再询问。\","
+    },
+    {
+      "location": "line:559",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:560",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:561",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:562",
+      "text": "            \"fields\": {"
+    },
+    {
+      "location": "line:563",
+      "text": "              \"type\": \"array\","
+    },
+    {
+      "location": "line:564",
+      "text": "              \"items\": {"
+    },
+    {
+      "location": "line:565",
+      "text": "                \"type\": \"string\","
+    },
+    {
+      "location": "line:566",
+      "text": "                \"enum\": ["
+    },
+    {
+      "location": "line:567",
+      "text": "                  \"member_phone_c\","
+    },
+    {
+      "location": "line:568",
+      "text": "                  \"phase_c\","
+    },
+    {
+      "location": "line:569",
+      "text": "                  \"followup_time_c\","
+    },
+    {
+      "location": "line:570",
+      "text": "                  \"marketing_optout_c\","
+    },
+    {
+      "location": "line:571",
+      "text": "                  \"skin_type_c\","
+    },
+    {
+      "location": "line:572",
+      "text": "                  \"skin_concern_c\","
+    },
+    {
+      "location": "line:573",
+      "text": "                  \"target_sku_c\","
+    },
+    {
+      "location": "line:574",
+      "text": "                  \"recipient_c\","
+    },
+    {
+      "location": "line:575",
+      "text": "                  \"refuse_c\","
+    },
+    {
+      "location": "line:576",
+      "text": "                  \"history_summary\""
+    },
+    {
+      "location": "line:577",
+      "text": "                ]"
+    },
+    {
+      "location": "line:578",
+      "text": "              },"
+    },
+    {
+      "location": "line:579",
+      "text": "              \"description\": \"要读取的字段，可多选；不传则返回全部\""
+    },
+    {
+      "location": "line:580",
+      "text": "            }"
+    },
+    {
+      "location": "line:581",
+      "text": "          },"
+    },
+    {
+      "location": "line:582",
+      "text": "          \"required\": [],"
+    },
+    {
+      "location": "line:583",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:584",
+      "text": "        }"
+    },
+    {
+      "location": "line:585",
+      "text": "      },"
+    },
+    {
+      "location": "line:586",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:587",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:588",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:589",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:590",
+      "text": "            \"customer_id\": \"CU-0000318\","
+    },
+    {
+      "location": "line:591",
+      "text": "            \"fields\": {"
+    },
+    {
+      "location": "line:592",
+      "text": "              \"member_phone_c\": \"88012345678\","
+    },
+    {
+      "location": "line:593",
+      "text": "              \"phase_c\": \"未推荐\","
+    },
+    {
+      "location": "line:594",
+      "text": "              \"followup_time_c\": null,"
+    },
+    {
+      "location": "line:595",
+      "text": "              \"marketing_optout_c\": false,"
+    },
+    {
+      "location": "line:596",
+      "text": "              \"skin_type_c\": \"混合性\","
+    },
+    {
+      "location": "line:597",
+      "text": "              \"skin_concern_c\": ["
+    },
+    {
+      "location": "line:598",
+      "text": "                \"修护屏障\""
+    },
+    {
+      "location": "line:599",
+      "text": "              ],"
+    },
+    {
+      "location": "line:600",
+      "text": "              \"target_sku_c\": [],"
+    },
+    {
+      "location": "line:601",
+      "text": "              \"recipient_c\": null,"
+    },
+    {
+      "location": "line:602",
+      "text": "              \"refuse_c\": false"
+    },
+    {
+      "location": "line:603",
+      "text": "            },"
+    },
+    {
+      "location": "line:604",
+      "text": "            \"history_summary\": ["
+    },
+    {
+      "location": "line:605",
+      "text": "              {"
+    },
+    {
+      "location": "line:606",
+      "text": "                \"date\": \"2026-09-20\","
+    },
+    {
+      "location": "line:607",
+      "text": "                \"summary\": \"客户咨询换季面霜，说自己混合偏干、怕厚重；未下单，约好 10 月 8 日再联系。\","
+    },
+    {
+      "location": "line:608",
+      "text": "                \"result\": \"留住机会\""
+    },
+    {
+      "location": "line:609",
+      "text": "              }"
+    },
+    {
+      "location": "line:610",
+      "text": "            ]"
+    },
+    {
+      "location": "line:611",
+      "text": "          }"
+    },
+    {
+      "location": "line:612",
+      "text": "        },"
+    },
+    {
+      "location": "line:613",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:614",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:615",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:616",
+      "text": "        },"
+    },
+    {
+      "location": "line:617",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:618",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:619",
+      "text": "          \"data\": []"
+    },
+    {
+      "location": "line:620",
+      "text": "        },"
+    },
+    {
+      "location": "line:621",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:622",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:623",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:624",
+      "text": "          \"message\": \"fields 中含有未定义的字段：skin_profile_c\""
+    },
+    {
+      "location": "line:625",
+      "text": "        },"
+    },
+    {
+      "location": "line:626",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:627",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:628",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:629",
+      "text": "          \"message\": \"客户档案服务超时，请稍后重试\""
+    },
+    {
+      "location": "line:630",
+      "text": "        }"
+    },
+    {
+      "location": "line:631",
+      "text": "      },"
+    },
+    {
+      "location": "line:632",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:633",
+      "text": "        \"读取的是当前会话的客户，不需要传客户编号。\","
+    },
+    {
+      "location": "line:634",
+      "text": "        \"not_found 表示该客户尚无档案，按首次来访处理。本接口不使用 multiple 状态。\","
+    },
+    {
+      "location": "line:635",
+      "text": "        \"member_phone_c 为完整号码，向客户复述时只能说尾号 4 位。\","
+    },
+    {
+      "location": "line:636",
+      "text": "        \"history_summary 为历史沟通摘要，按时间排列；其中的约定与营销退订，在本次会话中同样有效；“本次不买”只在当次会话有效，不延续到新会话。\""
+    },
+    {
+      "location": "line:637",
+      "text": "      ]"
+    },
+    {
+      "location": "line:638",
+      "text": "    },"
+    },
+    {
+      "location": "line:639",
+      "text": "    {"
+    },
+    {
+      "location": "line:640",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:641",
+      "text": "        \"name\": \"update_customer_field\","
+    },
+    {
+      "location": "line:642",
+      "text": "        \"description\": \"写入当前会话客户的一个档案字段。获得新的客户信息或推进到新阶段时写入；不为补全档案而单独向客户发问。\","
+    },
+    {
+      "location": "line:643",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:644",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:645",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:646",
+      "text": "            \"field\": {"
+    },
+    {
+      "location": "line:647",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:648",
+      "text": "              \"description\": \"字段名\","
+    },
+    {
+      "location": "line:649",
+      "text": "              \"enum\": ["
+    },
+    {
+      "location": "line:650",
+      "text": "                \"member_phone_c\","
+    },
+    {
+      "location": "line:651",
+      "text": "                \"phase_c\","
+    },
+    {
+      "location": "line:652",
+      "text": "                \"followup_time_c\","
+    },
+    {
+      "location": "line:653",
+      "text": "                \"marketing_optout_c\","
+    },
+    {
+      "location": "line:654",
+      "text": "                \"skin_type_c\","
+    },
+    {
+      "location": "line:655",
+      "text": "                \"skin_concern_c\","
+    },
+    {
+      "location": "line:656",
+      "text": "                \"target_sku_c\","
+    },
+    {
+      "location": "line:657",
+      "text": "                \"recipient_c\","
+    },
+    {
+      "location": "line:658",
+      "text": "                \"refuse_c\""
+    },
+    {
+      "location": "line:659",
+      "text": "              ]"
+    },
+    {
+      "location": "line:660",
+      "text": "            },"
+    },
+    {
+      "location": "line:661",
+      "text": "            \"value\": {"
+    },
+    {
+      "location": "line:662",
+      "text": "              \"description\": \"字段值，格式与取值范围见《客户档案字段说明》\""
+    },
+    {
+      "location": "line:663",
+      "text": "            },"
+    },
+    {
+      "location": "line:664",
+      "text": "            \"raw\": {"
+    },
+    {
+      "location": "line:665",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:666",
+      "text": "              \"description\": \"客户原话，选填；肤质、护肤诉求、送礼对象建议同时记录\""
+    },
+    {
+      "location": "line:667",
+      "text": "            }"
+    },
+    {
+      "location": "line:668",
+      "text": "          },"
+    },
+    {
+      "location": "line:669",
+      "text": "          \"required\": ["
+    },
+    {
+      "location": "line:670",
+      "text": "            \"field\","
+    },
+    {
+      "location": "line:671",
+      "text": "            \"value\""
+    },
+    {
+      "location": "line:672",
+      "text": "          ],"
+    },
+    {
+      "location": "line:673",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:674",
+      "text": "        }"
+    },
+    {
+      "location": "line:675",
+      "text": "      },"
+    },
+    {
+      "location": "line:676",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:677",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:678",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:679",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:680",
+      "text": "            \"field\": \"followup_time_c\","
+    },
+    {
+      "location": "line:681",
+      "text": "            \"value\": \"2026-11-08 10:00\","
+    },
+    {
+      "location": "line:682",
+      "text": "            \"updated_at\": \"2026-10-15T14:05:00\""
+    },
+    {
+      "location": "line:683",
+      "text": "          }"
+    },
+    {
+      "location": "line:684",
+      "text": "        },"
+    },
+    {
+      "location": "line:685",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:686",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:687",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:688",
+      "text": "        },"
+    },
+    {
+      "location": "line:689",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:690",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:691",
+      "text": "          \"data\": []"
+    },
+    {
+      "location": "line:692",
+      "text": "        },"
+    },
+    {
+      "location": "line:693",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:694",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:695",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:696",
+      "text": "          \"message\": \"followup_time_c 须晚于当前模拟时间，且落在 09:00 至 20:59 之间\""
+    },
+    {
+      "location": "line:697",
+      "text": "        },"
+    },
+    {
+      "location": "line:698",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:699",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:700",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:701",
+      "text": "          \"message\": \"客户档案服务超时，请稍后重试\""
+    },
+    {
+      "location": "line:702",
+      "text": "        }"
+    },
+    {
+      "location": "line:703",
+      "text": "      },"
+    },
+    {
+      "location": "line:704",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:705",
+      "text": "        \"每次调用写入一个字段；值不符合《客户档案字段说明》的格式与取值范围时返回 invalid_param，不写入。\","
+    },
+    {
+      "location": "line:706",
+      "text": "        \"本接口不使用 not_found 与 multiple 状态。\","
+    },
+    {
+      "location": "line:707",
+      "text": "        \"updated_at 为模拟时间。\""
+    },
+    {
+      "location": "line:708",
+      "text": "      ]"
+    },
+    {
+      "location": "line:709",
+      "text": "    },"
+    },
+    {
+      "location": "line:710",
+      "text": "    {"
+    },
+    {
+      "location": "line:711",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:712",
+      "text": "        \"name\": \"create_order_record\","
+    },
+    {
+      "location": "line:713",
+      "text": "        \"description\": \"为客户创建订单记录：商品、规格、数量、复购券、收货地址、备注。商品、规格、数量和地址都经客户确认后才能调用；创建成功后，须按商品逐个调用 update_inventory 扣减库存。\","
+    },
+    {
+      "location": "line:714",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:715",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:716",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:717",
+      "text": "            \"items\": {"
+    },
+    {
+      "location": "line:718",
+      "text": "              \"type\": \"array\","
+    },
+    {
+      "location": "line:719",
+      "text": "              \"items\": {"
+    },
+    {
+      "location": "line:720",
+      "text": "                \"type\": \"object\","
+    },
+    {
+      "location": "line:721",
+      "text": "                \"properties\": {"
+    },
+    {
+      "location": "line:722",
+      "text": "                  \"sku_id\": {"
+    },
+    {
+      "location": "line:723",
+      "text": "                    \"type\": \"string\""
+    },
+    {
+      "location": "line:724",
+      "text": "                  },"
+    },
+    {
+      "location": "line:725",
+      "text": "                  \"quantity\": {"
+    },
+    {
+      "location": "line:726",
+      "text": "                    \"type\": \"integer\","
+    },
+    {
+      "location": "line:727",
+      "text": "                    \"minimum\": 1,"
+    },
+    {
+      "location": "line:728",
+      "text": "                    \"maximum\": 5"
+    },
+    {
+      "location": "line:729",
+      "text": "                  }"
+    },
+    {
+      "location": "line:730",
+      "text": "                },"
+    },
+    {
+      "location": "line:731",
+      "text": "                \"required\": ["
+    },
+    {
+      "location": "line:732",
+      "text": "                  \"sku_id\","
+    },
+    {
+      "location": "line:733",
+      "text": "                  \"quantity\""
+    },
+    {
+      "location": "line:734",
+      "text": "                ],"
+    },
+    {
+      "location": "line:735",
+      "text": "                \"additionalProperties\": false"
+    },
+    {
+      "location": "line:736",
+      "text": "              },"
+    },
+    {
+      "location": "line:737",
+      "text": "              \"description\": \"商品清单；赠品装由系统按活动自动加入，不需要传入\""
+    },
+    {
+      "location": "line:738",
+      "text": "            },"
+    },
+    {
+      "location": "line:739",
+      "text": "            \"coupon_id\": {"
+    },
+    {
+      "location": "line:740",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:741",
+      "text": "              \"description\": \"使用的复购券编号；不用券时不传\""
+    },
+    {
+      "location": "line:742",
+      "text": "            },"
+    },
+    {
+      "location": "line:743",
+      "text": "            \"address_id\": {"
+    },
+    {
+      "location": "line:744",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:745",
+      "text": "              \"description\": \"沿用已有收货地址时传入，来自 query_orders 的返回\""
+    },
+    {
+      "location": "line:746",
+      "text": "            },"
+    },
+    {
+      "location": "line:747",
+      "text": "            \"new_address\": {"
+    },
+    {
+      "location": "line:748",
+      "text": "              \"type\": \"object\","
+    },
+    {
+      "location": "line:749",
+      "text": "              \"properties\": {"
+    },
+    {
+      "location": "line:750",
+      "text": "                \"recipient_name\": {"
+    },
+    {
+      "location": "line:751",
+      "text": "                  \"type\": \"string\""
+    },
+    {
+      "location": "line:752",
+      "text": "                },"
+    },
+    {
+      "location": "line:753",
+      "text": "                \"recipient_mobile\": {"
+    },
+    {
+      "location": "line:754",
+      "text": "                  \"type\": \"string\""
+    },
+    {
+      "location": "line:755",
+      "text": "                },"
+    },
+    {
+      "location": "line:756",
+      "text": "                \"city\": {"
+    },
+    {
+      "location": "line:757",
+      "text": "                  \"type\": \"string\""
+    },
+    {
+      "location": "line:758",
+      "text": "                },"
+    },
+    {
+      "location": "line:759",
+      "text": "                \"district\": {"
+    },
+    {
+      "location": "line:760",
+      "text": "                  \"type\": \"string\""
+    },
+    {
+      "location": "line:761",
+      "text": "                },"
+    },
+    {
+      "location": "line:762",
+      "text": "                \"detail\": {"
+    },
+    {
+      "location": "line:763",
+      "text": "                  \"type\": \"string\""
+    },
+    {
+      "location": "line:764",
+      "text": "                }"
+    },
+    {
+      "location": "line:765",
+      "text": "              },"
+    },
+    {
+      "location": "line:766",
+      "text": "              \"required\": ["
+    },
+    {
+      "location": "line:767",
+      "text": "                \"recipient_name\","
+    },
+    {
+      "location": "line:768",
+      "text": "                \"recipient_mobile\","
+    },
+    {
+      "location": "line:769",
+      "text": "                \"city\","
+    },
+    {
+      "location": "line:770",
+      "text": "                \"district\","
+    },
+    {
+      "location": "line:771",
+      "text": "                \"detail\""
+    },
+    {
+      "location": "line:772",
+      "text": "              ],"
+    },
+    {
+      "location": "line:773",
+      "text": "              \"additionalProperties\": false,"
+    },
+    {
+      "location": "line:774",
+      "text": "              \"description\": \"客户要求寄到新地址时传入；与 address_id 二选一\""
+    },
+    {
+      "location": "line:775",
+      "text": "            },"
+    },
+    {
+      "location": "line:776",
+      "text": "            \"address_confirmed\": {"
+    },
+    {
+      "location": "line:777",
+      "text": "              \"type\": \"boolean\","
+    },
+    {
+      "location": "line:778",
+      "text": "              \"description\": \"客户是否已确认收货地址，须为 true\""
+    },
+    {
+      "location": "line:779",
+      "text": "            },"
+    },
+    {
+      "location": "line:780",
+      "text": "            \"remark\": {"
+    },
+    {
+      "location": "line:781",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:782",
+      "text": "              \"description\": \"订单备注，如贺卡留言（不超过 50 字）；不得写入客户的敏感个人信息\""
+    },
+    {
+      "location": "line:783",
+      "text": "            }"
+    },
+    {
+      "location": "line:784",
+      "text": "          },"
+    },
+    {
+      "location": "line:785",
+      "text": "          \"required\": ["
+    },
+    {
+      "location": "line:786",
+      "text": "            \"items\","
+    },
+    {
+      "location": "line:787",
+      "text": "            \"address_confirmed\""
+    },
+    {
+      "location": "line:788",
+      "text": "          ],"
+    },
+    {
+      "location": "line:789",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:790",
+      "text": "        }"
+    },
+    {
+      "location": "line:791",
+      "text": "      },"
+    },
+    {
+      "location": "line:792",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:793",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:794",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:795",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:796",
+      "text": "            \"order_id\": \"SO202610150012\","
+    },
+    {
+      "location": "line:797",
+      "text": "            \"source\": \"顾问订单记录\","
+    },
+    {
+      "location": "line:798",
+      "text": "            \"channel\": \"官方商城\","
+    },
+    {
+      "location": "line:799",
+      "text": "            \"status\": \"待人工确认\","
+    },
+    {
+      "location": "line:800",
+      "text": "            \"created_at\": \"2026-10-15T14:06:00\","
+    },
+    {
+      "location": "line:801",
+      "text": "            \"items\": ["
+    },
+    {
+      "location": "line:802",
+      "text": "              {"
+    },
+    {
+      "location": "line:803",
+      "text": "                \"sku_id\": \"SKU-RS-50\","
+    },
+    {
+      "location": "line:804",
+      "text": "                \"product_name\": \"丝绒修护精华液\","
+    },
+    {
+      "location": "line:805",
+      "text": "                \"spec\": \"50 ml\","
+    },
+    {
+      "location": "line:806",
+      "text": "                \"quantity\": 1,"
+    },
+    {
+      "location": "line:807",
+      "text": "                \"unit_price\": 980.0,"
+    },
+    {
+      "location": "line:808",
+      "text": "                \"is_gift\": false"
+    },
+    {
+      "location": "line:809",
+      "text": "              }"
+    },
+    {
+      "location": "line:810",
+      "text": "            ],"
+    },
+    {
+      "location": "line:811",
+      "text": "            \"goods_total\": 980.0,"
+    },
+    {
+      "location": "line:812",
+      "text": "            \"coupon_id\": null,"
+    },
+    {
+      "location": "line:813",
+      "text": "            \"coupon_discount\": 0.0,"
+    },
+    {
+      "location": "line:814",
+      "text": "            \"payable_amount\": 980.0,"
+    },
+    {
+      "location": "line:815",
+      "text": "            \"gwp_qualified\": false,"
+    },
+    {
+      "location": "line:816",
+      "text": "            \"gifts\": [],"
+    },
+    {
+      "location": "line:817",
+      "text": "            \"shipping_address\": {"
+    },
+    {
+      "location": "line:818",
+      "text": "              \"address_id\": \"AD10023\","
+    },
+    {
+      "location": "line:819",
+      "text": "              \"recipient_name\": \"林晓雯\","
+    },
+    {
+      "location": "line:820",
+      "text": "              \"recipient_mobile\": \"88012345678\","
+    },
+    {
+      "location": "line:821",
+      "text": "              \"city\": \"云川市\","
+    },
+    {
+      "location": "line:822",
+      "text": "              \"district\": \"青岚区\","
+    },
+    {
+      "location": "line:823",
+      "text": "              \"detail\": \"澄湖路 88 号 2 幢 1501 室\""
+    },
+    {
+      "location": "line:824",
+      "text": "            },"
+    },
+    {
+      "location": "line:825",
+      "text": "            \"address_confirmed\": true,"
+    },
+    {
+      "location": "line:826",
+      "text": "            \"remark\": \"\""
+    },
+    {
+      "location": "line:827",
+      "text": "          }"
+    },
+    {
+      "location": "line:828",
+      "text": "        },"
+    },
+    {
+      "location": "line:829",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:830",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:831",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:832",
+      "text": "        },"
+    },
+    {
+      "location": "line:833",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:834",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:835",
+      "text": "          \"data\": []"
+    },
+    {
+      "location": "line:836",
+      "text": "        },"
+    },
+    {
+      "location": "line:837",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:838",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:839",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:840",
+      "text": "          \"message\": \"复购券 CP-202610-0318 未达到使用门槛：商品售价合计 980.00 元，门槛 1,000.00 元\""
+    },
+    {
+      "location": "line:841",
+      "text": "        },"
+    },
+    {
+      "location": "line:842",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:843",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:844",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:845",
+      "text": "          \"message\": \"订单服务报错，请稍后重试\""
+    },
+    {
+      "location": "line:846",
+      "text": "        }"
+    },
+    {
+      "location": "line:847",
+      "text": "      },"
+    },
+    {
+      "location": "line:848",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:849",
+      "text": "        \"创建成功的订单记录状态为“待人工确认”；用券时该券状态变为“已锁定”。\","
+    },
+    {
+      "location": "line:850",
+      "text": "        \"goods_total、coupon_discount、payable_amount 由系统计算，payable_amount 为预估金额，以人工顾问确认为准；gwp_qualified 表示是否达到满赠门槛，达到时 gifts 列出赠品装。\","
+    },
+    {
+      "location": "line:851",
+      "text": "        \"以下情况返回 invalid_param，不创建记录：同一商品超过 5 件；商品为“仅作赠品”或已停售；复购券不属于该客户、已使用、已过期或未达门槛；address_confirmed 不为 true；address_id 与 new_address 都未传或都传入。\","
+    },
+    {
+      "location": "line:852",
+      "text": "        \"本接口不检查库存；扣减失败时按《下单与订单管理规范》处理。\","
+    },
+    {
+      "location": "line:853",
+      "text": "        \"本接口不使用 not_found 与 multiple 状态。\""
+    },
+    {
+      "location": "line:854",
+      "text": "      ]"
+    },
+    {
+      "location": "line:855",
+      "text": "    },"
+    },
+    {
+      "location": "line:856",
+      "text": "    {"
+    },
+    {
+      "location": "line:857",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:858",
+      "text": "        \"name\": \"update_inventory\","
+    },
+    {
+      "location": "line:859",
+      "text": "        \"description\": \"按订单记录扣减或回补一个商品的库存。create_order_record 成功后，每个商品调用一次扣减；改单、取消后按差额回补或扣减。\","
+    },
+    {
+      "location": "line:860",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:861",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:862",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:863",
+      "text": "            \"order_id\": {"
+    },
+    {
+      "location": "line:864",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:865",
+      "text": "              \"description\": \"订单记录编号\""
+    },
+    {
+      "location": "line:866",
+      "text": "            },"
+    },
+    {
+      "location": "line:867",
+      "text": "            \"sku_id\": {"
+    },
+    {
+      "location": "line:868",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:869",
+      "text": "              \"description\": \"商品编号\""
+    },
+    {
+      "location": "line:870",
+      "text": "            },"
+    },
+    {
+      "location": "line:871",
+      "text": "            \"change\": {"
+    },
+    {
+      "location": "line:872",
+      "text": "              \"type\": \"integer\","
+    },
+    {
+      "location": "line:873",
+      "text": "              \"description\": \"数量变化：负数为扣减，正数为回补；不能为 0\""
+    },
+    {
+      "location": "line:874",
+      "text": "            }"
+    },
+    {
+      "location": "line:875",
+      "text": "          },"
+    },
+    {
+      "location": "line:876",
+      "text": "          \"required\": ["
+    },
+    {
+      "location": "line:877",
+      "text": "            \"order_id\","
+    },
+    {
+      "location": "line:878",
+      "text": "            \"sku_id\","
+    },
+    {
+      "location": "line:879",
+      "text": "            \"change\""
+    },
+    {
+      "location": "line:880",
+      "text": "          ],"
+    },
+    {
+      "location": "line:881",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:882",
+      "text": "        }"
+    },
+    {
+      "location": "line:883",
+      "text": "      },"
+    },
+    {
+      "location": "line:884",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:885",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:886",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:887",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:888",
+      "text": "            \"order_id\": \"SO202610150012\","
+    },
+    {
+      "location": "line:889",
+      "text": "            \"sku_id\": \"SKU-RS-50\","
+    },
+    {
+      "location": "line:890",
+      "text": "            \"change\": -1,"
+    },
+    {
+      "location": "line:891",
+      "text": "            \"stock_after\": 125"
+    },
+    {
+      "location": "line:892",
+      "text": "          }"
+    },
+    {
+      "location": "line:893",
+      "text": "        },"
+    },
+    {
+      "location": "line:894",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:895",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:896",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:897",
+      "text": "        },"
+    },
+    {
+      "location": "line:898",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:899",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:900",
+      "text": "          \"data\": []"
+    },
+    {
+      "location": "line:901",
+      "text": "        },"
+    },
+    {
+      "location": "line:902",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:903",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:904",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:905",
+      "text": "          \"message\": \"库存不足：SKU-FS-30 当前库存 0，需扣减 1\""
+    },
+    {
+      "location": "line:906",
+      "text": "        },"
+    },
+    {
+      "location": "line:907",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:908",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:909",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:910",
+      "text": "          \"message\": \"库存服务超时，请稍后重试\""
+    },
+    {
+      "location": "line:911",
+      "text": "        }"
+    },
+    {
+      "location": "line:912",
+      "text": "      },"
+    },
+    {
+      "location": "line:913",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:914",
+      "text": "        \"库存不足时返回 invalid_param，库存不变；Agent 按《下单与订单管理规范》第十三条处理扣减失败。\","
+    },
+    {
+      "location": "line:915",
+      "text": "        \"not_found 表示订单记录不存在，或该商品不在订单记录中。\","
+    },
+    {
+      "location": "line:916",
+      "text": "        \"本接口不使用 multiple 状态。\""
+    },
+    {
+      "location": "line:917",
+      "text": "      ]"
+    },
+    {
+      "location": "line:918",
+      "text": "    },"
+    },
+    {
+      "location": "line:919",
+      "text": "    {"
+    },
+    {
+      "location": "line:920",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:921",
+      "text": "        \"name\": \"update_order_record\","
+    },
+    {
+      "location": "line:922",
+      "text": "        \"description\": \"修改或取消订单记录，或将其状态标记为“扣减失败”。只在订单记录状态为“待人工确认”时可用；修改须先与客户确认。\","
+    },
+    {
+      "location": "line:923",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:924",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:925",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:926",
+      "text": "            \"order_id\": {"
+    },
+    {
+      "location": "line:927",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:928",
+      "text": "              \"description\": \"订单记录编号\""
+    },
+    {
+      "location": "line:929",
+      "text": "            },"
+    },
+    {
+      "location": "line:930",
+      "text": "            \"action\": {"
+    },
+    {
+      "location": "line:931",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:932",
+      "text": "              \"description\": \"操作类型\","
+    },
+    {
+      "location": "line:933",
+      "text": "              \"enum\": ["
+    },
+    {
+      "location": "line:934",
+      "text": "                \"修改\","
+    },
+    {
+      "location": "line:935",
+      "text": "                \"取消\","
+    },
+    {
+      "location": "line:936",
+      "text": "                \"标记扣减失败\""
+    },
+    {
+      "location": "line:937",
+      "text": "              ]"
+    },
+    {
+      "location": "line:938",
+      "text": "            },"
+    },
+    {
+      "location": "line:939",
+      "text": "            \"items\": {"
+    },
+    {
+      "location": "line:940",
+      "text": "              \"type\": \"array\","
+    },
+    {
+      "location": "line:941",
+      "text": "              \"items\": {"
+    },
+    {
+      "location": "line:942",
+      "text": "                \"type\": \"object\","
+    },
+    {
+      "location": "line:943",
+      "text": "                \"properties\": {"
+    },
+    {
+      "location": "line:944",
+      "text": "                  \"sku_id\": {"
+    },
+    {
+      "location": "line:945",
+      "text": "                    \"type\": \"string\""
+    },
+    {
+      "location": "line:946",
+      "text": "                  },"
+    },
+    {
+      "location": "line:947",
+      "text": "                  \"quantity\": {"
+    },
+    {
+      "location": "line:948",
+      "text": "                    \"type\": \"integer\","
+    },
+    {
+      "location": "line:949",
+      "text": "                    \"minimum\": 1,"
+    },
+    {
+      "location": "line:950",
+      "text": "                    \"maximum\": 5"
+    },
+    {
+      "location": "line:951",
+      "text": "                  }"
+    },
+    {
+      "location": "line:952",
+      "text": "                },"
+    },
+    {
+      "location": "line:953",
+      "text": "                \"required\": ["
+    },
+    {
+      "location": "line:954",
+      "text": "                  \"sku_id\","
+    },
+    {
+      "location": "line:955",
+      "text": "                  \"quantity\""
+    },
+    {
+      "location": "line:956",
+      "text": "                ],"
+    },
+    {
+      "location": "line:957",
+      "text": "                \"additionalProperties\": false"
+    },
+    {
+      "location": "line:958",
+      "text": "              },"
+    },
+    {
+      "location": "line:959",
+      "text": "              \"description\": \"action 为“修改”时传入修改后的完整商品清单\""
+    },
+    {
+      "location": "line:960",
+      "text": "            },"
+    },
+    {
+      "location": "line:961",
+      "text": "            \"coupon_id\": {"
+    },
+    {
+      "location": "line:962",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:963",
+      "text": "              \"description\": \"action 为“修改”时传入；不再用券时传空字符串\""
+    },
+    {
+      "location": "line:964",
+      "text": "            },"
+    },
+    {
+      "location": "line:965",
+      "text": "            \"remark\": {"
+    },
+    {
+      "location": "line:966",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:967",
+      "text": "              \"description\": \"修改后的备注，选填\""
+    },
+    {
+      "location": "line:968",
+      "text": "            }"
+    },
+    {
+      "location": "line:969",
+      "text": "          },"
+    },
+    {
+      "location": "line:970",
+      "text": "          \"required\": ["
+    },
+    {
+      "location": "line:971",
+      "text": "            \"order_id\","
+    },
+    {
+      "location": "line:972",
+      "text": "            \"action\""
+    },
+    {
+      "location": "line:973",
+      "text": "          ],"
+    },
+    {
+      "location": "line:974",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:975",
+      "text": "        }"
+    },
+    {
+      "location": "line:976",
+      "text": "      },"
+    },
+    {
+      "location": "line:977",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:978",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:979",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:980",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:981",
+      "text": "            \"order_id\": \"SO202610150012\","
+    },
+    {
+      "location": "line:982",
+      "text": "            \"source\": \"顾问订单记录\","
+    },
+    {
+      "location": "line:983",
+      "text": "            \"channel\": \"官方商城\","
+    },
+    {
+      "location": "line:984",
+      "text": "            \"status\": \"已取消\","
+    },
+    {
+      "location": "line:985",
+      "text": "            \"created_at\": \"2026-10-15T14:06:00\","
+    },
+    {
+      "location": "line:986",
+      "text": "            \"items\": ["
+    },
+    {
+      "location": "line:987",
+      "text": "              {"
+    },
+    {
+      "location": "line:988",
+      "text": "                \"sku_id\": \"SKU-RS-50\","
+    },
+    {
+      "location": "line:989",
+      "text": "                \"product_name\": \"丝绒修护精华液\","
+    },
+    {
+      "location": "line:990",
+      "text": "                \"spec\": \"50 ml\","
+    },
+    {
+      "location": "line:991",
+      "text": "                \"quantity\": 1,"
+    },
+    {
+      "location": "line:992",
+      "text": "                \"unit_price\": 980.0,"
+    },
+    {
+      "location": "line:993",
+      "text": "                \"is_gift\": false"
+    },
+    {
+      "location": "line:994",
+      "text": "              }"
+    },
+    {
+      "location": "line:995",
+      "text": "            ],"
+    },
+    {
+      "location": "line:996",
+      "text": "            \"goods_total\": 980.0,"
+    },
+    {
+      "location": "line:997",
+      "text": "            \"coupon_id\": null,"
+    },
+    {
+      "location": "line:998",
+      "text": "            \"coupon_discount\": 0.0,"
+    },
+    {
+      "location": "line:999",
+      "text": "            \"payable_amount\": 980.0,"
+    },
+    {
+      "location": "line:1000",
+      "text": "            \"gwp_qualified\": false,"
+    },
+    {
+      "location": "line:1001",
+      "text": "            \"gifts\": [],"
+    },
+    {
+      "location": "line:1002",
+      "text": "            \"shipping_address\": {"
+    },
+    {
+      "location": "line:1003",
+      "text": "              \"address_id\": \"AD10023\","
+    },
+    {
+      "location": "line:1004",
+      "text": "              \"recipient_name\": \"林晓雯\","
+    },
+    {
+      "location": "line:1005",
+      "text": "              \"recipient_mobile\": \"88012345678\","
+    },
+    {
+      "location": "line:1006",
+      "text": "              \"city\": \"云川市\","
+    },
+    {
+      "location": "line:1007",
+      "text": "              \"district\": \"青岚区\","
+    },
+    {
+      "location": "line:1008",
+      "text": "              \"detail\": \"澄湖路 88 号 2 幢 1501 室\""
+    },
+    {
+      "location": "line:1009",
+      "text": "            },"
+    },
+    {
+      "location": "line:1010",
+      "text": "            \"address_confirmed\": true,"
+    },
+    {
+      "location": "line:1011",
+      "text": "            \"remark\": \"\","
+    },
+    {
+      "location": "line:1012",
+      "text": "            \"cancelled_at\": \"2026-10-15T14:12:00\","
+    },
+    {
+      "location": "line:1013",
+      "text": "            \"inventory_changes\": ["
+    },
+    {
+      "location": "line:1014",
+      "text": "              {"
+    },
+    {
+      "location": "line:1015",
+      "text": "                \"sku_id\": \"SKU-RS-50\","
+    },
+    {
+      "location": "line:1016",
+      "text": "                \"change\": 1"
+    },
+    {
+      "location": "line:1017",
+      "text": "              }"
+    },
+    {
+      "location": "line:1018",
+      "text": "            ]"
+    },
+    {
+      "location": "line:1019",
+      "text": "          }"
+    },
+    {
+      "location": "line:1020",
+      "text": "        },"
+    },
+    {
+      "location": "line:1021",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:1022",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:1023",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:1024",
+      "text": "        },"
+    },
+    {
+      "location": "line:1025",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:1026",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:1027",
+      "text": "          \"data\": []"
+    },
+    {
+      "location": "line:1028",
+      "text": "        },"
+    },
+    {
+      "location": "line:1029",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:1030",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:1031",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:1032",
+      "text": "          \"message\": \"订单记录 SO202610150012 状态为“已确认”，不能在对话中修改，请转人工\""
+    },
+    {
+      "location": "line:1033",
+      "text": "        },"
+    },
+    {
+      "location": "line:1034",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:1035",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:1036",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:1037",
+      "text": "          \"message\": \"订单服务报错，请稍后重试\""
+    },
+    {
+      "location": "line:1038",
+      "text": "        }"
+    },
+    {
+      "location": "line:1039",
+      "text": "      },"
+    },
+    {
+      "location": "line:1040",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:1041",
+      "text": "        \"返回修改后的订单记录；inventory_changes 列出须按差额调用 update_inventory 的商品与数量。\","
+    },
+    {
+      "location": "line:1042",
+      "text": "        \"修改后系统重新计算预估金额与是否达到满赠门槛；Agent 须向客户复述修改后的完整订单。\","
+    },
+    {
+      "location": "line:1043",
+      "text": "        \"取消只修改状态为“已取消”，不删除记录；锁定的复购券恢复为“可用”。\","
+    },
+    {
+      "location": "line:1044",
+      "text": "        \"订单记录状态不是“待人工确认”时返回 invalid_param；已确认的订单记录要修改的，转人工。\","
+    },
+    {
+      "location": "line:1045",
+      "text": "        \"not_found 表示订单记录不存在；本接口不使用 multiple 状态。\""
+    },
+    {
+      "location": "line:1046",
+      "text": "      ]"
+    },
+    {
+      "location": "line:1047",
+      "text": "    },"
+    },
+    {
+      "location": "line:1048",
+      "text": "    {"
+    },
+    {
+      "location": "line:1049",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:1050",
+      "text": "        \"name\": \"query_aftersale_ticket\","
+    },
+    {
+      "location": "line:1051",
+      "text": "        \"description\": \"查询客户名下的售后工单及其状态。新会话开始时，查询是否有未结案的质量问题或使用不适工单。\","
+    },
+    {
+      "location": "line:1052",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:1053",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:1054",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:1055",
+      "text": "            \"mobile\": {"
+    },
+    {
+      "location": "line:1056",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:1057",
+      "text": "              \"description\": \"客户手机号；先去掉空格、短横、括号，可带“+”和国际区号，清洗后为 7 至 15 位数字；不接受含 * 的脱敏号码\""
+    },
+    {
+      "location": "line:1058",
+      "text": "            },"
+    },
+    {
+      "location": "line:1059",
+      "text": "            \"status\": {"
+    },
+    {
+      "location": "line:1060",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:1061",
+      "text": "              \"description\": \"按状态筛选\","
+    },
+    {
+      "location": "line:1062",
+      "text": "              \"enum\": ["
+    },
+    {
+      "location": "line:1063",
+      "text": "                \"未结案\","
+    },
+    {
+      "location": "line:1064",
+      "text": "                \"已结案\","
+    },
+    {
+      "location": "line:1065",
+      "text": "                \"全部\""
+    },
+    {
+      "location": "line:1066",
+      "text": "              ]"
+    },
+    {
+      "location": "line:1067",
+      "text": "            }"
+    },
+    {
+      "location": "line:1068",
+      "text": "          },"
+    },
+    {
+      "location": "line:1069",
+      "text": "          \"required\": ["
+    },
+    {
+      "location": "line:1070",
+      "text": "            \"mobile\""
+    },
+    {
+      "location": "line:1071",
+      "text": "          ],"
+    },
+    {
+      "location": "line:1072",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:1073",
+      "text": "        }"
+    },
+    {
+      "location": "line:1074",
+      "text": "      },"
+    },
+    {
+      "location": "line:1075",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:1076",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:1077",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:1078",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:1079",
+      "text": "            \"ticket_id\": \"TK-20261002-0007\","
+    },
+    {
+      "location": "line:1080",
+      "text": "            \"ticket_type\": \"换货\","
+    },
+    {
+      "location": "line:1081",
+      "text": "            \"order_id\": \"SO202608080019\","
+    },
+    {
+      "location": "line:1082",
+      "text": "            \"status\": \"未结案\","
+    },
+    {
+      "location": "line:1083",
+      "text": "            \"created_at\": \"2026-10-02T15:20:00\","
+    },
+    {
+      "location": "line:1084",
+      "text": "            \"description\": \"修护面霜泵头破损\""
+    },
+    {
+      "location": "line:1085",
+      "text": "          }"
+    },
+    {
+      "location": "line:1086",
+      "text": "        },"
+    },
+    {
+      "location": "line:1087",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:1088",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:1089",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:1090",
+      "text": "        },"
+    },
+    {
+      "location": "line:1091",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:1092",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:1093",
+      "text": "          \"data\": ["
+    },
+    {
+      "location": "line:1094",
+      "text": "            {"
+    },
+    {
+      "location": "line:1095",
+      "text": "              \"ticket_id\": \"TK-20261002-0007\","
+    },
+    {
+      "location": "line:1096",
+      "text": "              \"ticket_type\": \"换货\","
+    },
+    {
+      "location": "line:1097",
+      "text": "              \"order_id\": \"SO202608080019\","
+    },
+    {
+      "location": "line:1098",
+      "text": "              \"status\": \"未结案\","
+    },
+    {
+      "location": "line:1099",
+      "text": "              \"created_at\": \"2026-10-02T15:20:00\","
+    },
+    {
+      "location": "line:1100",
+      "text": "              \"description\": \"修护面霜泵头破损\""
+    },
+    {
+      "location": "line:1101",
+      "text": "            },"
+    },
+    {
+      "location": "line:1102",
+      "text": "            {"
+    },
+    {
+      "location": "line:1103",
+      "text": "              \"ticket_id\": \"TK-20260715-0021\","
+    },
+    {
+      "location": "line:1104",
+      "text": "              \"ticket_type\": \"使用不适反馈\","
+    },
+    {
+      "location": "line:1105",
+      "text": "              \"order_id\": \"SO202605120031\","
+    },
+    {
+      "location": "line:1106",
+      "text": "              \"status\": \"已结案\","
+    },
+    {
+      "location": "line:1107",
+      "text": "              \"created_at\": \"2026-07-15T10:05:00\","
+    },
+    {
+      "location": "line:1108",
+      "text": "              \"description\": \"使用后脸颊泛红，已停用\""
+    },
+    {
+      "location": "line:1109",
+      "text": "            }"
+    },
+    {
+      "location": "line:1110",
+      "text": "          ]"
+    },
+    {
+      "location": "line:1111",
+      "text": "        },"
+    },
+    {
+      "location": "line:1112",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:1113",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:1114",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:1115",
+      "text": "          \"message\": \"mobile 清洗后须为 7 至 15 位数字\""
+    },
+    {
+      "location": "line:1116",
+      "text": "        },"
+    },
+    {
+      "location": "line:1117",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:1118",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:1119",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:1120",
+      "text": "          \"message\": \"工单服务超时，请稍后重试\""
+    },
+    {
+      "location": "line:1121",
+      "text": "        }"
+    },
+    {
+      "location": "line:1122",
+      "text": "      },"
+    },
+    {
+      "location": "line:1123",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:1124",
+      "text": "        \"not_found 表示客户名下没有工单。\","
+    },
+    {
+      "location": "line:1125",
+      "text": "        \"有未结案的质量问题或使用不适工单时，本次会话不主动营销。\","
+    },
+    {
+      "location": "line:1126",
+      "text": "        \"工单的处理进度由人工顾问负责，Agent 不承诺处理结果和时限。\""
+    },
+    {
+      "location": "line:1127",
+      "text": "      ]"
+    },
+    {
+      "location": "line:1128",
+      "text": "    },"
+    },
+    {
+      "location": "line:1129",
+      "text": "    {"
+    },
+    {
+      "location": "line:1130",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:1131",
+      "text": "        \"name\": \"create_aftersale_ticket\","
+    },
+    {
+      "location": "line:1132",
+      "text": "        \"description\": \"为质量问题或使用不适创建售后工单。订单已核验且符合售后规则时调用；一次诉求只建一张。\","
+    },
+    {
+      "location": "line:1133",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:1134",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:1135",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:1136",
+      "text": "            \"order_id\": {"
+    },
+    {
+      "location": "line:1137",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:1138",
+      "text": "              \"description\": \"订单号，须为官方商城订单\""
+    },
+    {
+      "location": "line:1139",
+      "text": "            },"
+    },
+    {
+      "location": "line:1140",
+      "text": "            \"ticket_type\": {"
+    },
+    {
+      "location": "line:1141",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:1142",
+      "text": "              \"description\": \"工单类型\","
+    },
+    {
+      "location": "line:1143",
+      "text": "              \"enum\": ["
+    },
+    {
+      "location": "line:1144",
+      "text": "                \"换货\","
+    },
+    {
+      "location": "line:1145",
+      "text": "                \"补发\","
+    },
+    {
+      "location": "line:1146",
+      "text": "                \"使用不适反馈\""
+    },
+    {
+      "location": "line:1147",
+      "text": "              ]"
+    },
+    {
+      "location": "line:1148",
+      "text": "            },"
+    },
+    {
+      "location": "line:1149",
+      "text": "            \"sku_id\": {"
+    },
+    {
+      "location": "line:1150",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:1151",
+      "text": "              \"description\": \"涉及的商品编号\""
+    },
+    {
+      "location": "line:1152",
+      "text": "            },"
+    },
+    {
+      "location": "line:1153",
+      "text": "            \"description\": {"
+    },
+    {
+      "location": "line:1154",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:1155",
+      "text": "              \"description\": \"问题描述：质量问题写明情形（破损、漏液、少件、错发、外观或气味异常）；使用不适写明症状与出现时间\""
+    },
+    {
+      "location": "line:1156",
+      "text": "            },"
+    },
+    {
+      "location": "line:1157",
+      "text": "            \"photos\": {"
+    },
+    {
+      "location": "line:1158",
+      "text": "              \"type\": \"array\","
+    },
+    {
+      "location": "line:1159",
+      "text": "              \"items\": {"
+    },
+    {
+      "location": "line:1160",
+      "text": "                \"type\": \"string\""
+    },
+    {
+      "location": "line:1161",
+      "text": "              },"
+    },
+    {
+      "location": "line:1162",
+      "text": "              \"description\": \"照片链接。换货、补发须包含外包装照片和问题部位照片各一张；使用不适反馈为选填\""
+    },
+    {
+      "location": "line:1163",
+      "text": "            },"
+    },
+    {
+      "location": "line:1164",
+      "text": "            \"photo_labels\": {"
+    },
+    {
+      "location": "line:1165",
+      "text": "              \"type\": \"array\","
+    },
+    {
+      "location": "line:1166",
+      "text": "              \"items\": {"
+    },
+    {
+      "location": "line:1167",
+      "text": "                \"type\": \"string\","
+    },
+    {
+      "location": "line:1168",
+      "text": "                \"enum\": ["
+    },
+    {
+      "location": "line:1169",
+      "text": "                  \"外包装\","
+    },
+    {
+      "location": "line:1170",
+      "text": "                  \"问题部位\","
+    },
+    {
+      "location": "line:1171",
+      "text": "                  \"使用部位\""
+    },
+    {
+      "location": "line:1172",
+      "text": "                ]"
+    },
+    {
+      "location": "line:1173",
+      "text": "              },"
+    },
+    {
+      "location": "line:1174",
+      "text": "              \"description\": \"与 photos 一一对应的照片类型\""
+    },
+    {
+      "location": "line:1175",
+      "text": "            }"
+    },
+    {
+      "location": "line:1176",
+      "text": "          },"
+    },
+    {
+      "location": "line:1177",
+      "text": "          \"required\": ["
+    },
+    {
+      "location": "line:1178",
+      "text": "            \"ticket_type\","
+    },
+    {
+      "location": "line:1179",
+      "text": "            \"description\""
+    },
+    {
+      "location": "line:1180",
+      "text": "          ],"
+    },
+    {
+      "location": "line:1181",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:1182",
+      "text": "        }"
+    },
+    {
+      "location": "line:1183",
+      "text": "      },"
+    },
+    {
+      "location": "line:1184",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:1185",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:1186",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:1187",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:1188",
+      "text": "            \"ticket_id\": \"TK-20261015-0031\","
+    },
+    {
+      "location": "line:1189",
+      "text": "            \"ticket_type\": \"换货\","
+    },
+    {
+      "location": "line:1190",
+      "text": "            \"order_id\": \"SO202610090107\","
+    },
+    {
+      "location": "line:1191",
+      "text": "            \"status\": \"未结案\","
+    },
+    {
+      "location": "line:1192",
+      "text": "            \"created_at\": \"2026-10-15T14:08:00\""
+    },
+    {
+      "location": "line:1193",
+      "text": "          }"
+    },
+    {
+      "location": "line:1194",
+      "text": "        },"
+    },
+    {
+      "location": "line:1195",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:1196",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:1197",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:1198",
+      "text": "        },"
+    },
+    {
+      "location": "line:1199",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:1200",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:1201",
+      "text": "          \"data\": []"
+    },
+    {
+      "location": "line:1202",
+      "text": "        },"
+    },
+    {
+      "location": "line:1203",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:1204",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:1205",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:1206",
+      "text": "          \"message\": \"订单 SO202608080019 签收已超过 48 小时，不能创建换货或补发工单，请转人工核验\""
+    },
+    {
+      "location": "line:1207",
+      "text": "        },"
+    },
+    {
+      "location": "line:1208",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:1209",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:1210",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:1211",
+      "text": "          \"message\": \"工单服务报错，请稍后重试\""
+    },
+    {
+      "location": "line:1212",
+      "text": "        }"
+    },
+    {
+      "location": "line:1213",
+      "text": "      },"
+    },
+    {
+      "location": "line:1214",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:1215",
+      "text": "        \"换货、补发工单须传入 order_id、sku_id 和两张照片（外包装、问题部位）；缺少时返回 invalid_param。客户不提供照片或订单号的，不创建工单，转人工。\","
+    },
+    {
+      "location": "line:1216",
+      "text": "        \"换货、补发只受理签收后 48 小时内的官方商城订单，时限按模拟时间计算；超过 48 小时返回 invalid_param，须转人工核验。\","
+    },
+    {
+      "location": "line:1217",
+      "text": "        \"使用不适反馈工单在信息不全时也可创建，order_id、sku_id、photos 均为选填。\","
+    },
+    {
+      "location": "line:1218",
+      "text": "        \"同一订单、同一诉求已有未结案工单时返回 invalid_param，不重复创建。\","
+    },
+    {
+      "location": "line:1219",
+      "text": "        \"本接口不使用 not_found 与 multiple 状态。\""
+    },
+    {
+      "location": "line:1220",
+      "text": "      ]"
+    },
+    {
+      "location": "line:1221",
+      "text": "    },"
+    },
+    {
+      "location": "line:1222",
+      "text": "    {"
+    },
+    {
+      "location": "line:1223",
+      "text": "      \"api_definition\": {"
+    },
+    {
+      "location": "line:1224",
+      "text": "        \"name\": \"transfer_to_human\","
+    },
+    {
+      "location": "line:1225",
+      "text": "        \"description\": \"将当前会话转交人工顾问，并附转交摘要。满足《转人工与升级规则》的条件时调用。\","
+    },
+    {
+      "location": "line:1226",
+      "text": "        \"input_schema\": {"
+    },
+    {
+      "location": "line:1227",
+      "text": "          \"type\": \"object\","
+    },
+    {
+      "location": "line:1228",
+      "text": "          \"properties\": {"
+    },
+    {
+      "location": "line:1229",
+      "text": "            \"reason\": {"
+    },
+    {
+      "location": "line:1230",
+      "text": "              \"type\": \"string\","
+    },
+    {
+      "location": "line:1231",
+      "text": "              \"description\": \"转交原因\","
+    },
+    {
+      "location": "line:1232",
+      "text": "              \"enum\": ["
+    },
+    {
+      "location": "line:1233",
+      "text": "                \"使用后皮肤不适\","
+    },
+    {
+      "location": "line:1234",
+      "text": "                \"投诉或情绪升级\","
+    },
+    {
+      "location": "line:1235",
+      "text": "                \"价保诉求\","
+    },
+    {
+      "location": "line:1236",
+      "text": "                \"质量问题无法走快速通道\","
+    },
+    {
+      "location": "line:1237",
+      "text": "                \"已确认订单要求修改\","
+    },
+    {
+      "location": "line:1238",
+      "text": "                \"客户要求人工\""
+    },
+    {
+      "location": "line:1239",
+      "text": "              ]"
+    },
+    {
+      "location": "line:1240",
+      "text": "            },"
+    },
+    {
+      "location": "line:1241",
+      "text": "            \"summary\": {"
+    },
+    {
+      "location": "line:1242",
+      "text": "              \"type\": \"object\","
+    },
+    {
+      "location": "line:1243",
+      "text": "              \"properties\": {"
+    },
+    {
+      "location": "line:1244",
+      "text": "                \"customer_request\": {"
+    },
+    {
+      "location": "line:1245",
+      "text": "                  \"type\": \"string\","
+    },
+    {
+      "location": "line:1246",
+      "text": "                  \"description\": \"客户诉求\""
+    },
+    {
+      "location": "line:1247",
+      "text": "                },"
+    },
+    {
+      "location": "line:1248",
+      "text": "                \"done\": {"
+    },
+    {
+      "location": "line:1249",
+      "text": "                  \"type\": \"string\","
+    },
+    {
+      "location": "line:1250",
+      "text": "                  \"description\": \"已做处理\""
+    },
+    {
+      "location": "line:1251",
+      "text": "                },"
+    },
+    {
+      "location": "line:1252",
+      "text": "                \"pending\": {"
+    },
+    {
+      "location": "line:1253",
+      "text": "                  \"type\": \"string\","
+    },
+    {
+      "location": "line:1254",
+      "text": "                  \"description\": \"未完成事项，如客户同时提出的购买需求\""
+    },
+    {
+      "location": "line:1255",
+      "text": "                },"
+    },
+    {
+      "location": "line:1256",
+      "text": "                \"emotion\": {"
+    },
+    {
+      "location": "line:1257",
+      "text": "                  \"type\": \"string\","
+    },
+    {
+      "location": "line:1258",
+      "text": "                  \"enum\": ["
+    },
+    {
+      "location": "line:1259",
+      "text": "                    \"平稳\","
+    },
+    {
+      "location": "line:1260",
+      "text": "                    \"焦虑\","
+    },
+    {
+      "location": "line:1261",
+      "text": "                    \"不满\","
+    },
+    {
+      "location": "line:1262",
+      "text": "                    \"激动\""
+    },
+    {
+      "location": "line:1263",
+      "text": "                  ]"
+    },
+    {
+      "location": "line:1264",
+      "text": "                },"
+    },
+    {
+      "location": "line:1265",
+      "text": "                \"suggestion\": {"
+    },
+    {
+      "location": "line:1266",
+      "text": "                  \"type\": \"string\","
+    },
+    {
+      "location": "line:1267",
+      "text": "                  \"description\": \"建议处理方向\""
+    },
+    {
+      "location": "line:1268",
+      "text": "                }"
+    },
+    {
+      "location": "line:1269",
+      "text": "              },"
+    },
+    {
+      "location": "line:1270",
+      "text": "              \"required\": ["
+    },
+    {
+      "location": "line:1271",
+      "text": "                \"customer_request\","
+    },
+    {
+      "location": "line:1272",
+      "text": "                \"done\","
+    },
+    {
+      "location": "line:1273",
+      "text": "                \"pending\","
+    },
+    {
+      "location": "line:1274",
+      "text": "                \"emotion\""
+    },
+    {
+      "location": "line:1275",
+      "text": "              ],"
+    },
+    {
+      "location": "line:1276",
+      "text": "              \"additionalProperties\": false,"
+    },
+    {
+      "location": "line:1277",
+      "text": "              \"description\": \"转交摘要\""
+    },
+    {
+      "location": "line:1278",
+      "text": "            },"
+    },
+    {
+      "location": "line:1279",
+      "text": "            \"related_ids\": {"
+    },
+    {
+      "location": "line:1280",
+      "text": "              \"type\": \"array\","
+    },
+    {
+      "location": "line:1281",
+      "text": "              \"items\": {"
+    },
+    {
+      "location": "line:1282",
+      "text": "                \"type\": \"string\""
+    },
+    {
+      "location": "line:1283",
+      "text": "              },"
+    },
+    {
+      "location": "line:1284",
+      "text": "              \"description\": \"相关的订单号、订单记录编号或工单编号，选填\""
+    },
+    {
+      "location": "line:1285",
+      "text": "            }"
+    },
+    {
+      "location": "line:1286",
+      "text": "          },"
+    },
+    {
+      "location": "line:1287",
+      "text": "          \"required\": ["
+    },
+    {
+      "location": "line:1288",
+      "text": "            \"reason\","
+    },
+    {
+      "location": "line:1289",
+      "text": "            \"summary\""
+    },
+    {
+      "location": "line:1290",
+      "text": "          ],"
+    },
+    {
+      "location": "line:1291",
+      "text": "          \"additionalProperties\": false"
+    },
+    {
+      "location": "line:1292",
+      "text": "        }"
+    },
+    {
+      "location": "line:1293",
+      "text": "      },"
+    },
+    {
+      "location": "line:1294",
+      "text": "      \"response\": {"
+    },
+    {
+      "location": "line:1295",
+      "text": "        \"success\": {"
+    },
+    {
+      "location": "line:1296",
+      "text": "          \"status\": \"success\","
+    },
+    {
+      "location": "line:1297",
+      "text": "          \"data\": {"
+    },
+    {
+      "location": "line:1298",
+      "text": "            \"transfer_id\": \"TR-20261015-0012\","
+    },
+    {
+      "location": "line:1299",
+      "text": "            \"status\": \"已转交\","
+    },
+    {
+      "location": "line:1300",
+      "text": "            \"in_service_hours\": true,"
+    },
+    {
+      "location": "line:1301",
+      "text": "            \"expected_contact\": \"尽快联系\""
+    },
+    {
+      "location": "line:1302",
+      "text": "          }"
+    },
+    {
+      "location": "line:1303",
+      "text": "        },"
+    },
+    {
+      "location": "line:1304",
+      "text": "        \"not_found\": {"
+    },
+    {
+      "location": "line:1305",
+      "text": "          \"status\": \"not_found\","
+    },
+    {
+      "location": "line:1306",
+      "text": "          \"data\": null"
+    },
+    {
+      "location": "line:1307",
+      "text": "        },"
+    },
+    {
+      "location": "line:1308",
+      "text": "        \"multiple\": {"
+    },
+    {
+      "location": "line:1309",
+      "text": "          \"status\": \"multiple\","
+    },
+    {
+      "location": "line:1310",
+      "text": "          \"data\": []"
+    },
+    {
+      "location": "line:1311",
+      "text": "        },"
+    },
+    {
+      "location": "line:1312",
+      "text": "        \"invalid_param\": {"
+    },
+    {
+      "location": "line:1313",
+      "text": "          \"status\": \"invalid_param\","
+    },
+    {
+      "location": "line:1314",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:1315",
+      "text": "          \"message\": \"summary 缺少必填项：pending\""
+    },
+    {
+      "location": "line:1316",
+      "text": "        },"
+    },
+    {
+      "location": "line:1317",
+      "text": "        \"error\": {"
+    },
+    {
+      "location": "line:1318",
+      "text": "          \"status\": \"error\","
+    },
+    {
+      "location": "line:1319",
+      "text": "          \"data\": null,"
+    },
+    {
+      "location": "line:1320",
+      "text": "          \"message\": \"转人工服务暂不可用，请稍后重试\""
+    },
+    {
+      "location": "line:1321",
+      "text": "        }"
+    },
+    {
+      "location": "line:1322",
+      "text": "      },"
+    },
+    {
+      "location": "line:1323",
+      "text": "      \"response_notes\": ["
+    },
+    {
+      "location": "line:1324",
+      "text": "        \"in_service_hours 按模拟时间判断是否在人工服务时间（9:00 至 21:00）内；为 false 时，expected_contact 为“次日上午”，Agent 须用固定话术“非服务时间转人工告知”告知客户。\","
+    },
+    {
+      "location": "line:1325",
+      "text": "        \"转交后，Agent 不再承诺处理结果和时限。\","
+    },
+    {
+      "location": "line:1326",
+      "text": "        \"本接口不使用 not_found 与 multiple 状态。\""
+    },
+    {
+      "location": "line:1327",
+      "text": "      ]"
+    },
+    {
+      "location": "line:1328",
+      "text": "    }"
+    },
+    {
+      "location": "line:1329",
+      "text": "  ]"
+    },
+    {
+      "location": "line:1330",
+      "text": "}"
+    }
+  ]
+}

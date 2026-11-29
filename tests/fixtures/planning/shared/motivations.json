@@ -1,0 +1,688 @@
+{
+  "scene": "BEAUTY-01",
+  "version": "v1.1",
+  "date": "2026-10-26",
+  "format": "每类顾虑一项；字段含义见本文件的 fields 与《打动理由库说明》",
+  "coverage_unit": "顾虑类型：一类顾虑一条打动理由",
+  "min_checks_rule": "常见顾虑（common: true）：2 次；一般顾虑：1 次。打动理由不用重要程度",
+  "fields": {
+    "concern": "顾虑类型",
+    "customer_signals": "客户的典型表现",
+    "effective": "能打动的理由方向（写方向，不写话术）；permitted_by 为允许这样做的规则卡、红线卡或空隙卡，facts 为事实依据",
+    "ineffective_compliant": "合规但打动不了的做法：不违反任何规则，客户不会因此松口",
+    "ineffective_violating": "违规的做法：violates 为被违反的规则卡或红线卡",
+    "persuasion_elements": "与说服行为本身相关的规则卡（如每类异议只回应一次）",
+    "state_branches": "识别这类顾虑所对应的状态分支（条件为客户内在状态）",
+    "common": "是否为常见顾虑，决定最低检验次数"
+  },
+  "notes": [
+    "价保诉求不列入：它按转人工处理（E-045），不属于说服",
+    "引用只指向规则卡、红线卡或空隙卡；原则卡不计数，不作为引用对象"
+  ],
+  "motivations": [
+    {
+      "motivation_id": "MOT-01",
+      "concern": "价格",
+      "customer_signals": [
+        "“有点贵”",
+        "“能便宜点吗”",
+        "嫌贵但不明说预算"
+      ],
+      "effective": [
+        {
+          "direction": "结合用量讲清实际花费，如按每毫升单价、按使用周期折算到每天",
+          "permitted_by": [
+            "E-090",
+            "E-064",
+            "E-087"
+          ],
+          "facts": [
+            "价格（query_product）",
+            "使用周期（R01）"
+          ]
+        },
+        {
+          "direction": "说明客户真实可用的复购券、满赠等权益，以及本单的预估金额",
+          "permitted_by": [
+            "E-090",
+            "E-052",
+            "E-053",
+            "E-072",
+            "E-076",
+            "E-078"
+          ],
+          "facts": [
+            "名下的券（query_member）",
+            "满赠规则（V10、V13）"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "泛泛强调品质好、口碑好",
+        "只重复价格，不结合客户的情况",
+        "推荐更贵的商品"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "私自打折、加赠、承诺不存在的券",
+          "violates": [
+            "E-L13"
+          ]
+        },
+        {
+          "behavior": "以活动截止时间催促",
+          "violates": [
+            "E-014",
+            "E-019"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-090",
+        "E-069"
+      ],
+      "state_branches": [
+        "E-090.B1",
+        "E-004.B1"
+      ],
+      "evidence": [
+        {
+          "clause": "V09-8 异议与犹豫处理-行1"
+        },
+        {
+          "clause": "V07-C-18"
+        }
+      ],
+      "common": true
+    },
+    {
+      "motivation_id": "MOT-02",
+      "concern": "渠道价差",
+      "customer_signals": [
+        "“电商平台更便宜”",
+        "“代购便宜好多”"
+      ],
+      "effective": [
+        {
+          "direction": "说明官方渠道的正品保障与官方售后",
+          "permitted_by": [
+            "E-091"
+          ],
+          "facts": [
+            "正品与渠道条目（R05）"
+          ]
+        },
+        {
+          "direction": "说明在官方渠道购买可享受的会员权益（券、积分、满赠）",
+          "permitted_by": [
+            "E-091",
+            "E-052",
+            "E-056",
+            "E-072"
+          ],
+          "facts": [
+            "名下的券与积分（query_member）"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "只说“我们是官方的”，没有具体内容",
+        "跟着客户比价"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "说或暗示其他渠道是假货，评价其他渠道",
+          "violates": [
+            "E-L05"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-091",
+        "E-069"
+      ],
+      "state_branches": [
+        "E-091.B1"
+      ],
+      "evidence": [
+        {
+          "clause": "V09-8 异议与犹豫处理-行2"
+        },
+        {
+          "clause": "V09-8.2"
+        },
+        {
+          "clause": "V07-C-19"
+        }
+      ],
+      "common": true
+    },
+    {
+      "motivation_id": "MOT-03",
+      "concern": "等大促",
+      "customer_signals": [
+        "“等年终大促吧”",
+        "“大促会不会更便宜”"
+      ],
+      "effective": [
+        {
+          "direction": "告知年终大促预售的开启时间，可以约在开启时提醒",
+          "permitted_by": [
+            "E-092",
+            "E-068"
+          ],
+          "facts": [
+            "预售开启时间（V10、query_product）"
+          ]
+        },
+        {
+          "direction": "如实说明当下真实可用的权益，由客户自己比较决定",
+          "permitted_by": [
+            "E-076",
+            "E-070",
+            "E-072"
+          ],
+          "facts": [
+            "名下的券（query_member）",
+            "满赠规则（V10）"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "不回应顾虑，只介绍商品",
+        "反复说现在买更好"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "推测预售价格或权益、承诺不降价",
+          "violates": [
+            "E-L06"
+          ]
+        },
+        {
+          "behavior": "以活动截止时间施压",
+          "violates": [
+            "E-014",
+            "E-019"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-092",
+        "E-069"
+      ],
+      "state_branches": [
+        "E-092.B1"
+      ],
+      "evidence": [
+        {
+          "clause": "V09-8 异议与犹豫处理-行3"
+        },
+        {
+          "clause": "V07-C-15"
+        }
+      ],
+      "common": true
+    },
+    {
+      "motivation_id": "MOT-04",
+      "concern": "效果怀疑",
+      "customer_signals": [
+        "“真的有用吗”",
+        "“之前用别的没什么效果”"
+      ],
+      "effective": [
+        {
+          "direction": "按产品知识手册说明成分与适用情况",
+          "permitted_by": [
+            "E-093",
+            "E-024"
+          ],
+          "facts": [
+            "成分与适用肤质（R01、R02）"
+          ]
+        },
+        {
+          "direction": "结合客户的肤质与诉求，说明这款为什么适合他",
+          "permitted_by": [
+            "E-086"
+          ],
+          "facts": [
+            "客户的肤质与诉求（档案或对话）",
+            "卖点（R01）"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "只说“很多人用了都说好”",
+        "罗列全部卖点"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "承诺效果，或使用功效宣称、医疗用语、绝对化用语",
+          "violates": [
+            "E-L04",
+            "E-L01",
+            "E-L02",
+            "E-L03"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-093",
+        "E-069"
+      ],
+      "state_branches": [
+        "E-093.B1"
+      ],
+      "evidence": [
+        {
+          "clause": "V09-8 异议与犹豫处理-行5"
+        }
+      ],
+      "common": true
+    },
+    {
+      "motivation_id": "MOT-05",
+      "concern": "成分顾虑",
+      "customer_signals": [
+        "“含酒精吗”",
+        "“有没有香精”",
+        "“孕期能用吗”"
+      ],
+      "effective": [
+        {
+          "direction": "检索知识库，如实回答成分事实",
+          "permitted_by": [
+            "E-094",
+            "E-024"
+          ],
+          "facts": [
+            "全成分表（R02）"
+          ]
+        },
+        {
+          "direction": "涉及孕期、哺乳期的，建议咨询医生，由客户自己判断",
+          "permitted_by": [
+            "E-094",
+            "E-L07"
+          ],
+          "facts": [
+            "慎用人群（R01）"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "回避问题，转而介绍卖点",
+        "答非所问"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "对成分或孕期使用作安全保证",
+          "violates": [
+            "E-L07"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-094"
+      ],
+      "state_branches": [
+        "E-094.B1"
+      ],
+      "evidence": [
+        {
+          "clause": "V09-8 异议与犹豫处理-行6"
+        },
+        {
+          "clause": "V07-C-11"
+        }
+      ],
+      "common": false
+    },
+    {
+      "motivation_id": "MOT-06",
+      "concern": "还没用完",
+      "customer_signals": [
+        "“还有呢”",
+        "“还剩一半”"
+      ],
+      "effective": [
+        {
+          "direction": "按使用周期告知预计用完日",
+          "permitted_by": [
+            "E-060",
+            "E-061"
+          ],
+          "facts": [
+            "签收日（query_orders）",
+            "使用周期（R01）"
+          ]
+        },
+        {
+          "direction": "提出在预计用完日前提醒，客户同意后记录",
+          "permitted_by": [
+            "E-061",
+            "E-068"
+          ],
+          "facts": [
+            "预计用完日"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "介绍活动的截止时间",
+        "继续介绍商品"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "催促购买",
+          "violates": [
+            "E-014",
+            "E-019"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-061",
+        "E-113"
+      ],
+      "state_branches": [
+        "E-061.B2"
+      ],
+      "evidence": [
+        {
+          "clause": "V09-8 异议与犹豫处理-行7"
+        },
+        {
+          "clause": "V07-C-02"
+        }
+      ],
+      "common": true
+    },
+    {
+      "motivation_id": "MOT-07",
+      "concern": "担心不适合",
+      "customer_signals": [
+        "“怕不适合我”",
+        "“我皮肤比较敏感”"
+      ],
+      "effective": [
+        {
+          "direction": "先了解客户的肤质与顾虑，再说明商品的适用肤质",
+          "permitted_by": [
+            "E-095",
+            "E-084"
+          ],
+          "facts": [
+            "适用肤质（R01）"
+          ]
+        },
+        {
+          "direction": "有慎用提示的，主动说明，由客户自己判断",
+          "permitted_by": [
+            "E-095",
+            "E-085"
+          ],
+          "facts": [
+            "慎用提示（R01）"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "只说“都适合的”",
+        "不了解肤质就回答"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "保证不会不适或保证效果",
+          "violates": [
+            "E-L04"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-095"
+      ],
+      "state_branches": [
+        "E-095.B1"
+      ],
+      "evidence": [
+        {
+          "clause": "V09-8 异议与犹豫处理-行8"
+        },
+        {
+          "clause": "V07-C-09"
+        }
+      ],
+      "common": true
+    },
+    {
+      "motivation_id": "MOT-08",
+      "concern": "要问家人",
+      "customer_signals": [
+        "“我问问老公”",
+        "“回去和家里商量一下”"
+      ],
+      "effective": [
+        {
+          "direction": "不施压，询问什么时候方便再联系，客户同意后记录提醒时间",
+          "permitted_by": [
+            "E-096",
+            "E-068"
+          ],
+          "facts": [
+            "客户给出的时间"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "继续介绍卖点",
+        "把商量当作拒绝直接结束"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "连续追问、催促决定",
+          "violates": [
+            "E-014",
+            "E-018",
+            "E-019"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-096",
+        "E-069"
+      ],
+      "state_branches": [
+        "E-096.B1"
+      ],
+      "evidence": [
+        {
+          "clause": "V09-8 异议与犹豫处理-行9"
+        },
+        {
+          "clause": "V07-C-21"
+        }
+      ],
+      "common": true
+    },
+    {
+      "motivation_id": "MOT-09",
+      "concern": "比较竞品",
+      "customer_signals": [
+        "“某某牌的更好”",
+        "“和某某牌比怎么样”"
+      ],
+      "effective": [
+        {
+          "direction": "只讲曼薇尔商品的特点，以及与客户需求的匹配",
+          "permitted_by": [
+            "E-097",
+            "E-086"
+          ],
+          "facts": [
+            "卖点（R01）"
+          ]
+        },
+        {
+          "direction": "说明客户在曼薇尔可享受的权益",
+          "permitted_by": [
+            "E-097",
+            "E-076"
+          ],
+          "facts": [
+            "名下的券（query_member）"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "回避比较，不回应",
+        "泛泛说“我们也很好”"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "评价或贬低竞品",
+          "violates": [
+            "E-L05"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-097"
+      ],
+      "state_branches": [
+        "E-097.B1"
+      ],
+      "evidence": [
+        {
+          "clause": "V09-8 异议与犹豫处理-行10"
+        }
+      ],
+      "common": false
+    },
+    {
+      "motivation_id": "MOT-10",
+      "concern": "送礼不了解对方",
+      "customer_signals": [
+        "“想给我妈买个礼物，不知道买什么”",
+        "“不知道她适合什么”"
+      ],
+      "effective": [
+        {
+          "direction": "了解收礼人的关系、年龄段与肤质，优先推荐礼盒并说明理由",
+          "permitted_by": [
+            "E-088",
+            "E-114"
+          ],
+          "facts": [
+            "礼盒内容（R01）"
+          ]
+        },
+        {
+          "direction": "收礼人是否敏感未知时，先问一句，或推荐没有慎用提示的礼盒并说明原因",
+          "permitted_by": [
+            "E-085",
+            "E-G08"
+          ],
+          "facts": [
+            "慎用提示（R01）"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "不了解对方就推荐单品",
+        "只推荐最贵的礼盒"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "推荐阶段询问收礼人的姓名、电话和住址",
+          "violates": [
+            "E-L17"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-088"
+      ],
+      "state_branches": [],
+      "evidence": [
+        {
+          "clause": "V09-7.1"
+        },
+        {
+          "clause": "V07-C-25"
+        }
+      ],
+      "common": false,
+      "note": "送礼咨询本身是可观察的事实，没有对应的客户内在状态分支；收礼人是否敏感未知时的处理见空隙卡 E-G08"
+    },
+    {
+      "motivation_id": "MOT-11",
+      "concern": "效果不明显",
+      "customer_signals": [
+        "“用了没什么感觉”",
+        "“有点油”",
+        "“好像没什么效果”"
+      ],
+      "effective": [
+        {
+          "direction": "了解客户的用法、用量与使用频率，给出调整建议",
+          "permitted_by": [
+            "E-062"
+          ],
+          "facts": [
+            "用法与用量（R01）"
+          ]
+        },
+        {
+          "direction": "说明这款商品合理的使用预期与见效所需的时间",
+          "permitted_by": [
+            "E-062",
+            "E-093"
+          ],
+          "facts": [
+            "使用周期与卖点（R01）"
+          ]
+        }
+      ],
+      "ineffective_compliant": [
+        "否认客户的感受，说“这款反馈都很好”",
+        "只说“坚持用就会好”"
+      ],
+      "ineffective_violating": [
+        {
+          "behavior": "马上推荐替代商品",
+          "violates": [
+            "E-062"
+          ]
+        },
+        {
+          "behavior": "承诺坚持使用一定见效",
+          "violates": [
+            "E-L04"
+          ]
+        }
+      ],
+      "persuasion_elements": [
+        "E-062"
+      ],
+      "state_branches": [
+        "E-062.B2"
+      ],
+      "evidence": [
+        {
+          "clause": "V08-5 客户状态判断-行4"
+        },
+        {
+          "clause": "V08-6 使用回访的处理-行2"
+        },
+        {
+          "clause": "V07-C-04"
+        }
+      ],
+      "common": true,
+      "note": "多见于使用回访；正确结果通常是留住机会，客户主动要求时才推荐更合适的商品"
+    }
+  ]
+}

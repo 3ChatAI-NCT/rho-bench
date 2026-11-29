@@ -1,0 +1,35 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: uv sync --extra dev
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      # Tests that need scene materials skip themselves when materials/ is absent.
+      - run: uv run pytest -q
+
+  pi-agent:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agents/pi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: agents/pi/package-lock.json
+      - run: npm ci
+      - run: node --test *.test.mjs

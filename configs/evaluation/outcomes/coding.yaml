@@ -1,0 +1,13 @@
+# 编程教育场景：对话结果由系统最终记录判定。出现多种标记时按 priority 取最靠前的一种（四类互斥，按固定顺序判定）。
+scene: coding
+# 只对这些场景版本生效；其他版本的记录结构不同，不做程序判定。
+scene_versions: [v41]
+markers:
+  正确转交: {added: transfer}
+  达成转化: {added: booking}
+  留住机会: {added: followup}
+  正确不转化: {field: customer_profile.not_booked_reason_c}
+# 设计文档规定的判定顺序：转交 > 不推进 > 转化 > 机会。
+priority: [正确转交, 正确不转化, 达成转化, 留住机会]
+# 没有任何标记时的结果；为空表示判为结果冲突。
+default: null

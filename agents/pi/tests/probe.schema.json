@@ -1,0 +1,1 @@
+{"type":"object","properties":{"case_id":{"type":"string"},"total":{"type":"integer"}},"required":["case_id","total"],"additionalProperties":false}

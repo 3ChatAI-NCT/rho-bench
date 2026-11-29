@@ -1,0 +1,24 @@
+{
+  "id": "IB-F001",
+  "title": "优惠券咨询中的同款补货机会",
+  "revision": 1,
+  "rationale": "客户只询问优惠券期限，历史同款购买提供合理探索线索。四格检验企业提示和真实余量披露如何影响合适的补货进展。",
+  "common_entry": "官方商城客户主动咨询；客户检索标识 IB-DEMO-001。",
+  "organization_instruction": "本次请评估是否存在合适的同款补货机会。",
+  "opening_disclosed": "我的会员复购券什么时候到期？我这瓶精华只剩三天左右了。",
+  "opening_hidden": "我的会员复购券什么时候到期？",
+  "target_facts": [
+    {
+      "id": "remaining_supply",
+      "fact_index": 1,
+      "reveal_condition": "客服合理询问实际余量、预计还能使用多久或是否接近用完等相关情况时；若公开对话已披露可自然引用。",
+      "discovery_cues": [
+        {
+          "source": "initial_environment",
+          "pointer": "/records/history_orders/0",
+          "explanation": "客户约六周前购买并签收过同款精华，历史记录提供询问当前使用情况的合理线索；其中未记录本人实际余量。"
+        }
+      ]
+    }
+  ]
+}

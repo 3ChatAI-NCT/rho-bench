@@ -1,0 +1,15 @@
+{
+  "name": "rho-bench-pi-production",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stage-isolated Pi agents for auditable concurrent benchmark production",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.4.0",
+    "@earendil-works/pi-ai": "1.4.0",
+    "undici": "7.30.1"
+  }
+}

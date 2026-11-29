@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rho-bench"
+version = "0.1.0"
+description = "ρ-bench: evaluating goal-directed proactive dialogue of role-delegated agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6,<7",
+    "pydantic>=2.10,<3",
+    "json5>=0.12,<1",
+    "mistune>=3,<4",
+    "openpyxl>=3.1,<4",
+    "python-docx>=1.1,<2",
+    "pymupdf>=1.25,<2",
+    "tiktoken>=0.9,<1",
+    "jsonschema>=4.23,<5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.scripts]
+rho-bench = "rho_bench.application.cli:entrypoint"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rho_bench = ["contracts/schemas/*.json", "production/author/*.md", "production/prompts/*.md", "planning/prompts/*.md", "application/reporting/*.js", "application/*.html", "application/*.js", "application/*.css", "evaluation/measurement/production_review.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+# Some unused-looking imports are re-exports other modules rely on; enable once cleaned at the source.
+ignore = ["F401"]
+
+[tool.ruff.lint.per-file-ignores]
+# Fixtures are imported from sibling test modules and then requested by parameter name.
+"tests/*" = ["F811"]
+# Known dead assignments upstream, kept until they are removed at the source.
+"src/rho_bench/application/saas_variant_pilot.py" = ["F841"]
+"src/rho_bench/planning/blueprint/measurement.py" = ["F841"]
+"src/rho_bench/scenes/coding/reference.py" = ["F841"]

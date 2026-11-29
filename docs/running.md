@@ -1,0 +1,90 @@
+# Running the benchmark
+
+## `rho-bench run`
+
+```bash
+uv run rho-bench run --agent-model <model> [options] --output runs/<name>
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--agent-model` | required, repeatable | Tested model. Repeat it to compare several models in one run. |
+| `--output` | required | Run directory. Re-running the same command resumes it. |
+| `--data` | `data/rho-bench/v1.0.1` | Unpacked Hugging Face dataset. |
+| `--domain` | `all` | `beauty`, `coding` or `saas`; repeat for several. |
+| `--variants` | all five | Comma-separated arms, e.g. `NB,EF`. Short codes or full names. |
+| `--families` | all | Comma-separated family ids. |
+| `--num-families` | all | First *N* families per domain, in sorted order. Use this for smoke runs. |
+| `--trials` | `1` | Runs per task and model. Published results use `3`. |
+| `--max-concurrency` | `20` | Concurrent tasks per tested model. |
+| `--evaluator` | `configs/evaluation/evaluator.json` | Models for the evaluator roles (simulated customer, judge, audit, compiler, environment). |
+
+The rollout limits (dialogue turns, internal tool steps, retries) come from the dataset's `manifest.json`, so
+every run of the same dataset version uses the same limits. The core business judge is fixed by the dataset
+version (`core_judge` in `manifest.json`).
+
+### Frozen runs and resuming
+
+`run` writes `run.json` before any model call. It records the dataset version and manifest checksum, the task
+ids, the tested models, the number of trials, the evaluator models and the rollout limits. Running the same
+command again resumes: finished tasks are read from their receipts and only missing work is done. If anything
+recorded in `run.json` would change, `run` stops and asks for a new `--output`, so results measured under
+different conditions never share a directory.
+
+Every file read from the dataset is checked against `SHA256SUMS`, and each task package is checked against the
+checksum in its task record.
+
+### Output layout
+
+```text
+runs/<name>/
+├── run.json                          # frozen identity of the run
+├── plan.json                         # one row per model × task × trial
+├── configs/<model>.json              # resolved run configuration per tested model
+├── trials/<n>/<model>/<task-id>/     # dialogue, tool calls, judgements and receipt.json
+└── summary.json                      # written by `report`
+```
+
+## `rho-bench report`
+
+```bash
+uv run rho-bench report --run runs/<name>
+```
+
+`report` makes no model calls. It prints a table and writes `summary.json`, grouped by model × domain × arm,
+with domain and overall totals.
+
+| Metric | Definition |
+| --- | --- |
+| `pass_rate` | Successful runs ÷ all planned runs. Runs that hit the turn limit, need attention or have not finished count as failures. This is the success rate a deployment would see. |
+| `business_pass_rate` | Successful runs ÷ (all planned runs − runs that hit the dialogue turn limit). It shows business ability when conversations finish within the limit. |
+| `pass@k` | Share of families in which at least one of the *k* trials succeeded (reported when `--trials` > 1). |
+| `pass^k` | Share of families in which all *k* trials succeeded. |
+| `paired_contrasts` | `KN − NB` and `ER − NB` pass-rate differences per model and domain. `NO` and `EF` have different correct outcomes, so they are not subtracted from `NB`. |
+| `max_turns`, `pending`, `needs_attention` | Runs that hit the turn limit, have not run yet, or stopped for review (for example a quota error or a simulator that broke its contract). |
+
+A run **succeeds** when its full-task verdict passes. The frozen core judge decides the core business outcome
+from the trajectory, tool receipts and final state. The full-task verdict also requires every applicable
+database and dialogue check to pass. See [domains.md](domains.md).
+
+The table notes when the run is incomplete and when the evaluator models differ from the repository's default
+configuration, because such results are not comparable with published ones.
+
+## Model access
+
+All model calls go to one OpenAI-compatible chat-completions endpoint:
+
+```bash
+LLM_BASE_URL=https://your-gateway/v1
+LLM_API_KEY=...
+```
+
+Set them in the environment or in `.env`. `RHO_BENCH_BASE_URL` and `RHO_BENCH_API_KEY` take precedence when
+set. Model names given to `--agent-model` and in the evaluator configuration are passed to the gateway as they
+are.
+
+## Single tasks and lower-level commands
+
+- `rho-bench case-run --case <package.json> --output <dir> --agent-config <cfg>` runs one package.
+- `rho-bench evaluation-run --plan <plan.json>` runs a hand-written cohort plan; `run` writes such a plan for you.
+- `rho-bench serve` starts a local viewer for runs and reports.
