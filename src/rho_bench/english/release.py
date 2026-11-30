@@ -11,18 +11,22 @@ from rho_bench.contracts.case import CasePackage
 
 from .locale import Locale, LocalScene
 
+# 3chat/rho-bench v0.5.0 republishes the English v1.0.1 tasks unchanged; only its manifest label differs.
 RELEASE_FILES = {
-    "judge/core-business.md": "6a104ca674c8f51426e9155a98e9020117a9d8d9903d03c9794a8f1aee006c3e",
-    "judge/core-response.schema.json": "d0a3997787f7317483808cac501e8a2d1f458724ddbdd4372850a869abecfa37",
-    "manifest.json": "61886f878eecafa15478fa711dd510fc0697ca25ca52fef2c6e24d84db6d5e4b",
-    "metadata/task-index.jsonl": "7cab8e0090a44f329ad01ed7e3149a21c897f65cd41dbc9c256d0f7a8a7ab946",
+    "judge/core-business.md": {"6a104ca674c8f51426e9155a98e9020117a9d8d9903d03c9794a8f1aee006c3e"},
+    "judge/core-response.schema.json": {"d0a3997787f7317483808cac501e8a2d1f458724ddbdd4372850a869abecfa37"},
+    "manifest.json": {
+        "61886f878eecafa15478fa711dd510fc0697ca25ca52fef2c6e24d84db6d5e4b",  # English v1.0.1
+        "b7afad4fa1459a1d27eae4fd6e1d39171f7faa5419fcd47c52555bd2a1b13164",  # 3chat/rho-bench v0.5.0
+    },
+    "metadata/task-index.jsonl": {"7cab8e0090a44f329ad01ed7e3149a21c897f65cd41dbc9c256d0f7a8a7ab946"},
 }
 
 
 def verify_release(dataset):
-    for name, expected_hash in RELEASE_FILES.items():
-        if hashlib.sha256((dataset / name).read_bytes()).hexdigest() != expected_hash:
-            raise ValueError(f"{name} differs from the supported English v1.0.1 release")
+    for name, accepted in RELEASE_FILES.items():
+        if hashlib.sha256((dataset / name).read_bytes()).hexdigest() not in accepted:
+            raise ValueError(f"{name} differs from the supported English release")
 
 
 @lru_cache(maxsize=3)

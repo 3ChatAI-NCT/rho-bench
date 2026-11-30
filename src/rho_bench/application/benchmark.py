@@ -18,7 +18,7 @@ from rho_bench.contracts.episode import EVALUATOR_ROLES, RunConfig, compose
 from rho_bench.infrastructure.models.client import model_settings
 
 SCHEMA = "rho-bench-run-1"
-DEFAULT_DATA = ROOT / "data/rho-bench-en/v1.0.1"
+DEFAULT_DATA = ROOT / "data/rho-bench/v0.5.0"
 DEFAULT_EVALUATOR = ROOT / "configs/evaluation/evaluator.json"
 ROLLOUT = (
     "dialogue_turns",

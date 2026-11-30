@@ -2,7 +2,7 @@
 
 **Evaluating whether role-delegated agents can form and pursue goals in proactive dialogue.**
 
-[中文说明](README_zh.md) · [Dataset on Hugging Face](https://huggingface.co/datasets/ZiwenWang945/rho-bench-en) · Paper: _coming soon_ <!-- TODO: paper link -->
+[中文说明](README_zh.md) · [Dataset on Hugging Face](https://huggingface.co/datasets/3chat/rho-bench) · Paper: _coming soon_ <!-- TODO: paper link -->
 
 A task-oriented agent stops once it has answered the question in front of it. An agent that holds a
 *role* — a pre-sales consultant, an education advisor, a customer-success manager — also has to decide
@@ -56,11 +56,11 @@ name. Every role — the tested agent, the simulated customer and the judges —
 
 ## Data
 
-The tasks are published separately on Hugging Face as the English release `v1.0.1`. Download the pinned
-revision into `data/`:
+The tasks are published separately on Hugging Face as [`3chat/rho-bench`](https://huggingface.co/datasets/3chat/rho-bench)
+release `v0.5.0`. Download the pinned revision into `data/`:
 
 ```bash
-uv run --with huggingface_hub hf download ZiwenWang945/rho-bench-en --repo-type dataset --revision 733ae58a9f619c135b30456b440e1e3439994b0e --local-dir data/rho-bench-en/v1.0.1
+uv run --with huggingface_hub hf download 3chat/rho-bench --repo-type dataset --revision 2d28e813c62bc1601f98a6107f3c0053fd1eac52 --local-dir data/rho-bench/v0.5.0
 ```
 
 `rho-bench run` verifies every file it uses against the dataset's `SHA256SUMS`, and each task against the SHA-256
@@ -132,4 +132,5 @@ _Coming soon._ <!-- TODO: BibTeX once the paper is public -->
 
 ## License
 
-The code is released under the [Apache License 2.0](LICENSE). <!-- TODO: dataset license -->
+The code is released under the [Apache License 2.0](LICENSE). The dataset is released under the MIT License (see
+the dataset's `LICENSE`).

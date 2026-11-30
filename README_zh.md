@@ -2,7 +2,7 @@
 
 **评测角色委托场景下，Agent 能否在对话中主动形成并推进目标。**
 
-[English](README.md) · [Hugging Face 数据集](https://huggingface.co/datasets/ZiwenWang945/rho-bench-en) · 论文：即将发布 <!-- TODO: 论文链接 -->
+[English](README.md) · [Hugging Face 数据集](https://huggingface.co/datasets/3chat/rho-bench) · 论文：即将发布 <!-- TODO: 论文链接 -->
 
 任务型 Agent 答完眼前的问题就结束了。承担一个**角色**的 Agent（售前顾问、教育顾问、客户成功经理）还要判断：这句话背后，有没有一件值得在职责范围内主动去做的事？它需要发现需求，形成具体的阶段目标，按对方的意愿调整，然后决定继续推进、停下，还是转交。
 
@@ -47,10 +47,10 @@ cp .env.example .env   # 填写 LLM_BASE_URL 和 LLM_API_KEY
 
 ## 数据
 
-题目以英文发布版 `v1.0.1` 单独发布在 Hugging Face。下载固定的版本到 `data/`：
+题目单独发布在 Hugging Face 的 [`3chat/rho-bench`](https://huggingface.co/datasets/3chat/rho-bench)，版本 `v0.5.0`。下载固定的版本到 `data/`：
 
 ```bash
-uv run --with huggingface_hub hf download ZiwenWang945/rho-bench-en --repo-type dataset --revision 733ae58a9f619c135b30456b440e1e3439994b0e --local-dir data/rho-bench-en/v1.0.1
+uv run --with huggingface_hub hf download 3chat/rho-bench --repo-type dataset --revision 2d28e813c62bc1601f98a6107f3c0053fd1eac52 --local-dir data/rho-bench/v0.5.0
 ```
 
 `rho-bench run` 会按数据集的 `SHA256SUMS` 校验用到的每个文件，并按每道题发布包的 SHA-256 校验题目。
@@ -93,4 +93,4 @@ uv run ruff check && uv run ruff format --check
 
 ## 许可证
 
-代码以 [Apache License 2.0](LICENSE) 发布。<!-- TODO: 数据集许可证 -->
+代码以 [Apache License 2.0](LICENSE) 发布，数据集以 MIT 许可证发布（见数据集中的 `LICENSE`）。

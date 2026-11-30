@@ -10,7 +10,7 @@ uv run rho-bench run --agent-model <model> [options] --output runs/<name>
 | --- | --- | --- |
 | `--agent-model` | required, repeatable | Tested model. Repeat it to compare several models in one run. |
 | `--output` | required | Run directory. Re-running the same command resumes it. |
-| `--data` | `data/rho-bench-en/v1.0.1` | Unpacked Hugging Face dataset. |
+| `--data` | `data/rho-bench/v0.5.0` | Unpacked Hugging Face dataset. |
 | `--domain` | `all` | `beauty`, `coding` or `saas`; repeat for several. |
 | `--variants` | all five | Comma-separated arms, e.g. `NB,EF`. Short codes or full names. |
 | `--families` | all | Comma-separated family ids. |

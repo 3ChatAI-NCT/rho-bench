@@ -49,3 +49,14 @@ def test_english_scene_gate_compares_the_released_outcome_enum():
         "actual": "Conversion achieved",
         "markers": ["Conversion achieved"],
     }
+
+
+def test_release_check_rejects_files_outside_the_accepted_hashes(tmp_path):
+    import pytest
+    from rho_bench.english.release import RELEASE_FILES, verify_release
+
+    for name in RELEASE_FILES:
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("edited")
+    with pytest.raises(ValueError, match="supported English release"):
+        verify_release(tmp_path)
