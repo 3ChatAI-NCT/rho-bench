@@ -37,7 +37,7 @@
 需要 Python 3.11+ 和 [uv](https://docs.astral.sh/uv/)。只有运行出题流水线才需要 Node.js 22+。
 
 ```bash
-git clone https://github.com/<org>/rho-bench.git  # TODO: 正式仓库地址
+git clone https://github.com/3ChatAI-NCT/rho-bench.git
 cd rho-bench
 uv sync
 cp .env.example .env   # 填写 LLM_BASE_URL 和 LLM_API_KEY
@@ -91,5 +91,4 @@ uv run ruff check && uv run ruff format --check
 
 ## 许可证
 
-<!-- TODO: 代码许可证与数据集许可证 -->
-待定。
+代码以 [Apache License 2.0](LICENSE) 发布。<!-- TODO: 数据集许可证 -->

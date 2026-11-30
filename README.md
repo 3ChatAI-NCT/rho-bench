@@ -45,7 +45,7 @@ real tool execution against that database; reference solutions are replayed by p
 Python 3.11+ and [uv](https://docs.astral.sh/uv/). Node.js 22+ is needed only for the production pipeline.
 
 ```bash
-git clone https://github.com/<org>/rho-bench.git  # TODO: final repository URL
+git clone https://github.com/3ChatAI-NCT/rho-bench.git
 cd rho-bench
 uv sync
 cp .env.example .env   # then set LLM_BASE_URL and LLM_API_KEY
@@ -125,5 +125,4 @@ _Coming soon._ <!-- TODO: BibTeX once the paper is public -->
 
 ## License
 
-<!-- TODO: license decision (code) and dataset license -->
-_To be announced._
+The code is released under the [Apache License 2.0](LICENSE). <!-- TODO: dataset license -->
