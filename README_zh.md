@@ -40,10 +40,17 @@
 git clone https://github.com/3ChatAI-NCT/rho-bench.git
 cd rho-bench
 uv sync
-cp .env.example .env   # 填写 LLM_BASE_URL 和 LLM_API_KEY
+cp .env.example .env   # 填写下面两个网关
 ```
 
-所有模型调用都经过同一个兼容 OpenAI chat-completions 的网关（`LLM_BASE_URL`），按模型名区分。被测 Agent、模拟客户和各个 Judge 都走这个网关。
+一次运行分两方：被测 Agent，以及**评测方（evaluator）**——除被测 Agent 外的全部角色，即模拟客户和所有 Judge，它们共用一个固定模型 `gpt-6.1-sol`。两方各自通过兼容 OpenAI chat-completions 的接口访问：
+
+```bash
+LLM_BASE_URL=...         # 被测模型所在的网关
+LLM_API_KEY=...
+EVALUATOR_BASE_URL=...   # gpt-6.1-sol 所在的网关；与上面是同一个网关时两项都不用填
+EVALUATOR_API_KEY=...
+```
 
 ## 数据
 

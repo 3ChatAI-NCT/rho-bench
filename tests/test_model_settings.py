@@ -66,3 +66,32 @@ def test_named_variable_must_be_set_and_entries_are_strict(tmp_path, monkeypatch
     write(path, {"m": {"api_key": "inline-secret-not-allowed"}})
     with pytest.raises(ValueError):
         credentials("m")
+
+
+def test_evaluator_gateway_serves_every_role_but_the_tested_agent(tmp_path, monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://agent.test/v1")
+    monkeypatch.setenv("LLM_API_KEY", "agent-key")
+    monkeypatch.setenv("EVALUATOR_BASE_URL", "https://evaluator.test/v1")
+    monkeypatch.setenv("EVALUATOR_API_KEY", "evaluator-key")
+    assert credentials("m", "agent") == ("https://agent.test/v1/chat/completions", "agent-key")
+    for role in ("customer", "judge", "initiative-capability-judge"):
+        assert credentials("m", role) == ("https://evaluator.test/v1/chat/completions", "evaluator-key")
+    # 显式的 models.json 条目优先于角色网关。
+    write(
+        tmp_path / "models.json", {"m": {"base_url": "https://pinned.test/v1", "api_key_env": "PINNED_KEY"}}
+    )
+    monkeypatch.setenv("RHO_BENCH_MODELS", str(tmp_path / "models.json"))
+    monkeypatch.setenv("PINNED_KEY", "pinned-key")
+    assert credentials("m", "judge") == ("https://pinned.test/v1/chat/completions", "pinned-key")
+
+
+def test_evaluator_gateway_falls_back_and_rejects_half_configuration(monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://agent.test/v1")
+    monkeypatch.setenv("LLM_API_KEY", "agent-key")
+    monkeypatch.delenv("EVALUATOR_BASE_URL", raising=False)
+    monkeypatch.delenv("EVALUATOR_API_KEY", raising=False)
+    assert credentials("m", "judge") == ("https://agent.test/v1/chat/completions", "agent-key")
+    monkeypatch.setenv("EVALUATOR_API_KEY", "evaluator-key")
+    with pytest.raises(RuntimeError, match="both EVALUATOR_BASE_URL and EVALUATOR_API_KEY"):
+        credentials("m", "customer")
+    assert credentials("m", "agent")[1] == "agent-key"

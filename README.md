@@ -48,11 +48,19 @@ Python 3.11+ and [uv](https://docs.astral.sh/uv/). Node.js 22+ is needed only fo
 git clone https://github.com/3ChatAI-NCT/rho-bench.git
 cd rho-bench
 uv sync
-cp .env.example .env   # then set LLM_BASE_URL and LLM_API_KEY
+cp .env.example .env   # then fill in the two gateways below
 ```
 
-Models are reached through one OpenAI-compatible chat-completions gateway (`LLM_BASE_URL`), addressed by model
-name. Every role — the tested agent, the simulated customer and the judges — goes through it.
+A run has two sides: the agent you test, and the **evaluator** — everything else, i.e. the simulated customer
+and all judges, which share one fixed model, `gpt-6.1-sol`. Each side is reached through an OpenAI-compatible
+chat-completions endpoint:
+
+```bash
+LLM_BASE_URL=...         # where your agent model is served
+LLM_API_KEY=...
+EVALUATOR_BASE_URL=...   # where gpt-6.1-sol is served; omit both when the same gateway serves it
+EVALUATOR_API_KEY=...
+```
 
 ## Data
 

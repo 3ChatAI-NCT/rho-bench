@@ -86,16 +86,25 @@ with published ones.
 
 ## Model access
 
-By default every model call goes to one OpenAI-compatible chat-completions endpoint:
+A run has two sides: the tested agent, and the **evaluator** — every other role, i.e. the simulated customer
+and all judges. The evaluator side uses one fixed model (`gpt-6.1-sol` in the standard configuration). Each
+side is reached through an OpenAI-compatible chat-completions endpoint:
 
 ```bash
+# The tested agent (--agent-model)
 LLM_BASE_URL=https://your-gateway/v1
 LLM_API_KEY=...
+
+# The evaluator: the simulated customer and all judges
+EVALUATOR_BASE_URL=https://evaluator-gateway/v1
+EVALUATOR_API_KEY=...
 ```
 
-Set them in the environment or in `.env`. `RHO_BENCH_BASE_URL` and `RHO_BENCH_API_KEY` take precedence when
-set. Model names given to `--agent-model` and in the evaluator configuration are passed to the endpoint as they
-are.
+Set them in the environment or in `.env`. When `EVALUATOR_*` is unset, the evaluator uses `LLM_*` too, so a
+gateway that serves both models needs only the first pair. Set both `EVALUATOR_*` variables or neither; one
+alone is an error, so a key is never sent to the wrong gateway. `RHO_BENCH_BASE_URL` and `RHO_BENCH_API_KEY`
+take precedence over `LLM_*` when set. Model names given to `--agent-model` and in the evaluator configuration
+are passed to the endpoint as they are.
 
 ### Per-model settings
 
@@ -118,8 +127,9 @@ To send a model to another endpoint, or to change its request parameters, copy `
 | `api_key_env` | Name of the environment variable that holds the key. Keys are never written in the file. |
 | `params` | Request fields merged into every call to this model. `null` removes a field the harness sends by default, e.g. `temperature` for models that reject it. |
 
-Settings are keyed by model name, so they apply to every role that uses that model. Models not listed use the
-default endpoint and parameters (`temperature` 0).
+Settings are keyed by model name, so they apply to every role that uses that model, and an endpoint given here
+wins over `LLM_*` and `EVALUATOR_*`. Models not listed use the endpoint of their side and the default
+parameters (`temperature` 0).
 
 `run` records each model's `params` in `run.json`; changing them later makes `run` refuse to resume the
 directory. Parameters on the tested model are part of what you report. Parameters on an evaluator-side model

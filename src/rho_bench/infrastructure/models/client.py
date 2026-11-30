@@ -50,7 +50,15 @@ def apply_params(body, params):
     return body
 
 
-def credentials(model=None):
+AGENT_ROLE = "agent"
+
+
+def credentials(model=None, role=None):
+    """Endpoint and key for one call.
+
+    Precedence: models.json entry for the model, then EVALUATOR_BASE_URL / EVALUATOR_API_KEY for every
+    role except the tested agent, then the default gateway LLM_BASE_URL / LLM_API_KEY.
+    """
     settings = model_settings(model) if model else ModelSettings()
     values = {}
     for path in [ROOT / ".env"]:
@@ -63,6 +71,13 @@ def credentials(model=None):
     values.update(os.environ)
     base = values.get("RHO_BENCH_BASE_URL") or values.get("LLM_BASE_URL", "")
     key = values.get("RHO_BENCH_API_KEY") or values.get("LLM_API_KEY", "")
+    if role and role != AGENT_ROLE:
+        evaluator = [values.get("EVALUATOR_BASE_URL"), values.get("EVALUATOR_API_KEY")]
+        if any(evaluator) and not all(evaluator):
+            # 只填一半会把评测 key 发到被测网关（或反过来），直接报错。
+            raise RuntimeError("Set both EVALUATOR_BASE_URL and EVALUATOR_API_KEY, or neither")
+        if all(evaluator):
+            base, key = evaluator
     if settings.base_url_env:
         base = values.get(settings.base_url_env, "")
     if settings.api_key_env:
@@ -173,7 +188,7 @@ class Client:
         attempts = getattr(self, "transport_attempts", 3)
         if not 1 <= attempts <= 6:
             raise ValueError("transport_attempts must be between 1 and 6")
-        endpoint, secret = credentials(model)
+        endpoint, secret = credentials(model, role)
         endpoint = self.request_endpoint(endpoint)
         # Persisted transport failures consume the same bounded request budget on
         # controller restart; never overwrite evidence or reset the retry count.
