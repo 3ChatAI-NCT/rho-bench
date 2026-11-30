@@ -97,6 +97,26 @@ def test_prepare_selects_subset_and_freezes_the_run(tmp_path):
         benchmark.prepare(tmp_path / "other", ["m-a"], data, variants=["XX"])
 
 
+def test_model_params_are_frozen_and_mark_evaluator_changes(tmp_path, monkeypatch):
+    data, models = tiny(tmp_path), tmp_path / "models.json"
+    monkeypatch.setenv("RHO_BENCH_MODELS", str(models))
+    write(models, {"m-a": {"params": {"reasoning_effort": "high"}}})
+    identity = lambda: read(tmp_path / "run/run.json")["identity"]
+    benchmark.prepare(tmp_path / "run", ["m-a"], data)
+    # 被测模型的参数只记录，不影响标准口径。
+    assert (
+        identity()["model_params"] == {"m-a": {"reasoning_effort": "high"}}
+        and identity()["evaluator_standard"]
+    )
+    write(models, {"m-a": {"params": {"reasoning_effort": "low"}}})
+    with pytest.raises(ValueError, match="different run"):
+        benchmark.prepare(tmp_path / "run", ["m-a"], data)
+    judge = read(benchmark.DEFAULT_EVALUATOR)["judge"]
+    write(models, {judge: {"params": {"temperature": 1}}})
+    benchmark.prepare(tmp_path / "other", ["m-a"], data)
+    assert not read(tmp_path / "other/run.json")["identity"]["evaluator_standard"]
+
+
 def test_tampered_archive_and_package_are_rejected(tmp_path):
     data = tiny(tmp_path)
     with zipfile.ZipFile(data / "packages/beauty.zip", "a") as bundle:

@@ -21,7 +21,7 @@ def test_exact_cache_replays_without_network_and_changed_request_is_not_reused(t
     message = {"role": "assistant", "content": "saved response"}
     write(tmp_path / f"0001-agent-{key[:12]}.json", {"request_sha256": key, "message": message, "usage": {}})
 
-    def unavailable():
+    def unavailable(*args):
         raise RuntimeError("Network credentials must not be used for cached calls")
 
     monkeypatch.setattr("rho_bench.infrastructure.models.client.credentials", unavailable)

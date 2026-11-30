@@ -18,6 +18,7 @@ uv run rho-bench run --agent-model <model> [options] --output runs/<name>
 | `--trials` | `1` | Runs per task and model. Published results use `3`. |
 | `--max-concurrency` | `20` | Concurrent tasks per tested model. |
 | `--evaluator` | `configs/evaluation/evaluator.json` | Models for the evaluator roles (simulated customer, judge, audit, compiler, environment). |
+| `--models` | `models.json` if present | Per-model endpoint, key variable and request parameters; see [Per-model settings](#per-model-settings). |
 
 The rollout limits (dialogue turns, internal tool steps, retries) come from the dataset's `manifest.json`, so
 every run of the same dataset version uses the same limits. The core business judge is fixed by the dataset
@@ -30,7 +31,7 @@ model is not available to you; the report then marks the run as non-standard.
 ### Frozen runs and resuming
 
 `run` writes `run.json` before any model call. It records the dataset version and manifest checksum, the task
-ids, the tested models, the number of trials, the evaluator models and the rollout limits. Running the same
+ids, the tested models, the number of trials, the evaluator models, per-model request parameters and the rollout limits. Running the same
 command again resumes: finished tasks are read from their receipts and only missing work is done. If anything
 recorded in `run.json` would change, `run` stops and asks for a new `--output`, so results measured under
 different conditions never share a directory.
@@ -71,12 +72,13 @@ A run **succeeds** when its full-task verdict passes. The frozen core judge deci
 from the trajectory, tool receipts and final state. The full-task verdict also requires every applicable
 database and dialogue check to pass. See [domains.md](domains.md).
 
-The table notes when the run is incomplete and when the evaluator models differ from the repository's default
-configuration, because such results are not comparable with published ones.
+The table notes when the run is incomplete, and when the evaluator models differ from the repository's default
+configuration or an evaluator-side model has changed request parameters, because such results are not comparable
+with published ones.
 
 ## Model access
 
-All model calls go to one OpenAI-compatible chat-completions endpoint:
+By default every model call goes to one OpenAI-compatible chat-completions endpoint:
 
 ```bash
 LLM_BASE_URL=https://your-gateway/v1
@@ -84,8 +86,36 @@ LLM_API_KEY=...
 ```
 
 Set them in the environment or in `.env`. `RHO_BENCH_BASE_URL` and `RHO_BENCH_API_KEY` take precedence when
-set. Model names given to `--agent-model` and in the evaluator configuration are passed to the gateway as they
+set. Model names given to `--agent-model` and in the evaluator configuration are passed to the endpoint as they
 are.
+
+### Per-model settings
+
+To send a model to another endpoint, or to change its request parameters, copy `models.example.json` to
+`models.json` (or pass `--models <file>`; the `RHO_BENCH_MODELS` variable does the same):
+
+```json
+{
+  "my-reasoning-model": {
+    "base_url": "https://another-gateway.example.com/v1",
+    "api_key_env": "OTHER_GATEWAY_KEY",
+    "params": {"temperature": null, "reasoning_effort": "high"}
+  }
+}
+```
+
+| Field | Meaning |
+|-|-|
+| `base_url` or `base_url_env` | Endpoint for this model, given directly or as the name of an environment variable. |
+| `api_key_env` | Name of the environment variable that holds the key. Keys are never written in the file. |
+| `params` | Request fields merged into every call to this model. `null` removes a field the harness sends by default, e.g. `temperature` for models that reject it. |
+
+Settings are keyed by model name, so they apply to every role that uses that model. Models not listed use the
+default endpoint and parameters (`temperature` 0).
+
+`run` records each model's `params` in `run.json`; changing them later makes `run` refuse to resume the
+directory. Parameters on the tested model are part of what you report. Parameters on an evaluator-side model
+(any role in the evaluator configuration, or the core judge) make the run non-standard.
 
 ## Single tasks and lower-level commands
 

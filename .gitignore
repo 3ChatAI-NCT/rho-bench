@@ -23,6 +23,9 @@ artifacts/
 # Published ρ-bench dataset (downloaded from Hugging Face)
 /data/
 
+# Local per-model endpoints and parameters (see models.example.json).
+/models.json
+
 # Downloaded data and run outputs stay out of Git; tasks are distributed through Hugging Face.
 /materials/
 /datasets/

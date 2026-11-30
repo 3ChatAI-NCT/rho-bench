@@ -8,12 +8,50 @@ import urllib.request
 from pathlib import Path
 from contextlib import nullcontext
 
+from pydantic import Field
+
 from rho_bench.common import ROOT, digest, read, write
+from rho_bench.contracts.base import Model
 from .request_gate import model_request_slot
 from .cooldown import ProviderCooldown, retry_after
 
+MODELS_FILE = ROOT / "models.json"
 
-def credentials():
+
+class ModelSettings(Model):
+    """Per-model access: endpoint, key variable and request parameters (None drops a default parameter)."""
+
+    base_url: str | None = None
+    base_url_env: str | None = None
+    api_key_env: str | None = None
+    params: dict = Field(default_factory=dict)
+
+
+def model_settings(model):
+    """Settings for one model name from RHO_BENCH_MODELS or ./models.json; empty when not configured."""
+    path = Path(os.environ.get("RHO_BENCH_MODELS") or MODELS_FILE)
+    if not path.exists():
+        return ModelSettings()
+    entries = read(path)
+    if not isinstance(entries, dict):
+        raise ValueError(f"{path} must map model names to settings")
+    settings = ModelSettings.model_validate(entries.get(model, {}))
+    if settings.base_url and settings.base_url_env:
+        raise ValueError(f"{model}: give base_url or base_url_env, not both")
+    return settings
+
+
+def apply_params(body, params):
+    for name, value in params.items():
+        if value is None:
+            body.pop(name, None)
+        else:
+            body[name] = value
+    return body
+
+
+def credentials(model=None):
+    settings = model_settings(model) if model else ModelSettings()
     values = {}
     for path in [ROOT / ".env"]:
         if path.exists():
@@ -25,6 +63,14 @@ def credentials():
     values.update(os.environ)
     base = values.get("RHO_BENCH_BASE_URL") or values.get("LLM_BASE_URL", "")
     key = values.get("RHO_BENCH_API_KEY") or values.get("LLM_API_KEY", "")
+    if settings.base_url_env:
+        base = values.get(settings.base_url_env, "")
+    if settings.api_key_env:
+        key = values.get(settings.api_key_env, "")
+    base = settings.base_url or base
+    named = [name for name in (settings.base_url_env, settings.api_key_env) if name and not values.get(name)]
+    if named:
+        raise RuntimeError(f"{model}: {', '.join(named)} missing (named in models.json)")
     if not base or not key:
         raise RuntimeError("LLM_BASE_URL / LLM_API_KEY missing; set them in the environment or in .env")
     base = base.rstrip("/")
@@ -115,7 +161,7 @@ class Client:
             }
         elif json_mode:
             body["response_format"] = {"type": "json_object"}
-        body = self.prepare_request(body)
+        body = apply_params(self.prepare_request(body), model_settings(model).params)
         key = digest(body)
         path = self.directory / f"{self.counter:04}-{role}-{key[:12]}.json"
         if path.exists():
@@ -127,7 +173,7 @@ class Client:
         attempts = getattr(self, "transport_attempts", 3)
         if not 1 <= attempts <= 6:
             raise ValueError("transport_attempts must be between 1 and 6")
-        endpoint, secret = credentials()
+        endpoint, secret = credentials(model)
         endpoint = self.request_endpoint(endpoint)
         # Persisted transport failures consume the same bounded request budget on
         # controller restart; never overwrite evidence or reset the retry count.

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 from rho_bench.common import ROOT, read, write
 from rho_bench.contracts.case import CasePackage
@@ -80,6 +81,11 @@ def main(argv=None):
     bench.add_argument("--max-concurrency", type=int, default=20, help="Concurrent tasks per tested model")
     bench.add_argument(
         "--evaluator", type=Path, help="Evaluator model roles (default: configs/evaluation/evaluator.json)"
+    )
+    bench.add_argument(
+        "--models",
+        type=Path,
+        help="Per-model endpoint, key variable and request parameters (default: ./models.json if present)",
     )
     bench_report = sub.add_parser("report", help="Summarize a run directory without model calls")
     bench_report.add_argument("--run", type=Path, required=True)
@@ -389,6 +395,8 @@ def main(argv=None):
         if args.command == "report":
             result = benchmark.report(args.run)
         else:
+            if args.models:
+                os.environ["RHO_BENCH_MODELS"] = str(args.models.resolve())
             split = lambda value: [v.strip() for v in value.split(",") if v.strip()] if value else None
             selection = {
                 k: v

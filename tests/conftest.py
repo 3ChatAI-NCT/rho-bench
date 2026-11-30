@@ -12,3 +12,9 @@ def require(path):
     if not full.exists():
         pytest.skip(f'needs scene data at {full.relative_to(ROOT)}; download it first (README, "Data")')
     return path
+
+
+@pytest.fixture(autouse=True)
+def no_local_models_file(tmp_path, monkeypatch):
+    """Tests never read a developer's ./models.json."""
+    monkeypatch.setenv("RHO_BENCH_MODELS", str(tmp_path / "no-models.json"))

@@ -1,7 +1,7 @@
 """Run the published task set end to end: select tasks, freeze the run, evaluate, and report.
 
-A run directory is frozen by ``run.json`` (dataset version, task selection, models, trials, evaluator and
-rollout limits). Re-running the same command resumes it; any change to the frozen identity is refused.
+A run directory is frozen by ``run.json`` (dataset version, task selection, models, trials, evaluator,
+per-model request parameters and rollout limits). Re-running the same command resumes it; any change to the frozen identity is refused.
 """
 
 import hashlib
@@ -12,6 +12,7 @@ from pathlib import Path
 
 from rho_bench.common import ROOT, read, write
 from rho_bench.contracts.episode import RunConfig, compose
+from rho_bench.infrastructure.models.client import model_settings
 
 SCHEMA = "rho-bench-run-1"
 DEFAULT_DATA = ROOT / "data/rho-bench/v1.0.1"
@@ -131,6 +132,12 @@ def prepare(
     manifest, sums, tasks = select(data, domains, variants, families, num_families)
     roles = read(evaluator)
     rollout = {k: v for k, v in manifest.get("rollout_defaults", {}).items() if k in ROLLOUT}
+    # 评测侧模型 = 评测配置中的各角色 + 数据集冻结的核心判分模型；它们一旦改了请求参数就不再是标准口径。
+    judges = {m for r, m in roles.items() if r != "version" and isinstance(m, str)}
+    if "core_judge" in manifest:
+        judges.add(manifest["core_judge"]["model"])
+    params = {m: model_settings(m).params for m in sorted(judges | set(models))}
+    params = {m: p for m, p in params.items() if p}
     identity = {
         "schema": SCHEMA,
         "dataset": {"version": manifest["version"], "manifest_sha256": sums["manifest.json"]},
@@ -138,7 +145,8 @@ def prepare(
         "models": list(models),
         "trials": trials,
         "evaluator": roles,
-        "evaluator_standard": roles == read(DEFAULT_EVALUATOR),
+        "model_params": params,
+        "evaluator_standard": roles == read(DEFAULT_EVALUATOR) and not judges & set(params),
         "rollout": rollout,
         "all_variants": variants is None,
     }
@@ -260,6 +268,7 @@ def report(output):
         "dataset": frozen["dataset"],
         "trials": frozen["trials"],
         "evaluator": frozen["evaluator"],
+        "model_params": frozen["model_params"],
         "evaluator_standard": frozen["evaluator_standard"],
         "complete": all(r["pending"] == 0 and r["needs_attention"] == 0 for r in rows),
         "rows": rows,

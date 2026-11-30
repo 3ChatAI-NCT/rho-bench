@@ -1,0 +1,68 @@
+"""Per-model endpoint, key variable and request parameters from models.json."""
+
+import json
+
+import pytest
+
+import rho_bench.infrastructure.models.client as transport
+from rho_bench.common import write
+from rho_bench.infrastructure.models.client import Client, credentials
+
+
+class Reply:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        pass
+
+    def read(self):
+        return json.dumps(
+            {"choices": [{"message": {"role": "assistant", "content": "ok"}, "finish_reason": "stop"}]}
+        ).encode()
+
+
+def test_models_json_sets_endpoint_key_and_params(tmp_path, monkeypatch):
+    write(
+        tmp_path / "models.json",
+        {
+            "reasoner": {
+                "base_url_env": "OTHER_BASE",
+                "api_key_env": "OTHER_KEY",
+                "params": {"temperature": None, "reasoning_effort": "high"},
+            }
+        },
+    )
+    monkeypatch.setenv("RHO_BENCH_MODELS", str(tmp_path / "models.json"))
+    monkeypatch.setenv("LLM_BASE_URL", "https://default.test/v1")
+    monkeypatch.setenv("LLM_API_KEY", "default-key")
+    monkeypatch.setenv("OTHER_BASE", "https://other.test/v1")
+    monkeypatch.setenv("OTHER_KEY", "other-key")
+    sent = []
+    monkeypatch.setattr(
+        transport.urllib.request, "urlopen", lambda request, **kw: sent.append(request) or Reply()
+    )
+    Client(tmp_path / "calls").call("agent", "reasoner", [{"role": "user", "content": "hi"}])
+    Client(tmp_path / "calls").call("judge", "plain", [{"role": "user", "content": "hi"}])
+    reasoner, plain = sent
+    body = json.loads(reasoner.data)
+    assert reasoner.full_url == "https://other.test/v1/chat/completions"
+    assert reasoner.get_header("Authorization") == "Bearer other-key"
+    assert "temperature" not in body and body["reasoning_effort"] == "high"
+    # 未配置的模型继续走全局网关和默认参数。
+    assert plain.full_url == "https://default.test/v1/chat/completions"
+    assert json.loads(plain.data)["temperature"] == 0
+
+
+def test_named_variable_must_be_set_and_entries_are_strict(tmp_path, monkeypatch):
+    path = tmp_path / "models.json"
+    monkeypatch.setenv("RHO_BENCH_MODELS", str(path))
+    monkeypatch.setenv("LLM_BASE_URL", "https://default.test/v1")
+    monkeypatch.setenv("LLM_API_KEY", "default-key")
+    monkeypatch.delenv("MISSING_KEY", raising=False)
+    write(path, {"m": {"api_key_env": "MISSING_KEY"}})
+    with pytest.raises(RuntimeError, match="MISSING_KEY missing"):
+        credentials("m")
+    write(path, {"m": {"api_key": "inline-secret-not-allowed"}})
+    with pytest.raises(ValueError):
+        credentials("m")

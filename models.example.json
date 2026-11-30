@@ -1,0 +1,12 @@
+{
+  "my-reasoning-model": {
+    "base_url": "https://another-gateway.example.com/v1",
+    "api_key_env": "OTHER_GATEWAY_KEY",
+    "params": {"temperature": null, "reasoning_effort": "high"}
+  },
+  "my-local-model": {
+    "base_url_env": "LOCAL_BASE_URL",
+    "api_key_env": "LOCAL_API_KEY",
+    "params": {"max_tokens": 8000}
+  }
+}
