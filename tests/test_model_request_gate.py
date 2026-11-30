@@ -151,6 +151,10 @@ def test_live_gate_increases_limit_without_replacing_active_requests(tmp_path, m
                 gate.permits.release()
             release.set()
             future.result(timeout=3)
+        # 服务端在连接关闭后异步释放名额；等它归零，不要假定同步。
+        deadline = time.monotonic() + 3
+        while gate.stats()["active"] and time.monotonic() < deadline:
+            time.sleep(0.01)
         assert gate.stats()["active"] == 0 and gate.stats()["limit"] == 400
         gate.shutdown()
 
