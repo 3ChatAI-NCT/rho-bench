@@ -18,7 +18,7 @@ ARMS = {
 }
 
 
-def dataset(root, packages, rollout=None):
+def dataset(root, packages, rollout=None, **manifest):
     """Write the published layout: manifest, per-domain tasks, zipped packages and SHA256SUMS."""
     counts = {}
     for scene, rows in packages.items():
@@ -51,6 +51,7 @@ def dataset(root, packages, rollout=None):
             "arms": ARMS,
             "scene_counts": counts,
             "rollout_defaults": rollout or {"dialogue_turns": 20, "simulation_retries": 0},
+            **manifest,
         },
     )
     files = (
@@ -213,3 +214,54 @@ def test_cli_run_scores_real_packages_and_resumes_without_model_calls(package, t
         assert bool(ScriptedTransport.calls) == (attempt == 0)
     rows = {r["variant"]: r for r in result["summary"]["rows"]}
     assert rows["NB"]["runs"] == rows["EF"]["runs"] == 1
+
+
+def test_english_release_runs_each_case_through_the_english_runtime_and_resumes(tmp_path):
+    rows = [
+        (family, arm, {"case_id": f"{family}-{ARMS[arm]}"}) for family in ("F1", "F2") for arm in ("NB", "KN")
+    ]
+    data = dataset(tmp_path / "data", {"beauty": rows}, language="en")
+    calls = []
+
+    def launch(data_dir, case, dest, agent, helper, resume):
+        calls.append((case, dest.name, resume and resume.name, agent, helper))
+        write(dest / "run/episode.json", {"termination": "CUSTOMER_DONE"})
+        if case == "F2-Known-Need" and dest.name == "attempt-1":
+            write(dest / "run/manifest.json", {"status": "assessment_incomplete"})
+            return False, "RuntimeError: Run stopped: provider overloaded"
+        full = "fail" if case == "F1-Known-Need" else "pass"
+        write(
+            dest / "run/manifest.json",
+            {"status": "completed", "core_business_final": "pass", "full_task_success_final": full},
+        )
+        write(dest / "result.json", {"core": {"status": "fail" if case.startswith("F2") else "pass"}})
+        return True, "ok"
+
+    out = tmp_path / "run"
+    first = benchmark.run(out, ["m"], None, launch=launch, data=data)
+    assert [e["case_id"] for e in first["errors"]] == ["F2-Known-Need"]
+    plan = read(out / "plan.json")
+    assert "config" not in plan[0] and plan[0]["case"] == plan[0]["task_id"]
+    assert read(out / "run.json")["identity"]["language"] == "en"
+    assert (
+        benchmark.observe(out, next(p for p in plan if p["case_id"] == "F2-Known-Need"))[0]
+        == "needs_attention"
+    )
+    # 再跑一次：已完成的题不重跑，中断的题开新目录并从上一次尝试续跑。
+    second = benchmark.run(out, ["m"], None, launch=launch, data=data)
+    assert not second["errors"] and calls[-1] == (
+        "F2-Known-Need",
+        "attempt-2",
+        "attempt-1",
+        "m",
+        "gpt-6.1-sol",
+    )
+    assert len(calls) == 5
+    rows = {r["variant"]: r for r in second["summary"]["rows"] if r["domain"] == "beauty"}
+    assert (rows["NB"]["pass_rate"], rows["KN"]["pass_rate"]) == (100.0, 50.0)
+    assert rows["all"]["core_pass_rate"] == 100.0 and rows["all"]["release_core_pass_rate"] == 50.0
+    assert "release_core_pass_rate" in benchmark.table(second["summary"])
+    mixed = {**read(benchmark.DEFAULT_EVALUATOR), "customer": "other-model"}
+    write(tmp_path / "mixed.json", mixed)
+    with pytest.raises(ValueError, match="one model"):
+        benchmark.prepare(tmp_path / "other", ["m"], data, evaluator=tmp_path / "mixed.json")

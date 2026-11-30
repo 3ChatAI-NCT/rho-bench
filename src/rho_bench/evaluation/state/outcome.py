@@ -78,7 +78,7 @@ def classify(initial, final, rules):
     return {"actual": actual, "markers": found}
 
 
-def expected(spec):
+def expected(spec, classes=CLASSES):
     """The standard outcome classes a case allows; free-text outcomes and other branch labels are ignored."""
     results = {o.get("result") if isinstance(o, dict) else o for o in spec["expected_outcomes"]}
-    return sorted(results & set(CLASSES))
+    return sorted(results & set(classes))

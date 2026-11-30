@@ -129,7 +129,9 @@ def assess(
     if database_checks is not None:
         result["pass_line"] = pass_line(judgment, spec)
     elif (scene_rules := outcome_rules(package.scene_kind, package.scene_version)) is not None:
-        result["pass_line"] = scene_pass_line(judgment, spec, episode, scene_rules)
+        result["pass_line"] = scene_pass_line(
+            judgment, spec, episode, scene_rules, language=config.state_check_language
+        )
     if finalize_business and package.design.get("initiative"):
         from rho_bench.evaluation.scoring.business_final import adjudicate
 
@@ -201,7 +203,13 @@ def recompute_pass_line(package, run_directory, assessment_directory, output):
         "judge_hash": digest(judgment),
         "judge_model": manifest.get("judge_model"),
         "model_independence": manifest.get("model_independence"),
-        "pass_line": scene_pass_line(judgment, package.specification(), episode, scene_rules),
+        "pass_line": scene_pass_line(
+            judgment,
+            package.specification(),
+            episode,
+            scene_rules,
+            language=manifest.get("config", {}).get("state_check_language", "zh"),
+        ),
     }
     write(output / "judge.json", judgment)
     write(output / "result.json", result)

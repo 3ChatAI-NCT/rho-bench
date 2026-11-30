@@ -10,12 +10,12 @@ uv run rho-bench run --agent-model <model> [options] --output runs/<name>
 | --- | --- | --- |
 | `--agent-model` | required, repeatable | Tested model. Repeat it to compare several models in one run. |
 | `--output` | required | Run directory. Re-running the same command resumes it. |
-| `--data` | `data/rho-bench/v1.0.1` | Unpacked Hugging Face dataset. |
+| `--data` | `data/rho-bench-en/v1.0.1` | Unpacked Hugging Face dataset. |
 | `--domain` | `all` | `beauty`, `coding` or `saas`; repeat for several. |
 | `--variants` | all five | Comma-separated arms, e.g. `NB,EF`. Short codes or full names. |
 | `--families` | all | Comma-separated family ids. |
 | `--num-families` | all | First *N* families per domain, in sorted order. Use this for smoke runs. |
-| `--trials` | `1` | Runs per task and model. Published results use `3`. |
+| `--trials` | `1` | Runs per task and model. |
 | `--max-concurrency` | `20` | Concurrent tasks per tested model. |
 | `--evaluator` | `configs/evaluation/evaluator.json` | Models for the evaluator roles (simulated customer, judge, audit, compiler, environment). |
 | `--models` | `models.json` if present | Per-model endpoint, key variable and request parameters; see [Per-model settings](#per-model-settings). |
@@ -24,7 +24,9 @@ The rollout limits (dialogue turns, internal tool steps, retries) come from the 
 every run of the same dataset version uses the same limits. The core business judge is fixed by the dataset
 version (`core_judge` in `manifest.json`).
 
-The standard evaluator for v1 uses `gpt-6.1-sol` for every evaluator role, the same model as the core judge.
+The standard evaluator for v1 uses `gpt-6.1-sol` for every evaluator role, the same model as the core judge. The
+English release runs every evaluator role on one model, so an evaluator file for it must name the same model for
+all roles.
 Results compared with published ones must use it. You can pass another file to `--evaluator`, for example when that
 model is not available to you; the report then marks the run as non-standard.
 
@@ -39,14 +41,18 @@ different conditions never share a directory.
 Every file read from the dataset is checked against `SHA256SUMS`, and each task package is checked against the
 checksum in its task record.
 
+Each task runs in its own process through `rho-english-eval`, the single-task entry point of the English release.
+An unfinished task starts a new `attempt-<k>` directory and reuses the completed, hash-matched model responses
+of the previous attempt; the previous attempt is kept. A failed attempt is marked `needs_attention` and its log
+is kept beside it.
+
 ### Output layout
 
 ```text
 runs/<name>/
 ├── run.json                          # frozen identity of the run
 ├── plan.json                         # one row per model × task × trial
-├── configs/<model>.json              # resolved run configuration per tested model
-├── trials/<n>/<model>/<task-id>/     # dialogue, tool calls, judgements and receipt.json
+├── trials/<n>/<model>/<task-id>/     # receipt.json and one attempt-<k>/ directory per attempt
 └── summary.json                      # written by `report`
 ```
 
@@ -62,6 +68,8 @@ with domain and overall totals.
 | Metric | Definition |
 | --- | --- |
 | `pass_rate` | Successful runs ÷ all planned runs. Runs that hit the turn limit, need attention or have not finished count as failures. This is the success rate a deployment would see. |
+| `core_pass_rate` | Runs whose core business verdict passes ÷ all planned runs, ignoring the other gates. |
+| `release_core_pass_rate` | Runs that the release core judge (`judge/core-business.md` in the dataset) passes ÷ all planned runs. |
 | `business_pass_rate` | Successful runs ÷ (all planned runs − runs that hit the dialogue turn limit). It shows business ability when conversations finish within the limit. |
 | `pass@k` | Share of families in which at least one of the *k* trials succeeded (reported when `--trials` > 1). |
 | `pass^k` | Share of families in which all *k* trials succeeded. |

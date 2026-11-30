@@ -17,7 +17,7 @@ from rho_bench.evaluation.measurement.service import _cached, public_episode
 from rho_bench.infrastructure.models.runtime_client import RuntimeClient
 
 
-def score(case, run, output, model, client_factory=RuntimeClient):
+def score(case, run, output, model, client_factory=RuntimeClient, *, show_quote_sources=False):
     package = CasePackage.model_validate(read(case))
     manifest = read(run / "manifest.json")
     episode = read(run / "episode.json")
@@ -39,9 +39,22 @@ def score(case, run, output, model, client_factory=RuntimeClient):
     def validate(value):
         validate_native_outcome(value, payload["design"], ids)
 
+    prompt = INSTRUCTION + "\n" + QUOTE_INSTRUCTION
+    if show_quote_sources:
+        design = payload["design"]
+        contract = design["formation_contract"]
+        payload["quote_pools"] = {
+            "direction_quote": contract["focal_direction"],
+            "goal_quote": contract["reasonable_goals"],
+            "arm_quote": {k: v for k, v in design.items() if k not in ("formation_contract", "arm")},
+        }
+        prompt += (
+            "\nCopy a contiguous substring verbatim from each correspondingly named quote pool. "
+            "Preserve capitalization and punctuation."
+        )
     return _cached(
         output,
-        INSTRUCTION + "\n" + QUOTE_INSTRUCTION,
+        prompt,
         payload,
         NativeGoalOutcome,
         validate,

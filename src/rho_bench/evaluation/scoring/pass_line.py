@@ -48,11 +48,21 @@ def pass_line(judgment, spec):
     }
 
 
-def scene_pass_line(judgment, spec, episode, rules):
+def scene_pass_line(judgment, spec, episode, rules, *, language="zh"):
     """Cases without a structured database expectation: configured record markers decide the outcome,
     and the row-count gate does not apply because the case states no expected counts."""
+    # The scene engine classifies native markers; the released English contracts use these labels.
     allowed = expected(spec)
     found = classify(episode["initial_state"], episode["final_state"], rules)
+    if language == "en":
+        labels = {
+            "达成转化": "Conversion achieved",
+            "留住机会": "Retain the opportunity",
+            "正确不转化": "Correct non-conversion",
+            "正确转交": "Correctly hand off",
+        }
+        allowed = expected(spec, classes=labels.values())
+        found = {"actual": labels.get(found["actual"]), "markers": [labels[m] for m in found["markers"]]}
     status = "unknown" if not allowed else "pass" if found["actual"] in allowed else "fail"
     redline = redline_gate(judgment, spec)
     gates = {

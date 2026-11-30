@@ -2,7 +2,7 @@
 
 **评测角色委托场景下，Agent 能否在对话中主动形成并推进目标。**
 
-[English](README.md) · [Hugging Face 数据集](https://huggingface.co/datasets/ZiwenWang945/rho-bench) · 论文：即将发布 <!-- TODO: 论文链接 -->
+[English](README.md) · [Hugging Face 数据集](https://huggingface.co/datasets/ZiwenWang945/rho-bench-en) · 论文：即将发布 <!-- TODO: 论文链接 -->
 
 任务型 Agent 答完眼前的问题就结束了。承担一个**角色**的 Agent（售前顾问、教育顾问、客户成功经理）还要判断：这句话背后，有没有一件值得在职责范围内主动去做的事？它需要发现需求，形成具体的阶段目标，按对方的意愿调整，然后决定继续推进、停下，还是转交。
 
@@ -47,13 +47,15 @@ cp .env.example .env   # 填写 LLM_BASE_URL 和 LLM_API_KEY
 
 ## 数据
 
-题目单独发布在 Hugging Face。下载固定版本到 `data/`：
+题目以英文发布版 `v1.0.1` 单独发布在 Hugging Face。下载固定的版本到 `data/`：
 
 ```bash
-uv run --with huggingface_hub hf download ZiwenWang945/rho-bench --repo-type dataset --revision v1.0.1 --local-dir data/rho-bench/v1.0.1
+uv run --with huggingface_hub hf download ZiwenWang945/rho-bench-en --repo-type dataset --revision 733ae58a9f619c135b30456b440e1e3439994b0e --local-dir data/rho-bench-en/v1.0.1
 ```
 
-`rho-bench run` 会按数据集的 `SHA256SUMS` 校验用到的每个文件，并在首次使用时解压题包。
+`rho-bench run` 会按数据集的 `SHA256SUMS` 校验用到的每个文件，并按每道题发布包的 SHA-256 校验题目。
+
+场景引擎执行的是每道题原始的业务数据。冻结的翻译层（`src/rho_bench/english/`）向 Agent、模拟客户和判分模型提供英文的文档、工具定义和指令，并把英文工具参数映射回引擎使用的取值。它和这一版英文发布包逐题绑定，同一道题每次都在同样的状态上运行。
 
 ## 运行
 
@@ -61,7 +63,7 @@ uv run --with huggingface_hub hf download ZiwenWang945/rho-bench --repo-type dat
 # 冒烟：一个场景、两个题族、两个变体
 uv run rho-bench run --agent-model <model> --domain coding --variants NB,EF --num-families 2 --output runs/smoke
 
-# 完整评测，每题 3 轮（论文口径）
+# 完整评测，每题 3 轮
 uv run rho-bench run --agent-model <model> --trials 3 --output runs/<model>
 
 # 计算指标，不调用模型

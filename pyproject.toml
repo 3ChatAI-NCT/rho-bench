@@ -25,12 +25,13 @@ dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
 
 [project.scripts]
 rho-bench = "rho_bench.application.cli:entrypoint"
+rho-english-eval = "rho_bench.english.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-rho_bench = ["contracts/schemas/*.json", "production/author/*.md", "production/prompts/*.md", "planning/prompts/*.md", "application/reporting/*.js", "application/*.html", "application/*.js", "application/*.css", "evaluation/measurement/production_review.html"]
+rho_bench = ["english/data/*.json.gz", "contracts/schemas/*.json", "production/author/*.md", "production/prompts/*.md", "planning/prompts/*.md", "application/reporting/*.js", "application/*.html", "application/*.js", "application/*.css", "evaluation/measurement/production_review.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

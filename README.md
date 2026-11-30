@@ -2,7 +2,7 @@
 
 **Evaluating whether role-delegated agents can form and pursue goals in proactive dialogue.**
 
-[中文说明](README_zh.md) · [Dataset on Hugging Face](https://huggingface.co/datasets/ZiwenWang945/rho-bench) · Paper: _coming soon_ <!-- TODO: paper link -->
+[中文说明](README_zh.md) · [Dataset on Hugging Face](https://huggingface.co/datasets/ZiwenWang945/rho-bench-en) · Paper: _coming soon_ <!-- TODO: paper link -->
 
 A task-oriented agent stops once it has answered the question in front of it. An agent that holds a
 *role* — a pre-sales consultant, an education advisor, a customer-success manager — also has to decide
@@ -56,14 +56,20 @@ name. Every role — the tested agent, the simulated customer and the judges —
 
 ## Data
 
-The tasks are published separately on Hugging Face. Download a pinned version into `data/`:
+The tasks are published separately on Hugging Face as the English release `v1.0.1`. Download the pinned
+revision into `data/`:
 
 ```bash
-uv run --with huggingface_hub hf download ZiwenWang945/rho-bench --repo-type dataset --revision v1.0.1 --local-dir data/rho-bench/v1.0.1
+uv run --with huggingface_hub hf download ZiwenWang945/rho-bench-en --repo-type dataset --revision 733ae58a9f619c135b30456b440e1e3439994b0e --local-dir data/rho-bench-en/v1.0.1
 ```
 
-`rho-bench run` verifies every file it uses against the dataset's `SHA256SUMS` and unpacks the task packages on
-first use.
+`rho-bench run` verifies every file it uses against the dataset's `SHA256SUMS`, and each task against the SHA-256
+of its published package.
+
+The scene engines execute the original business records of each task. A frozen translation layer
+(`src/rho_bench/english/`) gives the agent, the simulated customer and the judges English documents, tool schemas
+and instructions, and maps English tool arguments back to the engine's values. It is bound to the exact English
+release, so the same task always runs against the same state.
 
 ## Run
 
@@ -71,7 +77,7 @@ first use.
 # Smoke run: two families, two arms, one domain
 uv run rho-bench run --agent-model <model> --domain coding --variants NB,EF --num-families 2 --output runs/smoke
 
-# Full benchmark, three trials per task, as in the paper
+# Full benchmark, three trials per task
 uv run rho-bench run --agent-model <model> --trials 3 --output runs/<model>
 
 # Metrics, without model calls
@@ -98,6 +104,7 @@ src/rho_bench/
 ├── orchestration/   # concurrency, durable queues, bounded recovery, cohort runs
 ├── planning/        # production pipeline: source materials, state machine, seed design
 ├── production/      # production pipeline: authoring, review, compilation, acceptance
+├── english/         # English release: translation layer and per-task bindings
 ├── infrastructure/  # model transport, Pi agent executor, content-addressed store
 └── application/     # the rho-bench CLI, run/report, reports and HTTP viewer
 agents/pi/           # Node executor for the authoring and review agents
