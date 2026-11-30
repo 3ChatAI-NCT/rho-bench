@@ -193,7 +193,7 @@ def test_tested_side_and_evaluation_side_compose_into_one_run_config():
 
 
 def test_shared_models_are_recorded_not_blocked():
-    assert ModelRoles().independence()["shared_with_agent"] == ["audit", "judge"]
+    assert ModelRoles(agent="gpt-6.1-sol").independence()["shared_with_agent"] == ["audit", "judge"]
     roles = independence("gpt-6-sol", judge="claude-opus-5-5", attribution="gpt-6-sol", review=None)
     assert roles == {
         "agent": "gpt-6-sol",

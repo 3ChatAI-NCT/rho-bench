@@ -1,10 +1,10 @@
 {
-  "version": "evaluator-v1",
-  "customer": "gpt-6-sol",
-  "judge": "gpt-6-sol",
-  "audit": "gpt-6-sol",
-  "compiler": "gpt-6-sol",
-  "environment": "gpt-6-sol",
-  "attribution": "gpt-6-sol",
+  "version": "evaluator-v2",
+  "customer": "gpt-6.1-sol",
+  "judge": "gpt-6.1-sol",
+  "audit": "gpt-6.1-sol",
+  "compiler": "gpt-6.1-sol",
+  "environment": "gpt-6.1-sol",
+  "attribution": "gpt-6.1-sol",
   "attribution_review": null
 }

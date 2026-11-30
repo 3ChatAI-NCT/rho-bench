@@ -23,6 +23,10 @@ The rollout limits (dialogue turns, internal tool steps, retries) come from the 
 every run of the same dataset version uses the same limits. The core business judge is fixed by the dataset
 version (`core_judge` in `manifest.json`).
 
+The standard evaluator for v1 uses `gpt-6.1-sol` for every evaluator role, the same model as the core judge.
+Results compared with published ones must use it. You can pass another file to `--evaluator`, for example when that
+model is not available to you; the report then marks the run as non-standard.
+
 ### Frozen runs and resuming
 
 `run` writes `run.json` before any model call. It records the dataset version and manifest checksum, the task

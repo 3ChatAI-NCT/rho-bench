@@ -7,11 +7,11 @@ from rho_bench.contracts.base import Model
 
 class ModelRoles(Model):
     agent: str = "gpt-6-sol"
-    customer: str = "gpt-6-sol"
-    judge: str = "gpt-6-sol"
-    audit: str = "gpt-6-sol"
-    compiler: str = "gpt-6-sol"
-    environment: str = "gpt-6-sol"
+    customer: str = "gpt-6.1-sol"
+    judge: str = "gpt-6.1-sol"
+    audit: str = "gpt-6.1-sol"
+    compiler: str = "gpt-6.1-sol"
+    environment: str = "gpt-6.1-sol"
 
     def independence(self):
         return independence(self.agent, judge=self.judge, audit=self.audit)

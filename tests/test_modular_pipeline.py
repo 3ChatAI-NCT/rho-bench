@@ -75,7 +75,9 @@ def test_trial_dispatches_evaluation_revision_to_frozen_reassessment(package, tm
     from types import SimpleNamespace
     import rho_bench.production.acceptance.trial as module
 
-    config = RunConfig(purpose="production_trial")
+    config = RunConfig(
+        models=ModelRoles(**{k: "gpt-6-sol" for k in ModelRoles.model_fields}), purpose="production_trial"
+    )
     run_package(package, tmp_path / "runtime-1", config, ScriptedTransport)
     write(tmp_path / "case-package.json", package.model_dump())
     body = package.model_dump()
