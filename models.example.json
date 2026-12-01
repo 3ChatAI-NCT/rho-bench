@@ -4,6 +4,9 @@
     "api_key_env": "OTHER_GATEWAY_KEY",
     "params": {"temperature": null, "reasoning_effort": "high"}
   },
+  "deepseek-flash": {
+    "params": {"thinking": {"type": "disabled"}}
+  },
   "my-local-model": {
     "base_url_env": "LOCAL_BASE_URL",
     "api_key_env": "LOCAL_API_KEY",

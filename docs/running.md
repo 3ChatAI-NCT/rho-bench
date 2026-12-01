@@ -127,6 +127,13 @@ To send a model to another endpoint, or to change its request parameters, copy `
 | `api_key_env` | Name of the environment variable that holds the key. Keys are never written in the file. |
 | `params` | Request fields merged into every call to this model. `null` removes a field the harness sends by default, e.g. `temperature` for models that reject it. |
 
+**Thinking models and forced tool calls.** The harness asks the tested agent for exactly one tool call per step
+and sends `tool_choice: "required"`. Some providers reject that value while a thinking or extended-reasoning mode
+is on (for example DeepSeek, which answers HTTP 400 "Thinking mode does not support this tool_choice"). Either
+turn the thinking mode off for that model, as the `deepseek-flash` entry in `models.example.json` does, or remove
+the field with `"params": {"tool_choice": null}` and let the harness's protocol repair handle the rare reply
+without a tool call. Both choices are recorded in `run.json`; report which one you used.
+
 Settings are keyed by model name, so they apply to every role that uses that model, and an endpoint given here
 wins over `LLM_*` and `EVALUATOR_*`. Models not listed use the endpoint of their side and the default
 parameters (`temperature` 0).

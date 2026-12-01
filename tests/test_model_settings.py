@@ -95,3 +95,18 @@ def test_evaluator_gateway_falls_back_and_rejects_half_configuration(monkeypatch
     with pytest.raises(RuntimeError, match="both EVALUATOR_BASE_URL and EVALUATOR_API_KEY"):
         credentials("m", "customer")
     assert credentials("m", "agent")[1] == "agent-key"
+
+
+def test_non_json_reply_points_at_the_base_url(tmp_path, monkeypatch):
+    monkeypatch.setenv("LLM_BASE_URL", "https://gateway.test/v1/responses")
+    monkeypatch.setenv("LLM_API_KEY", "k")
+
+    class Plain(Reply):
+        headers = {"Content-Type": "text/plain; charset=utf-8"}
+
+        def read(self, *a):
+            return b"ok"
+
+    monkeypatch.setattr(transport.urllib.request, "urlopen", lambda request, **kw: Plain())
+    with pytest.raises(RuntimeError, match="not JSON; check the base URL"):
+        Client(tmp_path / "calls").call("agent", "m", [{"role": "user", "content": "hi"}])

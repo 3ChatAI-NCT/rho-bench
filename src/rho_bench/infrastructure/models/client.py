@@ -228,7 +228,15 @@ class Client:
                     model_request_slot(),
                     urllib.request.urlopen(req, timeout=self.timeout + 5) as r,
                 ):
-                    raw_data = json.load(r)
+                    try:
+                        raw_data = json.load(r)
+                    except ValueError:
+                        # 多半是 base URL 写错（例如多了 /responses），网关返回了网页或纯文本。
+                        self.after_attempt(ticket, error="non_json_response")
+                        raise RuntimeError(
+                            f"{role}: {endpoint} returned {r.headers.get('Content-Type') or 'a body'} that is not "
+                            "JSON; check the base URL, which should be the API root such as https://host/v1"
+                        ) from None
                 data = self.normalize_response(raw_data)
                 self.after_attempt(ticket, usage=data.get("usage", {}))
                 choice = data["choices"][0]
