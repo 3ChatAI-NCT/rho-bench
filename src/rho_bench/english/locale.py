@@ -99,6 +99,10 @@ class Locale:
         loc = self
 
         class EnglishClient(RuntimeClient):
+            # Wait out short gateway congestion (429, saturated upstream): up to 6 attempts spaced about
+            # 15/30/60/90/90 seconds apart, so a task gives up only after roughly five minutes.
+            transport_attempts = 6
+
             def parse_json(self, content):
                 value = super().parse_json(content)
                 if isinstance(value, dict) and set(value) == {"answer"} and isinstance(value["answer"], str):

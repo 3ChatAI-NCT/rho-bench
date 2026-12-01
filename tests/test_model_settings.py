@@ -110,3 +110,30 @@ def test_non_json_reply_points_at_the_base_url(tmp_path, monkeypatch):
     monkeypatch.setattr(transport.urllib.request, "urlopen", lambda request, **kw: Plain())
     with pytest.raises(RuntimeError, match="not JSON; check the base URL"):
         Client(tmp_path / "calls").call("agent", "m", [{"role": "user", "content": "hi"}])
+
+
+def test_english_client_waits_out_gateway_saturation(tmp_path, monkeypatch):
+    import io
+    import urllib.error
+    from rho_bench.english.locale import Locale
+
+    monkeypatch.setenv("LLM_BASE_URL", "https://gateway.test/v1")
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    replies, waits = [429, 429, 429, "ok"], []
+
+    def urlopen(request, **kw):
+        status = replies.pop(0)
+        if status == "ok":
+            return Reply()
+        body = io.BytesIO(
+            json.dumps({"error": {"code": "api_limit", "message": "upstream saturated"}}).encode()
+        )
+        raise urllib.error.HTTPError(request.full_url, status, "Too Many Requests", {}, body)
+
+    monkeypatch.setattr(transport.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(transport.time, "sleep", waits.append)
+    client = Locale({}, {"edits": {}, "cached": {}}).client(tmp_path / "calls")
+    reply = client.call("agent", "m", [{"role": "user", "content": "hi"}])
+    assert reply["content"] == "ok" and len(waits) == 3
+    # 三次失败后仍在等待，而不是几秒内放弃；间隔逐次拉长。
+    assert 15 <= waits[0] < waits[1] < waits[2] and sum(waits) >= 100
