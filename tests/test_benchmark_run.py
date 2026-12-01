@@ -265,3 +265,56 @@ def test_english_release_runs_each_case_through_the_english_runtime_and_resumes(
     write(tmp_path / "mixed.json", mixed)
     with pytest.raises(ValueError, match="one model"):
         benchmark.prepare(tmp_path / "other", ["m"], data, evaluator=tmp_path / "mixed.json")
+
+
+def test_english_agent_limit_is_scored_as_failure(tmp_path):
+    rows = [("F1", arm, {"case_id": f"F1-{ARMS[arm]}"}) for arm in ("NB", "KN")]
+    data = dataset(tmp_path / "data", {"beauty": rows}, language="en")
+    calls = []
+
+    def launch(data_dir, case, dest, agent, helper, resume):
+        calls.append(case)
+        if case == "F1-Known-Need":
+            # 被测 agent 用完工具步数：与中文流程一致，记为失败而不是待修复。
+            write(
+                dest / "run/manifest.json",
+                {
+                    "status": "runtime_error",
+                    "termination": "RUNTIME_ERROR",
+                    "error": "Agent internal tool-step safety limit exhausted",
+                },
+            )
+            return False, "RuntimeError: Run stopped: Agent internal tool-step safety limit exhausted"
+        write(
+            dest / "run/manifest.json",
+            {"status": "completed", "core_business_final": "pass", "full_task_success_final": "pass"},
+        )
+        write(dest / "result.json", {"core": {"status": "pass"}})
+        return True, "ok"
+
+    out = tmp_path / "run"
+    first = benchmark.run(out, ["m"], None, launch=launch, data=data)
+    assert not first["errors"] and first["summary"]["complete"]
+    receipt = read(out / "trials/1/m/F1-Known-Need/receipt.json")
+    assert receipt["verdict"] == "fail" and receipt["agent_limit"].startswith("Agent internal")
+    rows = {r["variant"]: r for r in first["summary"]["rows"] if r["domain"] == "beauty"}
+    assert (rows["NB"]["pass_rate"], rows["KN"]["pass_rate"]) == (100.0, 0.0)
+    benchmark.run(out, ["m"], None, launch=launch, data=data)
+    assert len(calls) == 2
+
+
+def test_english_agent_limit_left_by_an_earlier_run_is_scored_without_rerunning(tmp_path):
+    data = dataset(
+        tmp_path / "data", {"beauty": [("F1", "NB", {"case_id": "F1-Natural-Base"})]}, language="en"
+    )
+    out = tmp_path / "run"
+    benchmark.prepare(out, ["m"], data)
+    folder = out / "trials/1/m/F1-Natural-Base"
+    write(
+        folder / "attempt-1/run/manifest.json",
+        {"status": "runtime_error", "error": "Agent internal tool-step safety limit exhausted"},
+    )
+    write(folder / "repair-request.json", {"case_id": "F1-Natural-Base"})
+    result = benchmark.run(out, ["m"], None, launch=lambda *a: pytest.fail("must not relaunch"), data=data)
+    assert not result["errors"] and not (folder / "repair-request.json").exists()
+    assert read(folder / "receipt.json")["verdict"] == "fail"

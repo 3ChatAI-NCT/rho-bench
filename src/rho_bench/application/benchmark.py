@@ -244,6 +244,33 @@ def resumable(attempt):
     )
 
 
+AGENT_LIMIT_ERRORS = ("Agent internal tool-step safety limit exhausted", "Tool protocol failed after ")
+
+
+def agent_limit(attempt):
+    """The tested agent exhausted its tool-step or protocol limit; scored as a failure, as in the Chinese cohort."""
+    manifest = attempt / "run/manifest.json"
+    if not manifest.exists():
+        return None
+    manifest = read(manifest)
+    error = manifest.get("error") or ""
+    if manifest.get("status") == "runtime_error" and error.startswith(AGENT_LIMIT_ERRORS):
+        return error
+    return None
+
+
+def limit_receipt(attempt, error):
+    return {
+        "status": "scored",
+        "verdict": "fail",
+        "core_business_final": "fail",
+        "full_task_success_final": "fail",
+        "release_core": "fail",
+        "agent_limit": error,
+        "selected_attempt": str(attempt / "run"),
+    }
+
+
 def english_receipt(attempt):
     """Same verdict fields as the Chinese cohort, plus the release core judge decision."""
     manifest, result = read(attempt / "run/manifest.json"), read(attempt / "result.json")
@@ -270,6 +297,11 @@ def run_english(plan_path, frozen, workers, launch):
             (p for p in folder.glob("attempt-*") if p.is_dir()), key=lambda p: int(p.name.split("-")[1])
         )
         done = next((a for a in attempts if (a / "result.json").exists()), None)
+        limited = next((a for a in attempts if agent_limit(a)), None)
+        if done is None and limited:
+            write(folder / "receipt.json", limit_receipt(limited, agent_limit(limited)))
+            (folder / "repair-request.json").unlink(missing_ok=True)
+            return None
         if done is None:
             # 新尝试写到新目录；上一次已终止但未完成时，复用其中已完成且哈希一致的模型调用。
             dest = folder / f"attempt-{len(attempts) + 1}"
@@ -277,6 +309,9 @@ def run_english(plan_path, frozen, workers, launch):
             folder.mkdir(parents=True, exist_ok=True)
             ok, log = launch(data, item["case_id"], dest, item["model"], helper, previous)
             (folder / f"{dest.name}.log").write_text(log)
+            if not ok and agent_limit(dest):
+                write(folder / "receipt.json", limit_receipt(dest, agent_limit(dest)))
+                return None
             if not ok:
                 lines = log.strip().splitlines()
                 error = {

@@ -16,5 +16,8 @@ def require(path):
 
 @pytest.fixture(autouse=True)
 def no_local_models_file(tmp_path, monkeypatch):
-    """Tests never read a developer's ./models.json."""
+    """Tests never read a developer's ./models.json or ./.env, so local gateways and keys stay out of tests."""
+    import rho_bench.infrastructure.models.client as transport
+
     monkeypatch.setenv("RHO_BENCH_MODELS", str(tmp_path / "no-models.json"))
+    monkeypatch.setattr(transport, "ROOT", tmp_path)
