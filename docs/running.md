@@ -123,16 +123,10 @@ To send a model to another endpoint, or to change its request parameters, copy `
 
 | Field | Meaning |
 |-|-|
+| `api` | `chat` or `responses`. Pins the wire API for this model's calls as the tested agent and skips the automatic choice below. Evaluator calls always use chat. |
 | `base_url` or `base_url_env` | Endpoint for this model, given directly or as the name of an environment variable. |
 | `api_key_env` | Name of the environment variable that holds the key. Keys are never written in the file. |
 | `params` | Request fields merged into every call to this model. `null` removes a field the harness sends by default, e.g. `temperature` for models that reject it. |
-
-**Thinking models and forced tool calls.** The harness asks the tested agent for exactly one tool call per step
-and sends `tool_choice: "required"`. Some providers reject that value while a thinking or extended-reasoning mode
-is on (for example DeepSeek, which answers HTTP 400 "Thinking mode does not support this tool_choice"). Either
-turn the thinking mode off for that model, as the `deepseek-flash` entry in `models.example.json` does, or remove
-the field with `"params": {"tool_choice": null}` and let the harness's protocol repair handle the rare reply
-without a tool call. Both choices are recorded in `run.json`; report which one you used.
 
 Settings are keyed by model name, so they apply to every role that uses that model, and an endpoint given here
 wins over `LLM_*` and `EVALUATOR_*`. Models not listed use the endpoint of their side and the default
@@ -141,6 +135,40 @@ parameters (`temperature` 0).
 `run` records each model's `params` in `run.json`; changing them later makes `run` refuse to resume the
 directory. Parameters on the tested model are part of what you report. Parameters on an evaluator-side model
 (any role in the evaluator configuration, or the core judge) make the run non-standard.
+
+### Access check and request shape
+
+The harness asks the tested agent for exactly one tool call per step: a chat-completions request with `tools`,
+`tool_choice: "required"` and `temperature` 0. Providers accept that contract in different ways. Some OpenAI
+reasoning models take function tools only on the Responses API and reject `temperature` there. Some gateways in
+front of Claude reject `temperature` or mistranslate a forced `tool_choice`. DeepSeek rejects a forced
+`tool_choice` while its thinking mode is on.
+
+Before any task starts, `run` sends one tool-calling request to each tested model and takes the first of these
+shapes that returns a tool call:
+
+| # | Wire API | Fields removed |
+|-|-|-|
+| 1 | chat | none (the standard request) |
+| 2 | chat | `temperature` |
+| 3 | responses | none |
+| 4 | responses | `temperature` |
+| 5 | chat | `temperature`, `tool_choice` |
+
+Switching the wire API keeps the forced tool call, so removing `tool_choice` comes last; without it the harness's
+protocol repair handles a reply that has no tool call. An authentication error (401, 403), rate limiting (429),
+a server error or an unreachable endpoint stops the check at once, since no other shape would help. If no shape
+works, `run` stops and lists each shape with the provider's error.
+
+`run` then sends one JSON request to the evaluator model, first as standard and then without `temperature`.
+Reasoning models such as `gpt-6.1-sol` accept only their default temperature on some providers; on those, the
+evaluator runs without the field. This is the same evaluator, and the run stays standard.
+
+The chosen shapes are written to `model-access.json` in the run directory and reused when the run resumes, so
+every task in a run sends the same requests. `report` lists them under the table (`agent access: <model> via
+responses, without temperature`); report the agent's shape with your results. A model whose `models.json` entry sets `api` keeps that API
+and its `params`, and is only checked. For DeepSeek, the `deepseek-flash` entry in `models.example.json` turns
+the thinking mode off, so the standard request (shape 1) works.
 
 ## Single tasks and lower-level commands
 

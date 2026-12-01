@@ -5,17 +5,21 @@ per-model request parameters and rollout limits). Re-running the same command re
 """
 
 import hashlib
+import os
 import re
 import subprocess
 import sys
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from collections import defaultdict
 from pathlib import Path
 
 from rho_bench.common import ROOT, read, write
 from rho_bench.contracts.episode import EVALUATOR_ROLES, RunConfig, compose
 from rho_bench.infrastructure.models.client import model_settings
+
+from .model_access import check_access
 
 SCHEMA = "rho-bench-run-1"
 DEFAULT_DATA = ROOT / "data/rho-bench/v0.5.0"
@@ -195,11 +199,16 @@ def prepare(
     return output / "plan.json"
 
 
-def run(output, models, store, max_concurrency=20, client_factory=None, launch=None, **selection):
+def run(
+    output, models, store, max_concurrency=20, client_factory=None, launch=None, access=None, **selection
+):
     plan = prepare(output, models, **selection)
     frozen = read(Path(output).resolve() / "run.json")
     if frozen["identity"].get("language") == "en":
-        errors = run_english(plan, frozen, max_concurrency * len(models), launch or english_case)
+        # 开跑前先确认被测模型和评测模型都能调通，并冻结被测模型的请求形态，避免每道题都撞同一个配置错误。
+        models_file = (access or check_access)(plan.parent, models, frozen["identity"]["evaluator"]["judge"])
+        launch = launch or partial(english_case, models=models_file)
+        errors = run_english(plan, frozen, max_concurrency * len(models), launch)
     else:
         from rho_bench.orchestration.recovery.cohort import run_cohort
 
@@ -214,7 +223,7 @@ def run(output, models, store, max_concurrency=20, client_factory=None, launch=N
     return {"errors": errors, "summary": report(output)}
 
 
-def english_case(data, case, dest, agent, helper, resume=None):
+def english_case(data, case, dest, agent, helper, resume=None, models=None):
     """One case through rho-english-eval in its own process, so the English runtime stays the single code path."""
     command = [
         sys.executable,
@@ -233,7 +242,8 @@ def english_case(data, case, dest, agent, helper, resume=None):
     ]
     if resume is not None:
         command += ["--resume-from", str(resume)]
-    done = subprocess.run(command, capture_output=True, text=True)
+    env = {**os.environ, "RHO_BENCH_MODELS": str(models)} if models else None
+    done = subprocess.run(command, capture_output=True, text=True, env=env)
     return done.returncode == 0, done.stdout + done.stderr
 
 
@@ -431,6 +441,11 @@ def report(output):
         "evaluator": frozen["evaluator"],
         "model_params": frozen["model_params"],
         "evaluator_standard": frozen["evaluator_standard"],
+        **(
+            {"model_access": read(output / "model-access.json")}
+            if (output / "model-access.json").exists()
+            else {}
+        ),
         "complete": all(r["pending"] == 0 and r["needs_attention"] == 0 for r in rows),
         "rows": rows,
         "paired_contrasts": paired,
@@ -462,6 +477,13 @@ def table(summary):
         if summary["evaluator_standard"]
         else ["note: non-standard evaluator; not comparable to published results"]
     )
+    for side, shapes in summary.get("model_access", {}).items():
+        for model, shape in shapes.items():
+            dropped = shape["dropped"]
+            notes.append(
+                f"{side} access: {model} via {shape['api']}"
+                + (f", without {', '.join(dropped)}" if dropped else "")
+            )
     if not summary["complete"]:
         notes.append("note: run incomplete; pending and needs-attention runs count as failures")
     return "\n".join([text, *notes])

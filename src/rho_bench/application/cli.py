@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 from rho_bench.common import ROOT, read, write
 from rho_bench.contracts.case import CasePackage
@@ -411,9 +412,16 @@ def main(argv=None):
                 }.items()
                 if v is not None
             }
-            outcome = benchmark.run(
-                args.output, args.agent_models, args.store, args.max_concurrency, **selection
-            )
+            from rho_bench.application.model_access import AccessError
+
+            try:
+                outcome = benchmark.run(
+                    args.output, args.agent_models, args.store, args.max_concurrency, **selection
+                )
+            except AccessError as exc:
+                # 配置问题：只给出原因和修改方法，不打印调用栈。
+                print(f"error: {exc}", file=sys.stderr)
+                raise SystemExit(1) from None
             result = outcome["summary"]
             for error in outcome["errors"]:
                 print(f"error {error['case_id']} [{error['model']}]: {error['error']}")

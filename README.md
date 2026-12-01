@@ -62,6 +62,12 @@ EVALUATOR_BASE_URL=...   # where gpt-6.1-sol is served; omit both when the same 
 EVALUATOR_API_KEY=...
 ```
 
+Providers differ on how they accept tool calls: some reasoning models take function tools only on the Responses
+API, and some gateways reject `temperature` or a forced `tool_choice`. You do not configure this. Before any task
+starts, `run` sends one tool-calling request to each tested model and one request to the evaluator, uses the
+first request shape each gateway accepts for the whole run, and states it in the report. A wrong key or endpoint stops the run within
+seconds, with the provider's error.
+
 ## Data
 
 The tasks are published separately on Hugging Face as [`3chat/rho-bench`](https://huggingface.co/datasets/3chat/rho-bench)

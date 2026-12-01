@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from contextlib import nullcontext
+from typing import Literal
 
 from pydantic import Field
 
@@ -14,27 +15,35 @@ from rho_bench.common import ROOT, digest, read, write
 from rho_bench.contracts.base import Model
 from .request_gate import model_request_slot
 from .cooldown import ProviderCooldown, retry_after
+from .responses_wire import ResponsesWire
 
 MODELS_FILE = ROOT / "models.json"
 
 
 class ModelSettings(Model):
-    """Per-model access: endpoint, key variable and request parameters (None drops a default parameter)."""
+    """Per-model access: endpoint, key variable, wire API and request parameters (None drops a default parameter)."""
 
+    api: Literal["chat", "responses"] | None = None
     base_url: str | None = None
     base_url_env: str | None = None
     api_key_env: str | None = None
     params: dict = Field(default_factory=dict)
 
 
-def model_settings(model):
-    """Settings for one model name from RHO_BENCH_MODELS or ./models.json; empty when not configured."""
+def model_entries():
+    """All entries of RHO_BENCH_MODELS or ./models.json; empty when there is no file."""
     path = Path(os.environ.get("RHO_BENCH_MODELS") or MODELS_FILE)
     if not path.exists():
-        return ModelSettings()
+        return {}
     entries = read(path)
     if not isinstance(entries, dict):
         raise ValueError(f"{path} must map model names to settings")
+    return entries
+
+
+def model_settings(model):
+    """Settings for one model name from RHO_BENCH_MODELS or ./models.json; empty when not configured."""
+    entries = model_entries()
     settings = ModelSettings.model_validate(entries.get(model, {}))
     if settings.base_url and settings.base_url_env:
         raise ValueError(f"{model}: give base_url or base_url_env, not both")
@@ -116,8 +125,14 @@ class StructuredOutputError(ValueError):
     """A supplier response exists, but its structured envelope was invalid."""
 
 
+RESPONSES = ResponsesWire()
+
+
 class Client:
     parse_json = staticmethod(json.loads)
+
+    def settings(self, model):
+        return model_settings(model)
 
     def prepare_request(self, body):
         return body
@@ -176,7 +191,10 @@ class Client:
             }
         elif json_mode:
             body["response_format"] = {"type": "json_object"}
-        body = apply_params(self.prepare_request(body), model_settings(model).params)
+        settings = self.settings(model)
+        # api: responses 只作用于被测 agent 的工具调用；同一模型兼任评测方时，评测调用仍走 chat/completions。
+        wire = RESPONSES if settings.api == "responses" and role == AGENT_ROLE else self
+        body = apply_params(wire.prepare_request(body), settings.params)
         key = digest(body)
         path = self.directory / f"{self.counter:04}-{role}-{key[:12]}.json"
         if path.exists():
@@ -189,7 +207,7 @@ class Client:
         if not 1 <= attempts <= 6:
             raise ValueError("transport_attempts must be between 1 and 6")
         endpoint, secret = credentials(model, role)
-        endpoint = self.request_endpoint(endpoint)
+        endpoint = wire.request_endpoint(endpoint)
         # Persisted transport failures consume the same bounded request budget on
         # controller restart; never overwrite evidence or reset the retry count.
         previous = [i for i in range(attempts) if path.with_suffix(f".attempt{i}.error.json").exists()]
@@ -237,7 +255,7 @@ class Client:
                             f"{role}: {endpoint} returned {r.headers.get('Content-Type') or 'a body'} that is not "
                             "JSON; check the base URL, which should be the API root such as https://host/v1"
                         ) from None
-                data = self.normalize_response(raw_data)
+                data = wire.normalize_response(raw_data)
                 self.after_attempt(ticket, usage=data.get("usage", {}))
                 choice = data["choices"][0]
                 if choice.get("finish_reason") == "length":

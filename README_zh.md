@@ -52,6 +52,8 @@ EVALUATOR_BASE_URL=...   # gpt-6.1-sol 所在的网关；与上面是同一个�
 EVALUATOR_API_KEY=...
 ```
 
+各家接口接受工具调用的方式不同：有的推理模型只能通过 Responses 接口使用工具，有的网关不接受 `temperature` 或强制的 `tool_choice`。这些不需要手动配置：开跑前 `run` 会给每个被测模型发一次带工具的请求、给评测模型发一次请求，整轮评测都使用各自网关接受的第一种请求形态，并在报告里注明。key 或地址填错时，几秒内就会停下并给出厂商的原始报错。
+
 ## 数据
 
 题目单独发布在 Hugging Face 的 [`3chat/rho-bench`](https://huggingface.co/datasets/3chat/rho-bench)，版本 `v0.5.0`。下载固定的版本到 `data/`：

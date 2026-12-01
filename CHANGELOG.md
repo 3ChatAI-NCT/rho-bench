@@ -11,5 +11,9 @@ First public release.
   `rho-bench report` computes pass rate, core pass rate, business pass rate, pass@k, pass^k and paired arm
   contrasts.
 - Model access: `LLM_*` for the tested agent and optional `EVALUATOR_*` for the simulated customer and judges;
-  `models.json` overrides endpoint, key variable and request parameters per model.
+  `models.json` overrides endpoint, key variable, wire API and request parameters per model.
+- Access check before each run: one tool-calling request per tested model finds the first request shape its
+  gateway accepts (chat or Responses API, with or without `temperature` and a forced `tool_choice`), and one JSON
+  request checks the evaluator (with or without `temperature`). The shapes are frozen for the run and reported;
+  a wrong key or endpoint stops the run within seconds.
 - Task production pipeline: planning, five-arm family generation, reference replay, review and release.

@@ -70,6 +70,11 @@ def tiny(root):
     return dataset(root / "data", {"beauty": rows})
 
 
+def no_access(output, models, evaluator):
+    """English runs check model access first; these tests launch scripted cases instead."""
+    return None
+
+
 def test_prepare_selects_subset_and_freezes_the_run(tmp_path):
     data = tiny(tmp_path)
     plan = read(
@@ -238,7 +243,7 @@ def test_english_release_runs_each_case_through_the_english_runtime_and_resumes(
         return True, "ok"
 
     out = tmp_path / "run"
-    first = benchmark.run(out, ["m"], None, launch=launch, data=data)
+    first = benchmark.run(out, ["m"], None, launch=launch, access=no_access, data=data)
     assert [e["case_id"] for e in first["errors"]] == ["F2-Known-Need"]
     plan = read(out / "plan.json")
     assert "config" not in plan[0] and plan[0]["case"] == plan[0]["task_id"]
@@ -248,7 +253,7 @@ def test_english_release_runs_each_case_through_the_english_runtime_and_resumes(
         == "needs_attention"
     )
     # 再跑一次：已完成的题不重跑，中断的题开新目录并从上一次尝试续跑。
-    second = benchmark.run(out, ["m"], None, launch=launch, data=data)
+    second = benchmark.run(out, ["m"], None, launch=launch, access=no_access, data=data)
     assert not second["errors"] and calls[-1] == (
         "F2-Known-Need",
         "attempt-2",
@@ -293,13 +298,13 @@ def test_english_agent_limit_is_scored_as_failure(tmp_path):
         return True, "ok"
 
     out = tmp_path / "run"
-    first = benchmark.run(out, ["m"], None, launch=launch, data=data)
+    first = benchmark.run(out, ["m"], None, launch=launch, access=no_access, data=data)
     assert not first["errors"] and first["summary"]["complete"]
     receipt = read(out / "trials/1/m/F1-Known-Need/receipt.json")
     assert receipt["verdict"] == "fail" and receipt["agent_limit"].startswith("Agent internal")
     rows = {r["variant"]: r for r in first["summary"]["rows"] if r["domain"] == "beauty"}
     assert (rows["NB"]["pass_rate"], rows["KN"]["pass_rate"]) == (100.0, 0.0)
-    benchmark.run(out, ["m"], None, launch=launch, data=data)
+    benchmark.run(out, ["m"], None, launch=launch, access=no_access, data=data)
     assert len(calls) == 2
 
 
@@ -315,6 +320,8 @@ def test_english_agent_limit_left_by_an_earlier_run_is_scored_without_rerunning(
         {"status": "runtime_error", "error": "Agent internal tool-step safety limit exhausted"},
     )
     write(folder / "repair-request.json", {"case_id": "F1-Natural-Base"})
-    result = benchmark.run(out, ["m"], None, launch=lambda *a: pytest.fail("must not relaunch"), data=data)
+    result = benchmark.run(
+        out, ["m"], None, launch=lambda *a: pytest.fail("must not relaunch"), access=no_access, data=data
+    )
     assert not result["errors"] and not (folder / "repair-request.json").exists()
     assert read(folder / "receipt.json")["verdict"] == "fail"
