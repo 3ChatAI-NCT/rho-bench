@@ -72,13 +72,14 @@ with domain and overall totals.
 
 | Metric | Definition |
 | --- | --- |
-| `pass_rate` | Successful runs ÷ all planned runs. Runs that hit the turn limit, need attention or have not finished count as failures. This is the success rate a deployment would see. |
-| `core_pass_rate` | Runs whose core business verdict passes ÷ all planned runs, ignoring the other gates. |
-| `release_core_pass_rate` | Runs that the release core judge (`judge/core-business.md` in the dataset) passes ÷ all planned runs. |
-| `business_pass_rate` | Successful runs ÷ (all planned runs − runs that hit the dialogue turn limit). It shows business ability when conversations finish within the limit. |
-| `pass@k` | Share of families in which at least one of the *k* trials succeeded (reported when `--trials` > 1). |
-| `pass^k` | Share of families in which all *k* trials succeeded. |
+| `pass_rate` | Successful runs ÷ valid runs (all planned runs except `simulation_invalid`). Runs that hit the turn limit, need attention or have not finished count as failures. This is the success rate a deployment would see. |
+| `core_pass_rate` | Runs whose core business verdict passes ÷ valid runs, ignoring the other gates. |
+| `release_core_pass_rate` | Runs that the release core judge (`judge/core-business.md` in the dataset) passes ÷ valid runs. |
+| `business_pass_rate` | Successful runs ÷ (valid runs − runs that hit the dialogue turn limit). It shows business ability when conversations finish within the limit. |
+| `pass@k` | Share of families in which at least one of the *k* trials succeeded (reported when `--trials` > 1). Only valid trials count; a family with no valid trial is left out. |
+| `pass^k` | Share of families in which all valid trials of the *k* succeeded. |
 | `paired_contrasts` | `KN − NB` and `ER − NB` pass-rate differences per model and domain. `NO` and `EF` have different correct outcomes, so they are not subtracted from `NB`. |
+| `simulation_invalid` | Runs not scored because the simulated customer broke its script: the simulation audit found it disclosed, decided or ended the conversation against its card. They are left out of every rate above and counted here. |
 | `max_turns`, `pending`, `needs_attention` | Runs that hit the turn limit, have not run yet, or stopped for review (for example a quota error or a simulator that broke its contract). |
 
 A run **succeeds** when its full-task verdict passes. The frozen core judge decides the core business outcome

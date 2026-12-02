@@ -9,7 +9,7 @@ First public release.
   for one task).
 - `rho-bench run` verifies the dataset, selects tasks by domain, arm and family, freezes the run and resumes it.
   `rho-bench report` computes pass rate, core pass rate, business pass rate, pass@k, pass^k and paired arm
-  contrasts.
+  contrasts over valid runs; runs whose simulated customer broke its script are counted apart, not scored.
 - Model access: `LLM_*` for the tested agent and optional `EVALUATOR_*` for the simulated customer and judges;
   `models.json` overrides endpoint, key variable, wire API and request parameters per model.
 - Access check before each run: one tool-calling request per tested model finds the first request shape its

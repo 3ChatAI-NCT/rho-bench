@@ -137,9 +137,10 @@ def test_tampered_archive_and_package_are_rejected(tmp_path):
         benchmark.prepare(tmp_path / "run2", ["m"], data)
 
 
-def receipt(run, item, verdict, termination="CUSTOMER_DONE", status="scored"):
+def receipt(run, item, verdict, termination="CUSTOMER_DONE", status="scored", simulation="valid"):
     attempt = run / item["output"] / "attempt-1"
     write(attempt / "episode.json", {"termination": termination})
+    write(attempt / "manifest.json", {"status": "completed", "simulation": simulation})
     write(
         run / item["output"] / "receipt.json",
         {
@@ -186,6 +187,36 @@ def test_report_counts_unfinished_runs_as_failures_and_pairs_arms(tmp_path):
     ]
     assert not summary["complete"] and "run incomplete" in benchmark.table(summary)
     assert read(run / "summary.json") == summary
+
+
+def test_report_leaves_runs_with_an_off_script_customer_unscored(tmp_path):
+    data, run = tiny(tmp_path), tmp_path / "run"
+    plan = read(benchmark.prepare(run, ["m"], data, variants=["NB", "KN"], trials=2))
+    # (verdict, simulation audit)；invalid 的一局即使判了 fail 也不计分。
+    outcome = {
+        ("F1", "NB"): [("pass", "valid"), ("fail", "invalid")],
+        ("F2", "NB"): [("fail", "valid"), ("pass", "valid")],
+        ("F3", "NB"): [("fail", "invalid"), ("fail", "invalid")],
+    }
+    for item in plan:
+        if item["variant"] == "NB":
+            verdict, simulation = outcome[(item["family"], "NB")][item["trial"] - 1]
+            receipt(run, item, verdict, simulation=simulation)
+        else:
+            receipt(run, item, "pass")
+    summary = benchmark.report(run)
+    nb = {(r["domain"], r["variant"]): r for r in summary["rows"]}[("beauty", "NB")]
+    assert (nb["runs"], nb["simulation_invalid"], nb["passed"], nb["pass_rate"], nb["core_pass_rate"]) == (
+        6,
+        3,
+        2,
+        66.7,
+        66.7,
+    )
+    # 同族只看有效的几轮；三轮全部 invalid 的题族不进入 pass@k。
+    assert (nb["pass@2"], nb["pass^2"]) == (100.0, 50.0)
+    assert summary["complete"]
+    assert "3 runs not scored: the simulated customer broke its script" in benchmark.table(summary)
 
 
 pytest_plugins = ["test_modular_pipeline"]

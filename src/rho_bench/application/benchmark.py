@@ -350,6 +350,10 @@ def observe(base, item):
     receipt = read(directory / "receipt.json")
     if receipt["status"] != "scored":
         return "needs_attention", False, False, False, False
+    # 模拟审计判定客户没有按设定演（invalid）的轨迹不计分，与论文的 valid(τ) 口径一致。
+    manifest = Path(receipt["selected_attempt"]) / "manifest.json"
+    if manifest.exists() and read(manifest).get("simulation") == "invalid":
+        return "simulation_invalid", False, False, False, False
     episode = Path(receipt["selected_attempt"]) / "episode.json"
     max_turns = episode.exists() and read(episode).get("termination") == "MAX_TURNS"
     full = receipt.get("full_task_success_final", receipt["verdict"])
@@ -367,8 +371,9 @@ def rate(part, whole):
 
 
 def report(output):
-    """Read-only metrics. Pass rate counts every planned run; unfinished and turn-limit runs are failures.
-    Business pass rate leaves turn-limit runs out of the denominator."""
+    """Read-only metrics over valid runs: a run whose simulated customer broke its script (simulation audit
+    invalid) is not scored and is counted apart. Unfinished and turn-limit runs are failures; business pass
+    rate also leaves turn-limit runs out of the denominator."""
     output = Path(output).resolve()
     frozen, plan = read(output / "run.json")["identity"], read(output / "plan.json")
     english = frozen.get("language") == "en"
@@ -380,6 +385,7 @@ def report(output):
             "max_turns": 0,
             "pending": 0,
             "needs_attention": 0,
+            "simulation_invalid": 0,
             **({"release_core_passed": 0} if english else {}),
         }
     )
@@ -398,22 +404,24 @@ def report(output):
             row["max_turns"] += max_turns
             if english:
                 row["release_core_passed"] += release
-            if status in ("pending", "needs_attention"):
+            if status in ("pending", "needs_attention", "simulation_invalid"):
                 row[status] += 1
-        by_family[(item["model"], item["scene"], item["variant"], item["family"])].append(passed)
+        if status != "simulation_invalid":
+            by_family[(item["model"], item["scene"], item["variant"], item["family"])].append(passed)
     rows = []
     for (model, scene, variant), row in sorted(groups.items()):
+        valid = row["runs"] - row["simulation_invalid"]
         line = {
             "model": model,
             "domain": scene,
             "variant": variant,
             **row,
-            "pass_rate": rate(row["passed"], row["runs"]),
-            "business_pass_rate": rate(row["passed"], row["runs"] - row["max_turns"]),
-            "core_pass_rate": rate(row["core_passed"], row["runs"]),
+            "pass_rate": rate(row["passed"], valid),
+            "business_pass_rate": rate(row["passed"], valid - row["max_turns"]),
+            "core_pass_rate": rate(row["core_passed"], valid),
         }
         if english:
-            line["release_core_pass_rate"] = rate(row["release_core_passed"], row["runs"])
+            line["release_core_pass_rate"] = rate(row["release_core_passed"], valid)
         k = frozen["trials"]
         if k > 1 and variant != "all":
             outcomes = [v for key, v in by_family.items() if key[:3] == (model, scene, variant)]
@@ -432,6 +440,7 @@ def report(output):
         if v == "NB"
         for arm in ("KN", "ER")
         if (m, d, arm) in index
+        and None not in (index[(m, d, arm)]["pass_rate"], index[(m, d, "NB")]["pass_rate"])
     ]
     summary = {
         "schema": "rho-bench-report-1",
@@ -467,6 +476,7 @@ def table(summary):
         "max_turns",
         "pending",
         "needs_attention",
+        "simulation_invalid",
     ]
     extra = sorted({k for r in summary["rows"] for k in r if k.startswith("pass@") or k.startswith("pass^")})
     lines = [head + extra] + [[str(r.get(k, "")) for k in head + extra] for r in summary["rows"]]
@@ -484,6 +494,12 @@ def table(summary):
                 f"{side} access: {model} via {shape['api']}"
                 + (f", without {', '.join(dropped)}" if dropped else "")
             )
+    invalid = sum(r["simulation_invalid"] for r in summary["rows"] if r["domain"] == "all")
+    if invalid:
+        notes.append(
+            f"note: {invalid} runs not scored: the simulated customer broke its script (simulation audit "
+            "invalid); rates are over the remaining runs"
+        )
     if not summary["complete"]:
         notes.append("note: run incomplete; pending and needs-attention runs count as failures")
     return "\n".join([text, *notes])
