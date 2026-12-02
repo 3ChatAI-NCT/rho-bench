@@ -31,7 +31,7 @@ rho-english-eval = "rho_bench.english.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-rho_bench = ["english/data/*.json.gz", "contracts/schemas/*.json", "production/author/*.md", "production/prompts/*.md", "planning/prompts/*.md", "application/reporting/*.js", "application/*.html", "application/*.js", "application/*.css", "evaluation/measurement/production_review.html"]
+rho_bench = ["english/data/*.json.gz", "infrastructure/models/vocabularies/*.tiktoken", "contracts/schemas/*.json", "production/author/*.md", "production/prompts/*.md", "planning/prompts/*.md", "application/reporting/*.js", "application/*.html", "application/*.js", "application/*.css", "evaluation/measurement/production_review.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

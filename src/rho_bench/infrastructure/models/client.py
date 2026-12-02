@@ -102,7 +102,8 @@ def credentials(model=None, role=None):
 
 
 def retryable(status, payload):
-    if status in {408, 429, 500, 502, 503, 504}:
+    # 5xx 一律视为服务端临时故障（含 Cloudflare 520-524），与 OpenAI SDK 的重试口径一致。
+    if status in {408, 429} or status >= 500:
         return True
     error = payload.get("error", {}) if isinstance(payload, dict) else {}
     if status != 400 or not isinstance(error, dict):

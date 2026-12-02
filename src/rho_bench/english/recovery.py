@@ -1,4 +1,8 @@
-"""Reuse only completed, hash-bound API responses from a terminal attempt."""
+"""Reuse only completed, hash-bound dialogue responses from a terminal attempt.
+
+Only the conversation calls (``run/<role>-calls``) are copied. Simulation audit and every judge
+(``run/assessment``, ``core-calls``, ``focal``) are asked again: a replayed judge reply that failed its
+output contract would fail the same way on every resume."""
 
 from pathlib import Path
 from shutil import copyfile
@@ -17,7 +21,10 @@ def recovered_clients(factory, previous, output, package_hash, models):
     def create(directory, **options):
         directory = Path(directory)
         client = factory(directory, **options)
-        source = previous / directory.relative_to(output)
+        relative = directory.relative_to(output)
+        if relative.parent != Path("run"):
+            return client
+        source = previous / relative
         for receipt in source.glob("[0-9][0-9][0-9][0-9]-*-????????????.json"):
             saved = read(receipt)
             key = digest(saved["request"])

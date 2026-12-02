@@ -80,6 +80,10 @@ uv run --with huggingface_hub hf download 3chat/rho-bench --repo-type dataset --
 `rho-bench run` verifies every file it uses against the dataset's `SHA256SUMS`, and each task against the SHA-256
 of its published package.
 
+Only two things need network access: downloading the dataset above, once, and the two model gateways during a
+run. Everything else, including the tokenizer vocabulary used by the beauty knowledge search, ships with the
+package.
+
 The scene engines execute the original business records of each task. A frozen translation layer
 (`src/rho_bench/english/`) gives the agent, the simulated customer and the judges English documents, tool schemas
 and instructions, and maps English tool arguments back to the engine's values. It is bound to the exact English

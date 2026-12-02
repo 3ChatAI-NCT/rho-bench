@@ -16,4 +16,6 @@ First public release.
   gateway accepts (chat or Responses API, with or without `temperature` and a forced `tool_choice`), and one JSON
   request checks the evaluator (with or without `temperature`). The shapes are frozen for the run and reported;
   a wrong key or endpoint stops the run within seconds.
+- Offline apart from the model gateways: the tokenizer vocabulary ships with the package. Resume reuses the
+  conversation of an unfinished attempt and asks every judge again; transient 5xx gateway errors are retried.
 - Task production pipeline: planning, five-arm family generation, reference replay, review and release.

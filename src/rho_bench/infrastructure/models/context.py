@@ -1,21 +1,52 @@
 """Bounded model context and lossless source spans; no semantic filtering heuristics."""
 
+import base64
 import hashlib
 import json
 import math
+import threading
 from copy import deepcopy
+from functools import cache
+from pathlib import Path
+from unittest import mock
 
 import tiktoken
+from tiktoken_ext import openai_public
+
+# 随包附带的词表（tiktoken 默认运行时从网上下载）；文件名与 tiktoken 的下载地址一致。
+VOCABULARIES = Path(__file__).with_name("vocabularies")
+_LOADING = threading.Lock()
 
 
 class ContextExceeded(ValueError):
     pass
 
 
+@cache
+def bundled_encoding(name):
+    """A tiktoken encoding built from the vocabulary shipped with the package, without network access.
+
+    tiktoken's own constructor supplies the split pattern, special tokens and the expected file hash;
+    only the vocabulary download is replaced by the bundled file."""
+
+    def load(url, expected_hash):
+        path = VOCABULARIES / url.rsplit("/", 1)[-1]
+        if not path.exists():
+            raise FileNotFoundError(f"No bundled vocabulary for {name}: {path}")
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != expected_hash:
+            raise ValueError(f"Bundled vocabulary {path} does not match tiktoken's expected hash")
+        lines = (line.split() for line in data.splitlines() if line)
+        return {base64.b64decode(token): int(rank) for token, rank in lines}
+
+    with _LOADING, mock.patch.object(openai_public, "load_tiktoken_bpe", load):
+        return tiktoken.Encoding(**openai_public.ENCODING_CONSTRUCTORS[name]())
+
+
 class TokenCounter:
     def __init__(self, profile):
         self.profile = profile
-        self.encoding = tiktoken.get_encoding(profile["encoding"])
+        self.encoding = bundled_encoding(profile["encoding"])
 
     def count(self, value):
         text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)

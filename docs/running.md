@@ -42,9 +42,14 @@ Every file read from the dataset is checked against `SHA256SUMS`, and each task 
 checksum in its task record.
 
 Each task runs in its own process through `rho-english-eval`, the single-task entry point of the English release.
-An unfinished task starts a new `attempt-<k>` directory and reuses the completed, hash-matched model responses
-of the previous attempt; the previous attempt is kept. A failed attempt is marked `needs_attention` and its log
+An unfinished task starts a new `attempt-<k>` directory and reuses the completed, hash-matched conversation
+responses (tested agent, simulated customer, environment) of the previous attempt; the simulation audit and every
+judge are asked again, so a judge reply that failed its output contract is never replayed. The previous attempt
+is kept. A failed attempt is marked `needs_attention` and its log
 is kept beside it.
+
+Model calls are retried on 408, 429 and every 5xx status (including the 520–524 errors some CDN-fronted gateways
+return), with backoff, before an attempt fails.
 
 ### Output layout
 
