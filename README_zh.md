@@ -2,7 +2,7 @@
 
 **评测角色委托场景下，Agent 能否在对话中主动形成并推进目标。**
 
-[English](README.md) · [Hugging Face 数据集](https://huggingface.co/datasets/3chat/rho-bench) · 论文：即将发布 <!-- TODO: 论文链接 -->
+[English](README.md) · [论文 (arXiv:2612.03181)](https://arxiv.org/abs/2612.03181) · [Hugging Face 数据集](https://huggingface.co/datasets/3chat/rho-bench) · [3Chat.ai 官网](https://www.3chat.ai/?utm_source=github&utm_medium=referral&utm_campaign=rho_bench&utm_content=repo_about_readme)
 
 任务型 Agent 答完眼前的问题就结束了。承担一个**角色**的 Agent（售前顾问、教育顾问、客户成功经理）还要判断：这句话背后，有没有一件值得在职责范围内主动去做的事？它需要发现需求，形成具体的阶段目标，按对方的意愿调整，然后决定继续推进、停下，还是转交。
 
@@ -85,7 +85,12 @@ uv run rho-bench report --run runs/<model>
 
 ## 结果
 
-结果将随论文发布。<!-- TODO: 结果表 -->
+论文 [arXiv:2612.03181](https://arxiv.org/abs/2612.03181) 对 7 款模型在 150 个题族上的核心评测发现：
+
+- **自然入口（`NB`）**：Claude Opus 5-5 以 **45.1%** 通过率领先，其次为 DeepSeek 4.1 Flash（**37.8%**）。
+- **主动发现仍是核心瓶颈**：在匹配对照下，领先梯队在自然入口（`NB`）仅领先 **+4.4 个百分点**，而在客户明确提出目标（`ER`）时优势扩大到 **+11.0 个百分点**。
+
+完整分行业与五变体对照数据见 [arXiv 论文](https://arxiv.org/abs/2612.03181)。
 
 ## 开发
 
@@ -100,8 +105,23 @@ uv run ruff check && uv run ruff format --check
 
 ## 引用
 
-即将发布。<!-- TODO: 论文公开后补 BibTeX -->
+```bibtex
+@misc{wang2026rhobenchevaluatinggoaldirectedinitiative,
+      title={$\rho$-bench: Evaluating Goal-Directed Initiative in Role-Based Agents}, 
+      author={Ziwen Wang and Tingting Li},
+      year={2026},
+      eprint={2612.03181},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.03181}, 
+}
+```
 
 ## 许可证
 
 代码以 [Apache License 2.0](LICENSE) 发布，数据集以 MIT 许可证发布（见数据集中的 `LICENSE`）。
+
+## 关于 3Chat.ai
+
+ρ-bench 由 [**3Chat.ai**](https://www.3chat.ai/?utm_source=github&utm_medium=referral&utm_campaign=rho_bench&utm_content=repo_about_readme)（NEW CORE TECH CO., PTE. LTD.）联合发布——面向社媒与私域成交的 AI Sales Agent。  
+[访问官网](https://www.3chat.ai/?utm_source=github&utm_medium=referral&utm_campaign=rho_bench&utm_content=repo_about_readme) · [免费试用](https://app.3chat.ai/chat/login?utm_source=github&utm_medium=channel_link&utm_campaign=freetrial_entry) · [开发者文档](https://threechatai.redocly.app/guides/getting-started?utm_source=github&utm_medium=referral&utm_campaign=rho_bench&utm_content=repo_about_readme) · [Hugging Face](https://huggingface.co/3chat)
