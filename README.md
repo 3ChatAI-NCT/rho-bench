@@ -2,7 +2,7 @@
 
 **Evaluating whether role-delegated agents can form and pursue goals in proactive dialogue.**
 
-[中文说明](README_zh.md) · [Dataset on Hugging Face](https://huggingface.co/datasets/3chat/rho-bench) · Paper: _coming soon_ <!-- TODO: paper link -->
+[中文说明](README_zh.md) · [Paper (arXiv:2612.03181)](https://arxiv.org/abs/2612.03181) · [Dataset on Hugging Face](https://huggingface.co/datasets/3chat/rho-bench) · [3Chat.ai](https://www.3chat.ai/?utm_source=github&utm_medium=referral&utm_campaign=rho_bench&utm_content=repo_about_readme)
 
 A task-oriented agent stops once it has answered the question in front of it. An agent that holds a
 *role* — a pre-sales consultant, an education advisor, a customer-success manager — also has to decide
@@ -109,7 +109,12 @@ option, the output layout and how each metric is computed.
 
 ## Results
 
-Results will be published with the paper. <!-- TODO: results table -->
+Key headline findings from [arXiv:2612.03181](https://arxiv.org/abs/2612.03181) (7 evaluated models across 150 task families):
+
+- **Natural role fulfillment (`NB`)**: Claude Opus 5-5 leads at **45.1%** success, followed by DeepSeek 4.1 Flash at **37.8%**.
+- **Initiative gap vs. explicit instructions**: In matched comparisons, the frontier group leads by **+4.4 percentage points** under natural openings (`NB`), widening to **+11.0 percentage points** under explicit requests (`ER`) — showing that autonomous opportunity discovery and goal formation remain the primary bottleneck.
+
+See the full per-domain and five-arm breakdown in the [arXiv paper](https://arxiv.org/abs/2612.03181).
 
 ## Repository layout
 
@@ -146,9 +151,24 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Citation
 
-_Coming soon._ <!-- TODO: BibTeX once the paper is public -->
+```bibtex
+@misc{wang2026rhobenchevaluatinggoaldirectedinitiative,
+      title={$\rho$-bench: Evaluating Goal-Directed Initiative in Role-Based Agents}, 
+      author={Ziwen Wang and Tingting Li},
+      year={2026},
+      eprint={2612.03181},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.03181}, 
+}
+```
 
 ## License
 
 The code is released under the [Apache License 2.0](LICENSE). The dataset is released under the MIT License (see
 the dataset's `LICENSE`).
+
+## About 3Chat.ai
+
+ρ-bench is released by [**3Chat.ai**](https://www.3chat.ai/?utm_source=github&utm_medium=referral&utm_campaign=rho_bench&utm_content=repo_about_readme) (NEW CORE TECH CO., PTE. LTD.) — an AI sales agent built to close across social and messaging channels.  
+[Official Website](https://www.3chat.ai/?utm_source=github&utm_medium=referral&utm_campaign=rho_bench&utm_content=repo_about_readme) · [Start Free Trial](https://app.3chat.ai/chat/login?utm_source=github&utm_medium=channel_link&utm_campaign=freetrial_entry) · [Open API Docs](https://threechatai.redocly.app/guides/getting-started?utm_source=github&utm_medium=referral&utm_campaign=rho_bench&utm_content=repo_about_readme) · [Hugging Face](https://huggingface.co/3chat)
