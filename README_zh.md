@@ -56,10 +56,10 @@ EVALUATOR_API_KEY=...
 
 ## 数据
 
-题目单独发布在 Hugging Face 的 [`3chat/rho-bench`](https://huggingface.co/datasets/3chat/rho-bench)，版本 `v0.5.0`。下载固定的版本到 `data/`：
+题目单独发布在 Hugging Face 的 [`3chat/rho-bench`](https://huggingface.co/datasets/3chat/rho-bench)，版本 `v1.0.0`。下载固定的版本到 `data/`：
 
 ```bash
-uv run --with huggingface_hub hf download 3chat/rho-bench --repo-type dataset --revision 2d28e813c62bc1601f98a6107f3c0053fd1eac52 --local-dir data/rho-bench/v0.5.0
+uv run --with huggingface_hub hf download 3chat/rho-bench --repo-type dataset --revision 5e0f11d52b5e09c40ddef1dfc19e3c3bba2d1964 --local-dir data/rho-bench/v1.0.0
 ```
 
 `rho-bench run` 会按数据集的 `SHA256SUMS` 校验用到的每个文件，并按每道题发布包的 SHA-256 校验题目。

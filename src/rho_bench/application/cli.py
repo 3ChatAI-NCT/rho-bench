@@ -65,7 +65,7 @@ def main(argv=None):
     )
     bench.add_argument("--output", type=Path, required=True, help="Run directory, frozen by its run.json")
     bench.add_argument(
-        "--data", type=Path, help="Unpacked dataset directory (default: data/rho-bench/v0.5.0)"
+        "--data", type=Path, help="Unpacked dataset directory (default: data/rho-bench/v1.0.0)"
     )
     bench.add_argument(
         "--domain",

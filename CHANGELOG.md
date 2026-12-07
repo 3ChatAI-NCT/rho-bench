@@ -5,7 +5,7 @@
 First public release.
 
 - Three domains (`beauty`, `coding`, `saas`, scene version `v41`) with 150 families and 750 tasks, run from the
-  Hugging Face dataset `3chat/rho-bench` `v0.5.0` (English) through a frozen translation layer (`rho-english-eval`
+  Hugging Face dataset `3chat/rho-bench` `v1.0.0` (English) through a frozen translation layer (`rho-english-eval`
   for one task).
 - `rho-bench run` verifies the dataset, selects tasks by domain, arm and family, freezes the run and resumes it.
   `rho-bench report` computes pass rate, core pass rate, business pass rate, pass@k, pass^k and paired arm

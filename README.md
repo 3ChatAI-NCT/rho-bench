@@ -71,10 +71,10 @@ seconds, with the provider's error.
 ## Data
 
 The tasks are published separately on Hugging Face as [`3chat/rho-bench`](https://huggingface.co/datasets/3chat/rho-bench)
-release `v0.5.0`. Download the pinned revision into `data/`:
+release `v1.0.0`. Download the pinned revision into `data/`:
 
 ```bash
-uv run --with huggingface_hub hf download 3chat/rho-bench --repo-type dataset --revision 2d28e813c62bc1601f98a6107f3c0053fd1eac52 --local-dir data/rho-bench/v0.5.0
+uv run --with huggingface_hub hf download 3chat/rho-bench --repo-type dataset --revision 5e0f11d52b5e09c40ddef1dfc19e3c3bba2d1964 --local-dir data/rho-bench/v1.0.0
 ```
 
 `rho-bench run` verifies every file it uses against the dataset's `SHA256SUMS`, and each task against the SHA-256

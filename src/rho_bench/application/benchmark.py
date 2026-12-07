@@ -22,7 +22,7 @@ from rho_bench.infrastructure.models.client import model_settings
 from .model_access import check_access
 
 SCHEMA = "rho-bench-run-1"
-DEFAULT_DATA = ROOT / "data/rho-bench/v0.5.0"
+DEFAULT_DATA = ROOT / "data/rho-bench/v1.0.0"
 DEFAULT_EVALUATOR = ROOT / "configs/evaluation/evaluator.json"
 ROLLOUT = (
     "dialogue_turns",
