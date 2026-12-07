@@ -11,13 +11,14 @@ from rho_bench.contracts.case import CasePackage
 
 from .locale import Locale, LocalScene
 
-# 3chat/rho-bench v0.5.0 republishes the English v1.0.1 tasks unchanged; only its manifest label differs.
+# 3chat/rho-bench v0.5.0 and v1.0.0 republish the English v1.0.1 tasks unchanged; only their manifest labels differ.
 RELEASE_FILES = {
     "judge/core-business.md": {"6a104ca674c8f51426e9155a98e9020117a9d8d9903d03c9794a8f1aee006c3e"},
     "judge/core-response.schema.json": {"d0a3997787f7317483808cac501e8a2d1f458724ddbdd4372850a869abecfa37"},
     "manifest.json": {
         "61886f878eecafa15478fa711dd510fc0697ca25ca52fef2c6e24d84db6d5e4b",  # English v1.0.1
         "b7afad4fa1459a1d27eae4fd6e1d39171f7faa5419fcd47c52555bd2a1b13164",  # 3chat/rho-bench v0.5.0
+        "e820750df000e93555a820a665adf9e024685cd89dde1ac8db55be4c186fe4a1",  # 3chat/rho-bench v1.0.0
     },
     "metadata/task-index.jsonl": {"7cab8e0090a44f329ad01ed7e3149a21c897f65cd41dbc9c256d0f7a8a7ab946"},
 }
